@@ -14,7 +14,7 @@ from openpyxl.styles import Font, PatternFill
 from urllib.parse import urljoin
 from decimal import Decimal, InvalidOperation
 
-VERSION = '1.1.4'
+VERSION = '1.1.6'
 P = pathlib.Path('docs/data')
 S = pathlib.Path('snapshots')
 P.mkdir(parents=True, exist_ok=True)
@@ -211,6 +211,44 @@ def extract_page(name, url):
         body = ''
     return {'text': body, 'links': [list(x) for x in sorted(links)]}
 
+def classify_pdf(filename, text):
+    body = clean(text)
+    combined = filename + ' ' + body
+    relevant = bool(re.search(r'pesticid|insecticid|fungicid|herbicid|कीटनाशक', combined, re.I))
+    final = bool(re.search(r'hereby\s+makes|makes\s+the\s+following\s+regulations|objections.{0,250}have\s+been\s+considered|निम्नलिखित\s+विनियम\s+बनाता', body, re.I))
+    draft = bool(re.search(r'\bdraft\b|मसौदा|प्रारूप', filename + ' ' + body[:5000], re.I))
+    category = ('Final regulation candidate' if final else
+                'Draft candidate' if draft else 'Unclassified regulation candidate')
+    if re.search(r'\bcorrigendum\b|शुद्धिपत्र', filename + ' ' + body[:800], re.I):
+        category = 'Correction candidate'
+    elif re.search(r'\bwithdrawal\b|\bwithdrawn\b', filename + ' ' + body[:800], re.I):
+        category = 'Withdrawal candidate'
+    publication = ''
+    months = 'January February March April May June July August September October November December'.split()
+    pattern = r'New\s+Delhi\s*,?\s*(?:the\s+)?(\d{1,2})(?:st|nd|rd|th)?\s+(' + '|'.join(months) + r')\s*,?\s*(\d{4})'
+    match = re.search(pattern, body, re.I)
+    if match:
+        try:
+            publication = datetime.date(int(match[3]), months.index(match[2].title())+1, int(match[1])).isoformat()
+        except ValueError:
+            pass
+    effective = ''
+    match = re.search(r'(?:come into force|shall apply|take effect)\s+(?:with effect from\s+|on\s+|from\s+)?(\d{1,2})(?:st|nd|rd|th)?\s+(' + '|'.join(months) + r')\s*,?\s*(\d{4})', body, re.I)
+    if match:
+        try:
+            effective = datetime.date(int(match[3]), months.index(match[2].title())+1, int(match[1])).isoformat()
+        except ValueError:
+            pass
+    return relevant, category, publication, effective
+
+
+def technical(now, source, message, **extra):
+    path = P / 'technical_log.json'
+    rows = load(path, [])
+    rows.append(dict(date=now, source=source, message=message, **extra))
+    save(path, rows)
+
+
 def monitor_fssai_pdfs(name, current, now, history, alerts):
     import hashlib
     from pypdf import PdfReader
@@ -248,7 +286,7 @@ def monitor_fssai_pdfs(name, current, now, history, alerts):
 
             previous = index.get(url)
 
-            if previous and previous.get('sha256') == digest:
+            if previous and previous.get('sha256') == digest and previous.get('classifier_version') == VERSION:
                 if previous.get('relevant'):
                     relevant += 1
                 continue
@@ -296,29 +334,17 @@ def monitor_fssai_pdfs(name, current, now, history, alerts):
             if len(text.strip()) < 100:
                 raise ValueError('PDF remains unreadable after OCR')
 
-            combined = filename + '\n' + text
-
-            is_relevant = bool(re.search(
-                r'pesticid|insecticid|'
-                r'maximum\s+residue\s+limit|'
-                r'tolerance\s+limit|'
-                r'\bMRLs?\b|'
-                r'कीटनाशक|अवशेष',
-                combined,
-                re.I
-            ))
-
-            is_draft = bool(re.search(
-                r'\bdraft\b|मसौदा',
-                filename + '\n' + text[:5000],
-                re.I
-            ))
-
-            category = (
-                'Draft candidate'
-                if is_draft
-                else 'Regulatory document candidate'
-            )
+            is_relevant, category, publication, effective = classify_pdf(filename, text)
+            unchanged = bool(previous and previous.get('sha256') == digest)
+            # Preserve original baseline; reclassifying unchanged files is not a new event.
+            baseline_date = (old or {}).get('__baseline__', {}).get('date', '')
+            if not baseline_date:
+                dates = [v.get('checked_at', '')[:10] for v in (old or {}).values() if v.get('checked_at')]
+                baseline_date = min(dates) if dates else now[:10]
+            historical = bool(publication and publication < baseline_date)
+            evidence = S / 'fssai_evidence'
+            evidence.mkdir(exist_ok=True)
+            (evidence / (digest + '.txt')).write_text(text, encoding='utf-8')
 
             index[url] = {
                 'sha256': digest,
@@ -326,13 +352,16 @@ def monitor_fssai_pdfs(name, current, now, history, alerts):
                 'relevant': is_relevant,
                 'category': category,
                 'pages': len(reader.pages),
-                'checked_at': now
+                'checked_at': now,
+                'classifier_version': VERSION,
+                'publication_date_candidate': publication,
+                'effective_date_candidate': effective
             }
 
             if is_relevant:
                 relevant += 1
 
-                if old is not None:
+                if old is not None and not unchanged and (previous or not historical):
                     change = (
                         'Revised PDF'
                         if previous
@@ -345,7 +374,8 @@ def monitor_fssai_pdfs(name, current, now, history, alerts):
                         change + ' - ' + category,
                         url,
                         reference=filename,
-                        details=text[:12000],
+                        effective_date=effective,
+                        details=f'Publication date candidate: {publication or "Unknown"}; {category}. Review official PDF. SHA256: {digest}',
                         impact=(
                             'Verify pesticide, commodity, '
                             'MRL and effective date before '
@@ -360,10 +390,12 @@ def monitor_fssai_pdfs(name, current, now, history, alerts):
 
         except Exception as error:
             failed += 1
-            print(
-                f'FSSAI PDF failed: {filename}: {error}'
-            )
+            print(f'FSSAI PDF failed: {filename}: {error}')
+            technical(now, name, 'PDF processing failed', url=url, error=str(error))
 
+    if "__baseline__" not in index:
+        dates = [v.get("checked_at", "")[:10] for v in (old or {}).values() if v.get("checked_at")]
+        index["__baseline__"] = {"date": min(dates) if dates else now[:10]}
     save(path, index)
 
     result = (
@@ -396,8 +428,9 @@ def monitor_page(name, url, now, history, alerts):
             kind = 'Draft notification candidate' if re.search(r'\bdraft\b', title, re.I) else 'New document or link candidate'
             history.append(event(now, name, kind, link, reference=title, details=title))
         if not added or removed:
-            history.append(event(now, name, 'Source page changed', url, details=json.dumps({'added_links': added, 'removed_links': removed}, ensure_ascii=False)))
-        alerts.append(f'{name}: source changed. {len(added)} added links; {len(removed)} removed links.')
+            technical(now, name, 'Page text or links changed; not a confirmed MRL revision', added_links=added, removed_links=removed)
+        if added:
+            alerts.append(f'{name}: {len(added)} new link candidates; verify official evidence.')
     save(path, current)
     return 'Baseline created' if old is None else 'Checked'
 
@@ -601,6 +634,26 @@ def export_history(history):
 def main():
     now = datetime.datetime.now(datetime.timezone.utc).isoformat()
     history = load(P / 'history.json', [])
+    # Preserve known false positives in a separate audit archive, not the active alert table.
+    archived = load(P / 'archived_alerts.json', [])
+    active = []
+    for row in history:
+        honey = row.get('authority') == 'FSSAI' and 'Notification_Antibiotics_Honey(23_12_14).pdf' in row.get('reference', '')
+        empty_codex = False
+        if row.get('authority') == 'Codex' and row.get('type') == 'Source page changed':
+            try:
+                detail = json.loads(row.get('details', ''))
+                empty_codex = detail == {'added_links': [], 'removed_links': []}
+            except (ValueError, TypeError):
+                pass
+        if honey or empty_codex:
+            item = dict(row, archive_reason='Historical antibiotic regulation' if honey else 'Technical page change only')
+            if item not in archived:
+                archived.append(item)
+        else:
+            active.append(row)
+    save(P / 'archived_alerts.json', archived)
+    history = active
     status, alerts = [], []
     previous_status = {r['source']: r['status'] for r in load(P / 'status.json', [])}
     def record_status(name, result):
@@ -628,7 +681,7 @@ def main():
     export_history(history)
     webhook = os.getenv('TEAMS_WEBHOOK_URL', '')
     if os.getenv('TEAMS_TEST', 'false').lower() == 'true':
-        alerts.insert(0, 'TEST: Global MRL Watch V1.1.5 Teams connection check. Not a regulatory update.')
+        alerts.insert(0, 'TEST: Global MRL Watch V1.1.6 Teams connection check. Not a regulatory update.')
     if alerts and webhook:
         success = send_teams(webhook, alerts)
         record_status('Microsoft Teams', 'Notification accepted' if success else 'FAILED: Delivery unsuccessful')
@@ -639,7 +692,7 @@ def main():
     else:
         record_status('Microsoft Teams', 'No new alerts')
     save(P / 'status.json', status)
-    print('Global MRL Watch V1.1.5 completed')
+    print('Global MRL Watch V1.1.6 completed')
 
 
 if __name__ == '__main__':
