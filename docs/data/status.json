@@ -1,46 +1,46 @@
 [
   {
-    "date": "2026-12-01T17:40:52.835898+00:00",
+    "date": "2026-12-01T18:04:57.986619+00:00",
     "source": "FSSAI notifications",
-    "status": "FAILED: Unexpected short page"
+    "status": "Baseline created"
   },
   {
-    "date": "2026-12-01T17:40:52.835898+00:00",
+    "date": "2026-12-01T18:04:57.986619+00:00",
     "source": "FSSAI amendments",
-    "status": "FAILED: Unexpected short page"
+    "status": "Baseline created"
   },
   {
-    "date": "2026-12-01T17:40:52.835898+00:00",
+    "date": "2026-12-01T18:04:57.986619+00:00",
     "source": "EU legislation",
     "status": "Checked"
   },
   {
-    "date": "2026-12-01T17:40:52.835898+00:00",
+    "date": "2026-12-01T18:04:57.986619+00:00",
     "source": "Codex",
     "status": "Checked"
   },
   {
-    "date": "2026-12-01T17:40:52.835898+00:00",
+    "date": "2026-12-01T18:04:57.986619+00:00",
     "source": "Codex pesticide index",
     "status": "Checked"
   },
   {
-    "date": "2026-12-01T17:40:52.835898+00:00",
+    "date": "2026-12-01T18:04:57.986619+00:00",
     "source": "EU numeric comparison",
     "status": "436,283 records checked; 0 candidate changes"
   },
   {
-    "date": "2026-12-01T17:40:52.835898+00:00",
+    "date": "2026-12-01T18:04:57.986619+00:00",
     "source": "FSSAI numeric comparison",
     "status": "Not configured: verified numerical dataset required"
   },
   {
-    "date": "2026-12-01T17:40:52.835898+00:00",
+    "date": "2026-12-01T18:04:57.986619+00:00",
     "source": "Codex numeric comparison",
     "status": "Not configured: verified numerical dataset required"
   },
   {
-    "date": "2026-12-01T17:40:52.835898+00:00",
+    "date": "2026-12-01T18:04:57.986619+00:00",
     "source": "Microsoft Teams",
     "status": "Webhook not configured"
   }
