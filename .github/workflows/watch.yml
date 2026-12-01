@@ -22,7 +22,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt
-  
+      - name: Install OCR dependencies
+        run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-eng tesseract-ocr-hin poppler-utils
       - run: python -m playwright install --with-deps chromium
       - run: python -m unittest test_monitor
       - run: python monitor.py
