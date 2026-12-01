@@ -1,2 +1,14 @@
-# global-mrl-watch
-Automated Global Pesticide MRL Monitoring System
+# Global MRL Watch V1.0 — starter
+Public regulatory evidence only. No company data. Page monitoring is automatic; numeric comparison requires normalized official exports. No source connectors have been live-tested. First run establishes baseline, not historical revisions. Daily 02:30 UTC (08:00 IST), subject to GitHub delays and inactivity rules.
+
+## Browser setup
+Create a public repository at github.com/new (initialize README). Extract the ZIP. Upload monitor.py, requirements.txt, test_monitor.py, README.md and docs/ via Add file > Upload files. Create `.github/workflows/watch.yml` via Add file > Create new file; paste the supplied YAML. Settings > Pages > Source: GitHub Actions. Actions > Global MRL Watch > Run workflow. Check logs and Pages URL. If organization blocks permissions use a personal repository subject to employer policy.
+
+## Microsoft Teams group chat
+In the target Teams group chat, open Workflows (or the Workflows app), find the template for posting webhook alerts to a chat, and select the target chat. The webhook trigger must accept external requests (Anyone), if permitted by your organization. Configure the action to post the incoming adaptive card to the selected chat. Copy the generated HTTPS webhook URL privately. In GitHub repository Settings > Secrets and variables > Actions > New repository secret, add TEAMS_WEBHOOK_URL. Never commit or share this URL. Actions > Global MRL Watch > Run workflow > enable teams_test to send a test message even on baseline runs. Verify actual delivery in Teams and workflow run history; HTTP acceptance alone does not prove posting succeeded. If external webhook authentication or chat posting is blocked, contact IT rather than bypassing policy. Alerts are sent on changes or failures, not on unchanged runs.
+
+## Numeric data
+Supply inputs/EU.csv, inputs/FSSAI.csv, inputs/Codex.csv or configure repository Actions variables EU_CSV_URL, FSSAI_CSV_URL, CODEX_CSV_URL pointing at normalized public CSV exports. Required headers: pesticide,commodity,mrl,unit,source. Optional: residue_definition,qualifier,effective_date,reference. Keep units consistent and keys unique. Raw EU API JSON is not supported by this starter. Static uploaded CSVs require manual refresh. A new source baseline creates no alerts. Changes are candidates only. Missing records require validation; default limits and group inheritance are not inferred. Review official legal text and dates before any LIMS change. Codex adoption is not automatically national law.
+
+## Limitations
+No live official API integration, PDF parsing, comprehensive Codex/FSSAI row extraction, historical backfill, automatic legal verification, or persistent review editing. Page snapshots can miss linked PDF changes and generate false positives. Check monitoring health daily. Teams delivery failure is logged but not retried. Free tiers may change; public scheduled workflows may be disabled after 60 days without repository activity.
