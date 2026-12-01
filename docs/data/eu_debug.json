@@ -1,73 +1,1021 @@
 {
-  "current": {
-    "commodity": "Others (2)",
-    "effective_date": "",
-    "mrl": "0.02",
-    "pesticide": "1,1-dichloro-2,2-bis(4-ethylphenyl)ethane (F)",
-    "raw": {
-      "applicability": 1.0,
-      "applicability_text": "Applicable",
-      "application_date": "01/09/2008",
-      "footnote_text": null,
-      "included_in_annex": "Annex III",
-      "mrl_lod": null,
-      "mrl_value": "0.02",
-      "mrl_value_only": "0.02",
-      "original_pesticide_residue_id": null,
-      "pesticide_residue_footnote": "(F): Fat soluble",
-      "pesticide_residue_id": 1,
-      "pesticide_residue_name": "1,1-dichloro-2,2-bis(4-ethylphenyl)ethane  (F) ",
-      "pesticide_residue_version_nbr": 1.0,
-      "product_code": "0870990",
-      "product_id": 306.0,
-      "product_name": "Others (2)",
-      "product_parent_id": 304.0,
-      "regulation_number": "Reg. (EC) No 149/2008",
-      "regulation_url": "http://eur-lex.europa.eu/LexUriServ/LexUriServ.do?uri=CELEX:32008R0149:EN:NOT",
-      "voted_date": "23/10/2007"
-    },
-    "reference": "",
-    "source": "https://api.datalake.sante.service.ec.europa.eu/sante/pesticides/pesticide-residues-mrls-download?language_code=EN&format=json&api-version=v3.0",
-    "unit": "mg/kg"
+  "issue_counts": {
+    "Conflicting key": 38664,
+    "Incomplete: mrl_value": 30468
   },
-  "date": "2026-12-01T17:12:23.003854+00:00",
-  "different_raw_fields": {
-    "included_in_annex": {
-      "current": "Annex III",
-      "previous": "Annex II"
+  "samples": [
+    {
+      "reason": "Incomplete: mrl_value",
+      "sample": {
+        "applicability": 1.0,
+        "applicability_text": "Applicable",
+        "application_date": "01/09/2008",
+        "footnote_text": null,
+        "included_in_annex": "Annex II",
+        "mrl_lod": null,
+        "mrl_value": null,
+        "mrl_value_only": null,
+        "original_pesticide_residue_id": null,
+        "pesticide_residue_footnote": "(F): Fat soluble",
+        "pesticide_residue_id": 1,
+        "pesticide_residue_name": "1,1-dichloro-2,2-bis(4-ethylphenyl)ethane  (F) ",
+        "pesticide_residue_version_nbr": 1.0,
+        "product_code": "1060000",
+        "product_id": 377.0,
+        "product_name": "Terrestrial invertebrate animals",
+        "product_parent_id": 312.0,
+        "regulation_number": "Reg. (EC) No 149/2008",
+        "regulation_url": "http://eur-lex.europa.eu/LexUriServ/LexUriServ.do?uri=CELEX:32008R0149:EN:NOT",
+        "voted_date": "23/10/2007"
+      }
+    },
+    {
+      "reason": "Incomplete: mrl_value",
+      "sample": {
+        "applicability": 1.0,
+        "applicability_text": "Applicable",
+        "application_date": "01/09/2008",
+        "footnote_text": null,
+        "included_in_annex": "Annex III",
+        "mrl_lod": null,
+        "mrl_value": null,
+        "mrl_value_only": null,
+        "original_pesticide_residue_id": null,
+        "pesticide_residue_footnote": "(F): Fat soluble",
+        "pesticide_residue_id": 1,
+        "pesticide_residue_name": "1,1-dichloro-2,2-bis(4-ethylphenyl)ethane  (F) ",
+        "pesticide_residue_version_nbr": 1.0,
+        "product_code": "1040000",
+        "product_id": 375.0,
+        "product_name": "Honey and other apiculture products (7)",
+        "product_parent_id": 312.0,
+        "regulation_number": "Reg. (EC) No 149/2008",
+        "regulation_url": "http://eur-lex.europa.eu/LexUriServ/LexUriServ.do?uri=CELEX:32008R0149:EN:NOT",
+        "voted_date": "23/10/2007"
+      }
+    },
+    {
+      "reason": "Incomplete: mrl_value",
+      "sample": {
+        "applicability": 1.0,
+        "applicability_text": "Applicable",
+        "application_date": "01/09/2008",
+        "footnote_text": null,
+        "included_in_annex": "Annex II",
+        "mrl_lod": null,
+        "mrl_value": null,
+        "mrl_value_only": null,
+        "original_pesticide_residue_id": null,
+        "pesticide_residue_footnote": "(F): Fat soluble",
+        "pesticide_residue_id": 1,
+        "pesticide_residue_name": "1,1-dichloro-2,2-bis(4-ethylphenyl)ethane  (F) ",
+        "pesticide_residue_version_nbr": 1.0,
+        "product_code": "1040000",
+        "product_id": 375.0,
+        "product_name": "Honey and other apiculture products (7)",
+        "product_parent_id": 312.0,
+        "regulation_number": "Reg. (EC) No 149/2008",
+        "regulation_url": "http://eur-lex.europa.eu/LexUriServ/LexUriServ.do?uri=CELEX:32008R0149:EN:NOT",
+        "voted_date": "23/10/2007"
+      }
+    },
+    {
+      "reason": "Incomplete: mrl_value",
+      "sample": {
+        "applicability": 1.0,
+        "applicability_text": "Applicable",
+        "application_date": "01/09/2008",
+        "footnote_text": null,
+        "included_in_annex": "Annex II",
+        "mrl_lod": null,
+        "mrl_value": null,
+        "mrl_value_only": null,
+        "original_pesticide_residue_id": null,
+        "pesticide_residue_footnote": "(F): Fat soluble",
+        "pesticide_residue_id": 1,
+        "pesticide_residue_name": "1,1-dichloro-2,2-bis(4-ethylphenyl)ethane  (F) ",
+        "pesticide_residue_version_nbr": 1.0,
+        "product_code": "1050000",
+        "product_id": 376.0,
+        "product_name": "Amphibians and Reptiles",
+        "product_parent_id": 312.0,
+        "regulation_number": "Reg. (EC) No 149/2008",
+        "regulation_url": "http://eur-lex.europa.eu/LexUriServ/LexUriServ.do?uri=CELEX:32008R0149:EN:NOT",
+        "voted_date": "23/10/2007"
+      }
+    },
+    {
+      "reason": "Incomplete: mrl_value",
+      "sample": {
+        "applicability": 1.0,
+        "applicability_text": "Applicable",
+        "application_date": "01/09/2008",
+        "footnote_text": null,
+        "included_in_annex": "Annex II",
+        "mrl_lod": null,
+        "mrl_value": null,
+        "mrl_value_only": null,
+        "original_pesticide_residue_id": null,
+        "pesticide_residue_footnote": "(F): Fat soluble",
+        "pesticide_residue_id": 1,
+        "pesticide_residue_name": "1,1-dichloro-2,2-bis(4-ethylphenyl)ethane  (F) ",
+        "pesticide_residue_version_nbr": 1.0,
+        "product_code": "1070000",
+        "product_id": 378.0,
+        "product_name": "Wild terrestrial vertebrate animals",
+        "product_parent_id": 312.0,
+        "regulation_number": "Reg. (EC) No 149/2008",
+        "regulation_url": "http://eur-lex.europa.eu/LexUriServ/LexUriServ.do?uri=CELEX:32008R0149:EN:NOT",
+        "voted_date": "23/10/2007"
+      }
+    },
+    {
+      "reason": "Incomplete: mrl_value",
+      "sample": {
+        "applicability": 1.0,
+        "applicability_text": "Applicable",
+        "application_date": "01/09/2008",
+        "footnote_text": null,
+        "included_in_annex": "Annex III",
+        "mrl_lod": null,
+        "mrl_value": null,
+        "mrl_value_only": null,
+        "original_pesticide_residue_id": null,
+        "pesticide_residue_footnote": "(F): Fat soluble",
+        "pesticide_residue_id": 1,
+        "pesticide_residue_name": "1,1-dichloro-2,2-bis(4-ethylphenyl)ethane  (F) ",
+        "pesticide_residue_version_nbr": 1.0,
+        "product_code": "1000000",
+        "product_id": 312.0,
+        "product_name": "PRODUCTS OF ANIMAL ORIGIN -TERRESTRIAL ANIMALS",
+        "product_parent_id": null,
+        "regulation_number": "Reg. (EC) No 149/2008",
+        "regulation_url": "http://eur-lex.europa.eu/LexUriServ/LexUriServ.do?uri=CELEX:32008R0149:EN:NOT",
+        "voted_date": "23/10/2007"
+      }
+    },
+    {
+      "reason": "Incomplete: mrl_value",
+      "sample": {
+        "applicability": 1.0,
+        "applicability_text": "Applicable",
+        "application_date": "01/09/2008",
+        "footnote_text": null,
+        "included_in_annex": "Annex III",
+        "mrl_lod": null,
+        "mrl_value": null,
+        "mrl_value_only": null,
+        "original_pesticide_residue_id": null,
+        "pesticide_residue_footnote": "(F): Fat soluble",
+        "pesticide_residue_id": 1,
+        "pesticide_residue_name": "1,1-dichloro-2,2-bis(4-ethylphenyl)ethane  (F) ",
+        "pesticide_residue_version_nbr": 1.0,
+        "product_code": "1050000",
+        "product_id": 376.0,
+        "product_name": "Amphibians and Reptiles",
+        "product_parent_id": 312.0,
+        "regulation_number": "Reg. (EC) No 149/2008",
+        "regulation_url": "http://eur-lex.europa.eu/LexUriServ/LexUriServ.do?uri=CELEX:32008R0149:EN:NOT",
+        "voted_date": "23/10/2007"
+      }
+    },
+    {
+      "reason": "Incomplete: mrl_value",
+      "sample": {
+        "applicability": 1.0,
+        "applicability_text": "Applicable",
+        "application_date": "01/09/2008",
+        "footnote_text": null,
+        "included_in_annex": "Annex II",
+        "mrl_lod": null,
+        "mrl_value": null,
+        "mrl_value_only": null,
+        "original_pesticide_residue_id": null,
+        "pesticide_residue_footnote": "(F): Fat soluble",
+        "pesticide_residue_id": 1,
+        "pesticide_residue_name": "1,1-dichloro-2,2-bis(4-ethylphenyl)ethane  (F) ",
+        "pesticide_residue_version_nbr": 1.0,
+        "product_code": "1000000",
+        "product_id": 312.0,
+        "product_name": "PRODUCTS OF ANIMAL ORIGIN -TERRESTRIAL ANIMALS",
+        "product_parent_id": null,
+        "regulation_number": "Reg. (EC) No 149/2008",
+        "regulation_url": "http://eur-lex.europa.eu/LexUriServ/LexUriServ.do?uri=CELEX:32008R0149:EN:NOT",
+        "voted_date": "23/10/2007"
+      }
+    },
+    {
+      "reason": "Incomplete: mrl_value",
+      "sample": {
+        "applicability": 1.0,
+        "applicability_text": "Applicable",
+        "application_date": "01/09/2008",
+        "footnote_text": null,
+        "included_in_annex": "Annex III",
+        "mrl_lod": null,
+        "mrl_value": null,
+        "mrl_value_only": null,
+        "original_pesticide_residue_id": null,
+        "pesticide_residue_footnote": "(F): Fat soluble",
+        "pesticide_residue_id": 1,
+        "pesticide_residue_name": "1,1-dichloro-2,2-bis(4-ethylphenyl)ethane  (F) ",
+        "pesticide_residue_version_nbr": 1.0,
+        "product_code": "1070000",
+        "product_id": 378.0,
+        "product_name": "Wild terrestrial vertebrate animals",
+        "product_parent_id": 312.0,
+        "regulation_number": "Reg. (EC) No 149/2008",
+        "regulation_url": "http://eur-lex.europa.eu/LexUriServ/LexUriServ.do?uri=CELEX:32008R0149:EN:NOT",
+        "voted_date": "23/10/2007"
+      }
+    },
+    {
+      "reason": "Incomplete: mrl_value",
+      "sample": {
+        "applicability": 1.0,
+        "applicability_text": "Applicable",
+        "application_date": "01/09/2008",
+        "footnote_text": null,
+        "included_in_annex": "Annex II",
+        "mrl_lod": null,
+        "mrl_value": null,
+        "mrl_value_only": null,
+        "original_pesticide_residue_id": null,
+        "pesticide_residue_footnote": "(F): Fat soluble",
+        "pesticide_residue_id": 2,
+        "pesticide_residue_name": "1,2-dibromoethane (ethylene dibromide) (F) ",
+        "pesticide_residue_version_nbr": 1.0,
+        "product_code": "0402000",
+        "product_id": 225.0,
+        "product_name": "Oil fruits",
+        "product_parent_id": 207.0,
+        "regulation_number": "Reg. (EC) No 149/2008",
+        "regulation_url": "http://eur-lex.europa.eu/LexUriServ/LexUriServ.do?uri=CELEX:32008R0149:EN:NOT",
+        "voted_date": "23/10/2007"
+      }
+    },
+    {
+      "reason": "Conflicting key",
+      "sample": {
+        "current": {
+          "commodity": "Others (2)",
+          "effective_date": "01/11/2018",
+          "mrl": "0.02*",
+          "pesticide": "Abamectin (sum of avermectin B1a, avermectin B1b and delta-8,9 isomer of avermectin B1a, expressed as avermectin B1a) (R) (F)",
+          "raw": {
+            "applicability": 2.0,
+            "applicability_text": "No longer applicable",
+            "application_date": "01/11/2018",
+            "footnote_text": null,
+            "included_in_annex": "Annex II",
+            "mrl_lod": "*",
+            "mrl_value": "0.02*",
+            "mrl_value_only": "0.02",
+            "original_pesticide_residue_id": null,
+            "pesticide_residue_footnote": "(R): Abamectin — code 1000000 except 1040000: avermectin B1a",
+            "pesticide_residue_id": 8,
+            "pesticide_residue_name": "Abamectin (sum of avermectin B1a, avermectin B1b and delta-8,9 isomer of avermectin B1a, expressed as avermectin B1a) (R) (F) ",
+            "pesticide_residue_version_nbr": 1.0,
+            "product_code": "0256990",
+            "product_id": 177.0,
+            "product_name": "Others (2)",
+            "product_parent_id": 166.0,
+            "regulation_number": "Reg. (EU) 2018/1514",
+            "regulation_url": "http://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1514",
+            "voted_date": "14/06/2018"
+          },
+          "reference": "Reg. (EU) 2018/1514",
+          "source": "http://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1514",
+          "unit": "mg/kg"
+        },
+        "date": "2026-12-01T17:29:17.157937+00:00",
+        "different_raw_fields": {
+          "pesticide_residue_footnote": {
+            "current": "(R): Abamectin — code 1000000 except 1040000: avermectin B1a",
+            "previous": "(F): Fat soluble"
+          }
+        },
+        "key": "[\"8\", \"0256990\", \"Annex II\", \"1.0\", \"01/11/2018\", \"Reg. (EU) 2018/1514\"]",
+        "previous": {
+          "commodity": "Others (2)",
+          "effective_date": "01/11/2018",
+          "mrl": "0.02*",
+          "pesticide": "Abamectin (sum of avermectin B1a, avermectin B1b and delta-8,9 isomer of avermectin B1a, expressed as avermectin B1a) (R) (F)",
+          "raw": {
+            "applicability": 2.0,
+            "applicability_text": "No longer applicable",
+            "application_date": "01/11/2018",
+            "footnote_text": null,
+            "included_in_annex": "Annex II",
+            "mrl_lod": "*",
+            "mrl_value": "0.02*",
+            "mrl_value_only": "0.02",
+            "original_pesticide_residue_id": null,
+            "pesticide_residue_footnote": "(F): Fat soluble",
+            "pesticide_residue_id": 8,
+            "pesticide_residue_name": "Abamectin (sum of avermectin B1a, avermectin B1b and delta-8,9 isomer of avermectin B1a, expressed as avermectin B1a) (R) (F) ",
+            "pesticide_residue_version_nbr": 1.0,
+            "product_code": "0256990",
+            "product_id": 177.0,
+            "product_name": "Others (2)",
+            "product_parent_id": 166.0,
+            "regulation_number": "Reg. (EU) 2018/1514",
+            "regulation_url": "http://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1514",
+            "voted_date": "14/06/2018"
+          },
+          "reference": "Reg. (EU) 2018/1514",
+          "source": "http://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1514",
+          "unit": "mg/kg"
+        },
+        "total_api_rows": 523511
+      }
+    },
+    {
+      "reason": "Conflicting key",
+      "sample": {
+        "current": {
+          "commodity": "Others (2)",
+          "effective_date": "01/11/2018",
+          "mrl": "0.05*",
+          "pesticide": "Abamectin (sum of avermectin B1a, avermectin B1b and delta-8,9 isomer of avermectin B1a, expressed as avermectin B1a) (R) (F)",
+          "raw": {
+            "applicability": 2.0,
+            "applicability_text": "No longer applicable",
+            "application_date": "01/11/2018",
+            "footnote_text": null,
+            "included_in_annex": "Annex II",
+            "mrl_lod": "*",
+            "mrl_value": "0.05*",
+            "mrl_value_only": "0.05",
+            "original_pesticide_residue_id": null,
+            "pesticide_residue_footnote": "(R): Abamectin — code 1000000 except 1040000: avermectin B1a",
+            "pesticide_residue_id": 8,
+            "pesticide_residue_name": "Abamectin (sum of avermectin B1a, avermectin B1b and delta-8,9 isomer of avermectin B1a, expressed as avermectin B1a) (R) (F) ",
+            "pesticide_residue_version_nbr": 1.0,
+            "product_code": "0820990",
+            "product_id": 287.0,
+            "product_name": "Others (2)",
+            "product_parent_id": 278.0,
+            "regulation_number": "Reg. (EU) 2018/1514",
+            "regulation_url": "http://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1514",
+            "voted_date": "14/06/2018"
+          },
+          "reference": "Reg. (EU) 2018/1514",
+          "source": "http://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1514",
+          "unit": "mg/kg"
+        },
+        "date": "2026-12-01T17:29:17.158010+00:00",
+        "different_raw_fields": {
+          "pesticide_residue_footnote": {
+            "current": "(R): Abamectin — code 1000000 except 1040000: avermectin B1a",
+            "previous": "(F): Fat soluble"
+          }
+        },
+        "key": "[\"8\", \"0820990\", \"Annex II\", \"1.0\", \"01/11/2018\", \"Reg. (EU) 2018/1514\"]",
+        "previous": {
+          "commodity": "Others (2)",
+          "effective_date": "01/11/2018",
+          "mrl": "0.05*",
+          "pesticide": "Abamectin (sum of avermectin B1a, avermectin B1b and delta-8,9 isomer of avermectin B1a, expressed as avermectin B1a) (R) (F)",
+          "raw": {
+            "applicability": 2.0,
+            "applicability_text": "No longer applicable",
+            "application_date": "01/11/2018",
+            "footnote_text": null,
+            "included_in_annex": "Annex II",
+            "mrl_lod": "*",
+            "mrl_value": "0.05*",
+            "mrl_value_only": "0.05",
+            "original_pesticide_residue_id": null,
+            "pesticide_residue_footnote": "(F): Fat soluble",
+            "pesticide_residue_id": 8,
+            "pesticide_residue_name": "Abamectin (sum of avermectin B1a, avermectin B1b and delta-8,9 isomer of avermectin B1a, expressed as avermectin B1a) (R) (F) ",
+            "pesticide_residue_version_nbr": 1.0,
+            "product_code": "0820990",
+            "product_id": 287.0,
+            "product_name": "Others (2)",
+            "product_parent_id": 278.0,
+            "regulation_number": "Reg. (EU) 2018/1514",
+            "regulation_url": "http://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1514",
+            "voted_date": "14/06/2018"
+          },
+          "reference": "Reg. (EU) 2018/1514",
+          "source": "http://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1514",
+          "unit": "mg/kg"
+        },
+        "total_api_rows": 523511
+      }
+    },
+    {
+      "reason": "Conflicting key",
+      "sample": {
+        "current": {
+          "commodity": "Chicory roots",
+          "effective_date": "01/11/2018",
+          "mrl": "0.01*",
+          "pesticide": "Abamectin (sum of avermectin B1a, avermectin B1b and delta-8,9 isomer of avermectin B1a, expressed as avermectin B1a) (R) (F)",
+          "raw": {
+            "applicability": 2.0,
+            "applicability_text": "No longer applicable",
+            "application_date": "01/11/2018",
+            "footnote_text": null,
+            "included_in_annex": "Annex II",
+            "mrl_lod": "*",
+            "mrl_value": "0.01*",
+            "mrl_value_only": "0.01",
+            "original_pesticide_residue_id": null,
+            "pesticide_residue_footnote": "(R): Abamectin — code 1000000 except 1040000: avermectin B1a",
+            "pesticide_residue_id": 8,
+            "pesticide_residue_name": "Abamectin (sum of avermectin B1a, avermectin B1b and delta-8,9 isomer of avermectin B1a, expressed as avermectin B1a) (R) (F) ",
+            "pesticide_residue_version_nbr": 1.0,
+            "product_code": "0900030",
+            "product_id": 310.0,
+            "product_name": "Chicory roots",
+            "product_parent_id": 307.0,
+            "regulation_number": "Reg. (EU) 2018/1514",
+            "regulation_url": "http://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1514",
+            "voted_date": "14/06/2018"
+          },
+          "reference": "Reg. (EU) 2018/1514",
+          "source": "http://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1514",
+          "unit": "mg/kg"
+        },
+        "date": "2026-12-01T17:29:17.158034+00:00",
+        "different_raw_fields": {
+          "pesticide_residue_footnote": {
+            "current": "(R): Abamectin — code 1000000 except 1040000: avermectin B1a",
+            "previous": "(F): Fat soluble"
+          }
+        },
+        "key": "[\"8\", \"0900030\", \"Annex II\", \"1.0\", \"01/11/2018\", \"Reg. (EU) 2018/1514\"]",
+        "previous": {
+          "commodity": "Chicory roots",
+          "effective_date": "01/11/2018",
+          "mrl": "0.01*",
+          "pesticide": "Abamectin (sum of avermectin B1a, avermectin B1b and delta-8,9 isomer of avermectin B1a, expressed as avermectin B1a) (R) (F)",
+          "raw": {
+            "applicability": 2.0,
+            "applicability_text": "No longer applicable",
+            "application_date": "01/11/2018",
+            "footnote_text": null,
+            "included_in_annex": "Annex II",
+            "mrl_lod": "*",
+            "mrl_value": "0.01*",
+            "mrl_value_only": "0.01",
+            "original_pesticide_residue_id": null,
+            "pesticide_residue_footnote": "(F): Fat soluble",
+            "pesticide_residue_id": 8,
+            "pesticide_residue_name": "Abamectin (sum of avermectin B1a, avermectin B1b and delta-8,9 isomer of avermectin B1a, expressed as avermectin B1a) (R) (F) ",
+            "pesticide_residue_version_nbr": 1.0,
+            "product_code": "0900030",
+            "product_id": 310.0,
+            "product_name": "Chicory roots",
+            "product_parent_id": 307.0,
+            "regulation_number": "Reg. (EU) 2018/1514",
+            "regulation_url": "http://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1514",
+            "voted_date": "14/06/2018"
+          },
+          "reference": "Reg. (EU) 2018/1514",
+          "source": "http://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1514",
+          "unit": "mg/kg"
+        },
+        "total_api_rows": 523511
+      }
+    },
+    {
+      "reason": "Conflicting key",
+      "sample": {
+        "current": {
+          "commodity": "Others (2)",
+          "effective_date": "01/11/2018",
+          "mrl": "0.01*",
+          "pesticide": "Abamectin (sum of avermectin B1a, avermectin B1b and delta-8,9 isomer of avermectin B1a, expressed as avermectin B1a) (R) (F)",
+          "raw": {
+            "applicability": 2.0,
+            "applicability_text": "No longer applicable",
+            "application_date": "01/11/2018",
+            "footnote_text": null,
+            "included_in_annex": "Annex II",
+            "mrl_lod": "*",
+            "mrl_value": "0.01*",
+            "mrl_value_only": "0.01",
+            "original_pesticide_residue_id": null,
+            "pesticide_residue_footnote": "(F): Fat soluble",
+            "pesticide_residue_id": 8,
+            "pesticide_residue_name": "Abamectin (sum of avermectin B1a, avermectin B1b and delta-8,9 isomer of avermectin B1a, expressed as avermectin B1a) (R) (F) ",
+            "pesticide_residue_version_nbr": 1.0,
+            "product_code": "0252990",
+            "product_id": 162.0,
+            "product_name": "Others (2)",
+            "product_parent_id": 158.0,
+            "regulation_number": "Reg. (EU) 2018/1514",
+            "regulation_url": "http://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1514",
+            "voted_date": "14/06/2018"
+          },
+          "reference": "Reg. (EU) 2018/1514",
+          "source": "http://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1514",
+          "unit": "mg/kg"
+        },
+        "date": "2026-12-01T17:29:17.159416+00:00",
+        "different_raw_fields": {
+          "pesticide_residue_footnote": {
+            "current": "(F): Fat soluble",
+            "previous": "(R): Abamectin — code 1000000 except 1040000: avermectin B1a"
+          }
+        },
+        "key": "[\"8\", \"0252990\", \"Annex II\", \"1.0\", \"01/11/2018\", \"Reg. (EU) 2018/1514\"]",
+        "previous": {
+          "commodity": "Others (2)",
+          "effective_date": "01/11/2018",
+          "mrl": "0.01*",
+          "pesticide": "Abamectin (sum of avermectin B1a, avermectin B1b and delta-8,9 isomer of avermectin B1a, expressed as avermectin B1a) (R) (F)",
+          "raw": {
+            "applicability": 2.0,
+            "applicability_text": "No longer applicable",
+            "application_date": "01/11/2018",
+            "footnote_text": null,
+            "included_in_annex": "Annex II",
+            "mrl_lod": "*",
+            "mrl_value": "0.01*",
+            "mrl_value_only": "0.01",
+            "original_pesticide_residue_id": null,
+            "pesticide_residue_footnote": "(R): Abamectin — code 1000000 except 1040000: avermectin B1a",
+            "pesticide_residue_id": 8,
+            "pesticide_residue_name": "Abamectin (sum of avermectin B1a, avermectin B1b and delta-8,9 isomer of avermectin B1a, expressed as avermectin B1a) (R) (F) ",
+            "pesticide_residue_version_nbr": 1.0,
+            "product_code": "0252990",
+            "product_id": 162.0,
+            "product_name": "Others (2)",
+            "product_parent_id": 158.0,
+            "regulation_number": "Reg. (EU) 2018/1514",
+            "regulation_url": "http://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1514",
+            "voted_date": "14/06/2018"
+          },
+          "reference": "Reg. (EU) 2018/1514",
+          "source": "http://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1514",
+          "unit": "mg/kg"
+        },
+        "total_api_rows": 523511
+      }
+    },
+    {
+      "reason": "Conflicting key",
+      "sample": {
+        "current": {
+          "commodity": "Barley",
+          "effective_date": "01/11/2018",
+          "mrl": "0.01*",
+          "pesticide": "Abamectin (sum of avermectin B1a, avermectin B1b and delta-8,9 isomer of avermectin B1a, expressed as avermectin B1a) (R) (F)",
+          "raw": {
+            "applicability": 2.0,
+            "applicability_text": "No longer applicable",
+            "application_date": "01/11/2018",
+            "footnote_text": null,
+            "included_in_annex": "Annex II",
+            "mrl_lod": "*",
+            "mrl_value": "0.01*",
+            "mrl_value_only": "0.01",
+            "original_pesticide_residue_id": null,
+            "pesticide_residue_footnote": "(F): Fat soluble",
+            "pesticide_residue_id": 8,
+            "pesticide_residue_name": "Abamectin (sum of avermectin B1a, avermectin B1b and delta-8,9 isomer of avermectin B1a, expressed as avermectin B1a) (R) (F) ",
+            "pesticide_residue_version_nbr": 1.0,
+            "product_code": "0500010",
+            "product_id": 232.0,
+            "product_name": "Barley",
+            "product_parent_id": 231.0,
+            "regulation_number": "Reg. (EU) 2018/1514",
+            "regulation_url": "http://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1514",
+            "voted_date": "14/06/2018"
+          },
+          "reference": "Reg. (EU) 2018/1514",
+          "source": "http://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1514",
+          "unit": "mg/kg"
+        },
+        "date": "2026-12-01T17:29:17.159455+00:00",
+        "different_raw_fields": {
+          "pesticide_residue_footnote": {
+            "current": "(F): Fat soluble",
+            "previous": "(R): Abamectin — code 1000000 except 1040000: avermectin B1a"
+          }
+        },
+        "key": "[\"8\", \"0500010\", \"Annex II\", \"1.0\", \"01/11/2018\", \"Reg. (EU) 2018/1514\"]",
+        "previous": {
+          "commodity": "Barley",
+          "effective_date": "01/11/2018",
+          "mrl": "0.01*",
+          "pesticide": "Abamectin (sum of avermectin B1a, avermectin B1b and delta-8,9 isomer of avermectin B1a, expressed as avermectin B1a) (R) (F)",
+          "raw": {
+            "applicability": 2.0,
+            "applicability_text": "No longer applicable",
+            "application_date": "01/11/2018",
+            "footnote_text": null,
+            "included_in_annex": "Annex II",
+            "mrl_lod": "*",
+            "mrl_value": "0.01*",
+            "mrl_value_only": "0.01",
+            "original_pesticide_residue_id": null,
+            "pesticide_residue_footnote": "(R): Abamectin — code 1000000 except 1040000: avermectin B1a",
+            "pesticide_residue_id": 8,
+            "pesticide_residue_name": "Abamectin (sum of avermectin B1a, avermectin B1b and delta-8,9 isomer of avermectin B1a, expressed as avermectin B1a) (R) (F) ",
+            "pesticide_residue_version_nbr": 1.0,
+            "product_code": "0500010",
+            "product_id": 232.0,
+            "product_name": "Barley",
+            "product_parent_id": 231.0,
+            "regulation_number": "Reg. (EU) 2018/1514",
+            "regulation_url": "http://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1514",
+            "voted_date": "14/06/2018"
+          },
+          "reference": "Reg. (EU) 2018/1514",
+          "source": "http://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1514",
+          "unit": "mg/kg"
+        },
+        "total_api_rows": 523511
+      }
+    },
+    {
+      "reason": "Conflicting key",
+      "sample": {
+        "current": {
+          "commodity": "Others (2)",
+          "effective_date": "20/08/2023",
+          "mrl": "0.01*",
+          "pesticide": "Abamectin (sum of avermectin B1a, avermectin B1b and delta-8,9 isomer of avermectin B1a, expressed as avermectin B1a) (R) (F)",
+          "raw": {
+            "applicability": 1.0,
+            "applicability_text": "Applicable",
+            "application_date": "20/08/2023",
+            "footnote_text": null,
+            "included_in_annex": "Annex II",
+            "mrl_lod": "*",
+            "mrl_value": "0.01*",
+            "mrl_value_only": "0.01",
+            "original_pesticide_residue_id": null,
+            "pesticide_residue_footnote": "(F): Fat soluble",
+            "pesticide_residue_id": 8,
+            "pesticide_residue_name": "Abamectin (sum of avermectin B1a, avermectin B1b and delta-8,9 isomer of avermectin B1a, expressed as avermectin B1a) (R) (F) ",
+            "pesticide_residue_version_nbr": 1.0,
+            "product_code": "1013990",
+            "product_id": 334.0,
+            "product_name": "Others (2)",
+            "product_parent_id": 328.0,
+            "regulation_number": "Reg. (EU) 2023/198",
+            "regulation_url": "http://data.europa.eu/eli/reg/2023/198/oj",
+            "voted_date": "27/09/2022"
+          },
+          "reference": "Reg. (EU) 2023/198",
+          "source": "http://data.europa.eu/eli/reg/2023/198/oj",
+          "unit": "mg/kg"
+        },
+        "date": "2026-12-01T17:29:17.159825+00:00",
+        "different_raw_fields": {
+          "pesticide_residue_footnote": {
+            "current": "(F): Fat soluble",
+            "previous": "(R): Abamectin — code 1000000 except 1040000: avermectin B1a"
+          }
+        },
+        "key": "[\"8\", \"1013990\", \"Annex II\", \"1.0\", \"20/08/2023\", \"Reg. (EU) 2023/198\"]",
+        "previous": {
+          "commodity": "Others (2)",
+          "effective_date": "20/08/2023",
+          "mrl": "0.01*",
+          "pesticide": "Abamectin (sum of avermectin B1a, avermectin B1b and delta-8,9 isomer of avermectin B1a, expressed as avermectin B1a) (R) (F)",
+          "raw": {
+            "applicability": 1.0,
+            "applicability_text": "Applicable",
+            "application_date": "20/08/2023",
+            "footnote_text": null,
+            "included_in_annex": "Annex II",
+            "mrl_lod": "*",
+            "mrl_value": "0.01*",
+            "mrl_value_only": "0.01",
+            "original_pesticide_residue_id": null,
+            "pesticide_residue_footnote": "(R): Abamectin — code 1000000 except 1040000: avermectin B1a",
+            "pesticide_residue_id": 8,
+            "pesticide_residue_name": "Abamectin (sum of avermectin B1a, avermectin B1b and delta-8,9 isomer of avermectin B1a, expressed as avermectin B1a) (R) (F) ",
+            "pesticide_residue_version_nbr": 1.0,
+            "product_code": "1013990",
+            "product_id": 334.0,
+            "product_name": "Others (2)",
+            "product_parent_id": 328.0,
+            "regulation_number": "Reg. (EU) 2023/198",
+            "regulation_url": "http://data.europa.eu/eli/reg/2023/198/oj",
+            "voted_date": "27/09/2022"
+          },
+          "reference": "Reg. (EU) 2023/198",
+          "source": "http://data.europa.eu/eli/reg/2023/198/oj",
+          "unit": "mg/kg"
+        },
+        "total_api_rows": 523511
+      }
+    },
+    {
+      "reason": "Conflicting key",
+      "sample": {
+        "current": {
+          "commodity": "Almonds",
+          "effective_date": "01/11/2018",
+          "mrl": "0.02",
+          "pesticide": "Abamectin (sum of avermectin B1a, avermectin B1b and delta-8,9 isomer of avermectin B1a, expressed as avermectin B1a) (R) (F)",
+          "raw": {
+            "applicability": 2.0,
+            "applicability_text": "No longer applicable",
+            "application_date": "01/11/2018",
+            "footnote_text": "The European Food Safety Authority identified some information on analytical methods and residue trials as unavailable. When re-viewing the MRL, the Commission will take into account the information referred to in the first sentence, if it is submitted by 19 November 2017, or, if that information is not submitted by that date, the lack of it.",
+            "included_in_annex": "Annex II",
+            "mrl_lod": null,
+            "mrl_value": "0.02",
+            "mrl_value_only": "0.02",
+            "original_pesticide_residue_id": null,
+            "pesticide_residue_footnote": "(R): Abamectin — code 1000000 except 1040000: avermectin B1a",
+            "pesticide_residue_id": 8,
+            "pesticide_residue_name": "Abamectin (sum of avermectin B1a, avermectin B1b and delta-8,9 isomer of avermectin B1a, expressed as avermectin B1a) (R) (F) ",
+            "pesticide_residue_version_nbr": 1.0,
+            "product_code": "0120010",
+            "product_id": 10.0,
+            "product_name": "Almonds",
+            "product_parent_id": 9.0,
+            "regulation_number": "Reg. (EU) 2018/1514",
+            "regulation_url": "http://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1514",
+            "voted_date": "14/06/2018"
+          },
+          "reference": "Reg. (EU) 2018/1514",
+          "source": "http://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1514",
+          "unit": "mg/kg"
+        },
+        "date": "2026-12-01T17:29:17.159869+00:00",
+        "different_raw_fields": {
+          "pesticide_residue_footnote": {
+            "current": "(R): Abamectin — code 1000000 except 1040000: avermectin B1a",
+            "previous": "(F): Fat soluble"
+          }
+        },
+        "key": "[\"8\", \"0120010\", \"Annex II\", \"1.0\", \"01/11/2018\", \"Reg. (EU) 2018/1514\"]",
+        "previous": {
+          "commodity": "Almonds",
+          "effective_date": "01/11/2018",
+          "mrl": "0.02",
+          "pesticide": "Abamectin (sum of avermectin B1a, avermectin B1b and delta-8,9 isomer of avermectin B1a, expressed as avermectin B1a) (R) (F)",
+          "raw": {
+            "applicability": 2.0,
+            "applicability_text": "No longer applicable",
+            "application_date": "01/11/2018",
+            "footnote_text": "The European Food Safety Authority identified some information on analytical methods and residue trials as unavailable. When re-viewing the MRL, the Commission will take into account the information referred to in the first sentence, if it is submitted by 19 November 2017, or, if that information is not submitted by that date, the lack of it.",
+            "included_in_annex": "Annex II",
+            "mrl_lod": null,
+            "mrl_value": "0.02",
+            "mrl_value_only": "0.02",
+            "original_pesticide_residue_id": null,
+            "pesticide_residue_footnote": "(F): Fat soluble",
+            "pesticide_residue_id": 8,
+            "pesticide_residue_name": "Abamectin (sum of avermectin B1a, avermectin B1b and delta-8,9 isomer of avermectin B1a, expressed as avermectin B1a) (R) (F) ",
+            "pesticide_residue_version_nbr": 1.0,
+            "product_code": "0120010",
+            "product_id": 10.0,
+            "product_name": "Almonds",
+            "product_parent_id": 9.0,
+            "regulation_number": "Reg. (EU) 2018/1514",
+            "regulation_url": "http://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1514",
+            "voted_date": "14/06/2018"
+          },
+          "reference": "Reg. (EU) 2018/1514",
+          "source": "http://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1514",
+          "unit": "mg/kg"
+        },
+        "total_api_rows": 523511
+      }
+    },
+    {
+      "reason": "Conflicting key",
+      "sample": {
+        "current": {
+          "commodity": "Quinces",
+          "effective_date": "01/11/2018",
+          "mrl": "0.03",
+          "pesticide": "Abamectin (sum of avermectin B1a, avermectin B1b and delta-8,9 isomer of avermectin B1a, expressed as avermectin B1a) (R) (F)",
+          "raw": {
+            "applicability": 2.0,
+            "applicability_text": "No longer applicable",
+            "application_date": "01/11/2018",
+            "footnote_text": "The European Food Safety Authority identified some information on residue trials as unavailable. When re-viewing the MRL, the Commission will take into account the information referred to in the first sentence, if it is submitted by 19 November 2017, or, if that information is not submitted by that date, the lack of it.",
+            "included_in_annex": "Annex II",
+            "mrl_lod": null,
+            "mrl_value": "0.03",
+            "mrl_value_only": "0.03",
+            "original_pesticide_residue_id": null,
+            "pesticide_residue_footnote": "(R): Abamectin — code 1000000 except 1040000: avermectin B1a",
+            "pesticide_residue_id": 8,
+            "pesticide_residue_name": "Abamectin (sum of avermectin B1a, avermectin B1b and delta-8,9 isomer of avermectin B1a, expressed as avermectin B1a) (R) (F) ",
+            "pesticide_residue_version_nbr": 1.0,
+            "product_code": "0130030",
+            "product_id": 25.0,
+            "product_name": "Quinces",
+            "product_parent_id": 22.0,
+            "regulation_number": "Reg. (EU) 2018/1514",
+            "regulation_url": "http://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1514",
+            "voted_date": "14/06/2018"
+          },
+          "reference": "Reg. (EU) 2018/1514",
+          "source": "http://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1514",
+          "unit": "mg/kg"
+        },
+        "date": "2026-12-01T17:29:17.159886+00:00",
+        "different_raw_fields": {
+          "pesticide_residue_footnote": {
+            "current": "(R): Abamectin — code 1000000 except 1040000: avermectin B1a",
+            "previous": "(F): Fat soluble"
+          }
+        },
+        "key": "[\"8\", \"0130030\", \"Annex II\", \"1.0\", \"01/11/2018\", \"Reg. (EU) 2018/1514\"]",
+        "previous": {
+          "commodity": "Quinces",
+          "effective_date": "01/11/2018",
+          "mrl": "0.03",
+          "pesticide": "Abamectin (sum of avermectin B1a, avermectin B1b and delta-8,9 isomer of avermectin B1a, expressed as avermectin B1a) (R) (F)",
+          "raw": {
+            "applicability": 2.0,
+            "applicability_text": "No longer applicable",
+            "application_date": "01/11/2018",
+            "footnote_text": "The European Food Safety Authority identified some information on residue trials as unavailable. When re-viewing the MRL, the Commission will take into account the information referred to in the first sentence, if it is submitted by 19 November 2017, or, if that information is not submitted by that date, the lack of it.",
+            "included_in_annex": "Annex II",
+            "mrl_lod": null,
+            "mrl_value": "0.03",
+            "mrl_value_only": "0.03",
+            "original_pesticide_residue_id": null,
+            "pesticide_residue_footnote": "(F): Fat soluble",
+            "pesticide_residue_id": 8,
+            "pesticide_residue_name": "Abamectin (sum of avermectin B1a, avermectin B1b and delta-8,9 isomer of avermectin B1a, expressed as avermectin B1a) (R) (F) ",
+            "pesticide_residue_version_nbr": 1.0,
+            "product_code": "0130030",
+            "product_id": 25.0,
+            "product_name": "Quinces",
+            "product_parent_id": 22.0,
+            "regulation_number": "Reg. (EU) 2018/1514",
+            "regulation_url": "http://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1514",
+            "voted_date": "14/06/2018"
+          },
+          "reference": "Reg. (EU) 2018/1514",
+          "source": "http://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1514",
+          "unit": "mg/kg"
+        },
+        "total_api_rows": 523511
+      }
+    },
+    {
+      "reason": "Conflicting key",
+      "sample": {
+        "current": {
+          "commodity": "Avocados",
+          "effective_date": "01/11/2018",
+          "mrl": "0.01*",
+          "pesticide": "Abamectin (sum of avermectin B1a, avermectin B1b and delta-8,9 isomer of avermectin B1a, expressed as avermectin B1a) (R) (F)",
+          "raw": {
+            "applicability": 2.0,
+            "applicability_text": "No longer applicable",
+            "application_date": "01/11/2018",
+            "footnote_text": null,
+            "included_in_annex": "Annex II",
+            "mrl_lod": "*",
+            "mrl_value": "0.01*",
+            "mrl_value_only": "0.01",
+            "original_pesticide_residue_id": null,
+            "pesticide_residue_footnote": "(R): Abamectin — code 1000000 except 1040000: avermectin B1a",
+            "pesticide_residue_id": 8,
+            "pesticide_residue_name": "Abamectin (sum of avermectin B1a, avermectin B1b and delta-8,9 isomer of avermectin B1a, expressed as avermectin B1a) (R) (F) ",
+            "pesticide_residue_version_nbr": 1.0,
+            "product_code": "0163010",
+            "product_id": 74.0,
+            "product_name": "Avocados",
+            "product_parent_id": 73.0,
+            "regulation_number": "Reg. (EU) 2018/1514",
+            "regulation_url": "http://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1514",
+            "voted_date": "14/06/2018"
+          },
+          "reference": "Reg. (EU) 2018/1514",
+          "source": "http://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1514",
+          "unit": "mg/kg"
+        },
+        "date": "2026-12-01T17:29:17.159908+00:00",
+        "different_raw_fields": {
+          "pesticide_residue_footnote": {
+            "current": "(R): Abamectin — code 1000000 except 1040000: avermectin B1a",
+            "previous": "(F): Fat soluble"
+          }
+        },
+        "key": "[\"8\", \"0163010\", \"Annex II\", \"1.0\", \"01/11/2018\", \"Reg. (EU) 2018/1514\"]",
+        "previous": {
+          "commodity": "Avocados",
+          "effective_date": "01/11/2018",
+          "mrl": "0.01*",
+          "pesticide": "Abamectin (sum of avermectin B1a, avermectin B1b and delta-8,9 isomer of avermectin B1a, expressed as avermectin B1a) (R) (F)",
+          "raw": {
+            "applicability": 2.0,
+            "applicability_text": "No longer applicable",
+            "application_date": "01/11/2018",
+            "footnote_text": null,
+            "included_in_annex": "Annex II",
+            "mrl_lod": "*",
+            "mrl_value": "0.01*",
+            "mrl_value_only": "0.01",
+            "original_pesticide_residue_id": null,
+            "pesticide_residue_footnote": "(F): Fat soluble",
+            "pesticide_residue_id": 8,
+            "pesticide_residue_name": "Abamectin (sum of avermectin B1a, avermectin B1b and delta-8,9 isomer of avermectin B1a, expressed as avermectin B1a) (R) (F) ",
+            "pesticide_residue_version_nbr": 1.0,
+            "product_code": "0163010",
+            "product_id": 74.0,
+            "product_name": "Avocados",
+            "product_parent_id": 73.0,
+            "regulation_number": "Reg. (EU) 2018/1514",
+            "regulation_url": "http://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1514",
+            "voted_date": "14/06/2018"
+          },
+          "reference": "Reg. (EU) 2018/1514",
+          "source": "http://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1514",
+          "unit": "mg/kg"
+        },
+        "total_api_rows": 523511
+      }
+    },
+    {
+      "reason": "Conflicting key",
+      "sample": {
+        "current": {
+          "commodity": "Rose",
+          "effective_date": "20/08/2023",
+          "mrl": "0.05*",
+          "pesticide": "Abamectin (sum of avermectin B1a, avermectin B1b and delta-8,9 isomer of avermectin B1a, expressed as avermectin B1a) (R) (F)",
+          "raw": {
+            "applicability": 1.0,
+            "applicability_text": "Applicable",
+            "application_date": "20/08/2023",
+            "footnote_text": null,
+            "included_in_annex": "Annex II",
+            "mrl_lod": "*",
+            "mrl_value": "0.05*",
+            "mrl_value_only": "0.05",
+            "original_pesticide_residue_id": null,
+            "pesticide_residue_footnote": "(R): Abamectin — code 1000000 except 1040000: avermectin B1a",
+            "pesticide_residue_id": 8,
+            "pesticide_residue_name": "Abamectin (sum of avermectin B1a, avermectin B1b and delta-8,9 isomer of avermectin B1a, expressed as avermectin B1a) (R) (F) ",
+            "pesticide_residue_version_nbr": 1.0,
+            "product_code": "0631030",
+            "product_id": 249.0,
+            "product_name": "Rose",
+            "product_parent_id": 246.0,
+            "regulation_number": "Reg. (EU) 2023/198",
+            "regulation_url": "http://data.europa.eu/eli/reg/2023/198/oj",
+            "voted_date": "27/09/2022"
+          },
+          "reference": "Reg. (EU) 2023/198",
+          "source": "http://data.europa.eu/eli/reg/2023/198/oj",
+          "unit": "mg/kg"
+        },
+        "date": "2026-12-01T17:29:17.160177+00:00",
+        "different_raw_fields": {
+          "pesticide_residue_footnote": {
+            "current": "(R): Abamectin — code 1000000 except 1040000: avermectin B1a",
+            "previous": "(F): Fat soluble"
+          }
+        },
+        "key": "[\"8\", \"0631030\", \"Annex II\", \"1.0\", \"20/08/2023\", \"Reg. (EU) 2023/198\"]",
+        "previous": {
+          "commodity": "Rose",
+          "effective_date": "20/08/2023",
+          "mrl": "0.05*",
+          "pesticide": "Abamectin (sum of avermectin B1a, avermectin B1b and delta-8,9 isomer of avermectin B1a, expressed as avermectin B1a) (R) (F)",
+          "raw": {
+            "applicability": 1.0,
+            "applicability_text": "Applicable",
+            "application_date": "20/08/2023",
+            "footnote_text": null,
+            "included_in_annex": "Annex II",
+            "mrl_lod": "*",
+            "mrl_value": "0.05*",
+            "mrl_value_only": "0.05",
+            "original_pesticide_residue_id": null,
+            "pesticide_residue_footnote": "(F): Fat soluble",
+            "pesticide_residue_id": 8,
+            "pesticide_residue_name": "Abamectin (sum of avermectin B1a, avermectin B1b and delta-8,9 isomer of avermectin B1a, expressed as avermectin B1a) (R) (F) ",
+            "pesticide_residue_version_nbr": 1.0,
+            "product_code": "0631030",
+            "product_id": 249.0,
+            "product_name": "Rose",
+            "product_parent_id": 246.0,
+            "regulation_number": "Reg. (EU) 2023/198",
+            "regulation_url": "http://data.europa.eu/eli/reg/2023/198/oj",
+            "voted_date": "27/09/2022"
+          },
+          "reference": "Reg. (EU) 2023/198",
+          "source": "http://data.europa.eu/eli/reg/2023/198/oj",
+          "unit": "mg/kg"
+        },
+        "total_api_rows": 523511
+      }
     }
-  },
-  "key": "[\"1\", \"0870990\"]",
-  "previous": {
-    "commodity": "Others (2)",
-    "effective_date": "",
-    "mrl": "0.02",
-    "pesticide": "1,1-dichloro-2,2-bis(4-ethylphenyl)ethane (F)",
-    "raw": {
-      "applicability": 1.0,
-      "applicability_text": "Applicable",
-      "application_date": "01/09/2008",
-      "footnote_text": null,
-      "included_in_annex": "Annex II",
-      "mrl_lod": null,
-      "mrl_value": "0.02",
-      "mrl_value_only": "0.02",
-      "original_pesticide_residue_id": null,
-      "pesticide_residue_footnote": "(F): Fat soluble",
-      "pesticide_residue_id": 1,
-      "pesticide_residue_name": "1,1-dichloro-2,2-bis(4-ethylphenyl)ethane  (F) ",
-      "pesticide_residue_version_nbr": 1.0,
-      "product_code": "0870990",
-      "product_id": 306.0,
-      "product_name": "Others (2)",
-      "product_parent_id": 304.0,
-      "regulation_number": "Reg. (EC) No 149/2008",
-      "regulation_url": "http://eur-lex.europa.eu/LexUriServ/LexUriServ.do?uri=CELEX:32008R0149:EN:NOT",
-      "voted_date": "23/10/2007"
-    },
-    "reference": "",
-    "source": "https://api.datalake.sante.service.ec.europa.eu/sante/pesticides/pesticide-residues-mrls-download?language_code=EN&format=json&api-version=v3.0",
-    "unit": "mg/kg"
-  },
-  "total_api_rows": 523511
+  ],
+  "status": "Validation failed; baseline retained",
+  "total_api_rows": 523511,
+  "unique_valid_records": 454379
 }
