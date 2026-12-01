@@ -1,0 +1,90 @@
+<!doctype html>
+<html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Global MRL Watch</title>
+<style>
+body{font:15px system-ui;background:#f0f4f8;color:#142538;margin:0}
+header{background:#122c40;color:white;padding:28px}
+main{max-width:1250px;margin:auto;padding:20px}
+section{background:white;padding:20px;border-radius:12px;margin-bottom:20px;overflow:auto}
+input,select,a.btn{padding:10px;border:1px solid #bbc8d3;border-radius:6px;margin:4px}
+a.btn{background:#126b60;color:white;text-decoration:none;display:inline-block}
+table{border-collapse:collapse;width:100%}
+td,th{padding:12px;text-align:left;border-bottom:1px solid #e1e7ec}
+th{background:#e9f0f5}
+small{color:#607080}
+.warn{color:#9a4010}
+</style>
+<header>
+<small style="color:#b6d8de">REGULATORY INTELLIGENCE / V1.0</small>
+<h1>Global MRL Watch</h1>
+FSSAI · EU · Codex
+</header>
+<main>
+<section>
+<h2>Monitoring health</h2>
+<div id="status">No run recorded yet.</div>
+</section>
+<section>
+<h2>Historical alerts <span id="count"></span></h2>
+<p class="warn">All alerts require verification. Missing records are not confirmed withdrawals. Page changes are not confirmed MRL revisions.</p>
+<input id="q" placeholder="Search pesticide, commodity, source">
+<select id="region">
+<option>All</option>
+<option>EU</option>
+<option>FSSAI</option>
+<option>Codex</option>
+</select>
+<a class="btn" href="data/history.xlsx">Excel</a>
+<a class="btn" href="data/history.csv">CSV</a>
+<table>
+<thead><tr id="head"></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</section>
+</main>
+<script>
+const $=x=>document.getElementById(x);
+let data=[];
+const fields=['date','authority','type','pesticide','commodity','old','new','unit','effective_date','reference','review','source','details','impact'];
+function cell(tr,tag,v){
+let e=document.createElement(tag);
+e.textContent=v??'';
+tr.append(e);
+return e
+}
+fields.forEach(f=>cell($('head'),'th',f.replaceAll('_',' ')));
+function render(){
+let rows=data.filter(x=>($('region').value==='All'||x.authority.startsWith($('region').value))&&JSON.stringify(x).toLowerCase().includes($('q').value.toLowerCase())).reverse();
+$('count').textContent='('+rows.length+')';
+$('rows').replaceChildren();
+for(let x of rows){
+let tr=document.createElement('tr');
+for(let f of fields){
+let td=cell(tr,'td',x[f]);
+if(f==='source'&&/^https?:\/\//.test(x[f])){
+let a=document.createElement('a');
+a.href=x[f];
+a.textContent='Official source';
+a.target='_blank';
+a.rel='noopener';
+td.replaceChildren(a)
+}
+}
+$('rows').append(tr)
+}
+}
+$('q').oninput=render;
+$('region').onchange=render;
+fetch('data/history.json',{cache:'no-store'}).then(r=>r.json()).then(x=>{data=x;render()}).catch(()=>{});
+fetch('data/status.json',{cache:'no-store'}).then(r=>r.json()).then(x=>{
+$('status').replaceChildren();
+for(let s of x){
+let p=document.createElement('p');
+p.textContent=s.source+' — '+s.status+' | '+s.date;
+$('status').append(p)
+}
+}).catch(()=>{});
+</script>
+</html>
