@@ -1,37 +1,47 @@
 [
   {
-    "source": "FSSAI regulations",
-    "status": "FAILED: Unexpected short page",
-    "date": "2026-12-01T16:06:29.955150+00:00"
+    "date": "2026-12-01T16:15:49.956505+00:00",
+    "source": "FSSAI notifications",
+    "status": "FAILED: Unexpected short page"
   },
   {
-    "source": "FSSAI database",
-    "status": "FAILED: 403 Client Error: Forbidden for url: https://sites.fssai.gov.in/dataportal/advanced_search.php",
-    "date": "2026-12-01T16:06:29.955150+00:00"
+    "date": "2026-12-01T16:15:49.956505+00:00",
+    "source": "FSSAI amendments",
+    "status": "FAILED: Unexpected short page"
   },
   {
+    "date": "2026-12-01T16:15:49.956505+00:00",
     "source": "EU legislation",
-    "status": "FAILED: 429 Client Error: Too Many Requests for url: https://food.ec.europa.eu/plants/pesticides/maximum-residue-levels/eu-legislation-mrls_en",
-    "date": "2026-12-01T16:06:29.955150+00:00"
+    "status": "Baseline created"
   },
   {
+    "date": "2026-12-01T16:15:49.956505+00:00",
     "source": "Codex",
-    "status": "Checked",
-    "date": "2026-12-01T16:06:29.955150+00:00"
+    "status": "Baseline created"
   },
   {
+    "date": "2026-12-01T16:15:49.956505+00:00",
+    "source": "Codex pesticide index",
+    "status": "Baseline created"
+  },
+  {
+    "date": "2026-12-01T16:15:49.956505+00:00",
     "source": "EU numeric comparison",
-    "status": "Not configured",
-    "date": "2026-12-01T16:06:29.955150+00:00"
+    "status": "FAILED: Multiple records for EU key [\"1\", \"0870990\"]; date or residue mapping required"
   },
   {
+    "date": "2026-12-01T16:15:49.956505+00:00",
     "source": "FSSAI numeric comparison",
-    "status": "Not configured",
-    "date": "2026-12-01T16:06:29.955150+00:00"
+    "status": "Not configured: verified numerical dataset required"
   },
   {
+    "date": "2026-12-01T16:15:49.956505+00:00",
     "source": "Codex numeric comparison",
-    "status": "Not configured",
-    "date": "2026-12-01T16:06:29.955150+00:00"
+    "status": "Not configured: verified numerical dataset required"
+  },
+  {
+    "date": "2026-12-01T16:15:49.956505+00:00",
+    "source": "Microsoft Teams",
+    "status": "Webhook not configured"
   }
 ]
