@@ -126,5 +126,13 @@
     "relevant": false,
     "sha256": "6e226ced185a0d72203b791788806c1b03aaf2d62478a506f82456ef303fff69",
     "title": "Gazette_Notificaton_Histamine_Level_25_01_2017.pdf"
+  },
+  "https://fssai.gov.in/docs/food-law/regulations/amendments/contaminants-toxins/Notification_Antibiotics_Honey(23_12_14).pdf": {
+    "category": "Draft candidate",
+    "checked_at": "2026-12-01T18:40:19.961638+00:00",
+    "pages": 3,
+    "relevant": true,
+    "sha256": "d61fddafa7e17d2bf80358faada6cb5f9d10af8df2b403ffb71cde425f16b461",
+    "title": "Notification_Antibiotics_Honey(23_12_14).pdf"
   }
 }
