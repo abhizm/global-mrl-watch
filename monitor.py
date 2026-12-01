@@ -14,7 +14,7 @@ from openpyxl.styles import Font, PatternFill
 from urllib.parse import urljoin
 from decimal import Decimal, InvalidOperation
 
-VERSION = '1.1.2'
+VERSION = '1.1.3'
 P = pathlib.Path('docs/data')
 S = pathlib.Path('snapshots')
 P.mkdir(parents=True, exist_ok=True)
@@ -193,15 +193,24 @@ def normalize_mrl(value):
 def eu_records():
     rows = decode_api_records(fetch(EU_API).content.decode('utf-8-sig'))
     result = {}
+    issues = []
+    counts = {}
+    def issue(reason, sample):
+        counts[reason] = counts.get(reason, 0) + 1
+        if counts[reason] <= 10:
+            issues.append({"reason": reason, "sample": sample})
     for row in rows:
         required = ['pesticide_residue_id', 'pesticide_residue_name', 'product_code', 'product_name', 'mrl_value']
         if not isinstance(row, dict) or any(k not in row for k in required):
-            raise ValueError('EU API schema changed; manual review required')
+            issue('Missing required fields or invalid row', row)
+            continue
         pest_id, product_id = clean(row['pesticide_residue_id']), clean(row['product_code'])
         pesticide, commodity = clean(row['pesticide_residue_name']), clean(row['product_name'])
         mrl = normalize_mrl(row['mrl_value'])
         if not all([pest_id, product_id, pesticide, commodity, mrl]):
-            raise ValueError('Incomplete EU record')
+            missing = [name for name, value in zip(required, [pest_id, pesticide, product_id, commodity, mrl]) if not value]
+            issue('Incomplete: ' + ', '.join(missing), row)
+            continue
         record = dict(pesticide=pesticide, commodity=commodity, mrl=mrl, unit='mg/kg', effective_date=clean(row.get('application_date')), reference=clean(row.get('regulation_number')), source=clean(row.get('regulation_url')) or EU_API, raw=row)
         key = json.dumps([pest_id, product_id, clean(row.get('included_in_annex')), clean(row.get('pesticide_residue_version_nbr')), clean(row.get('application_date')), clean(row.get('regulation_number'))], ensure_ascii=False)
         if key in result and result[key] != record:
@@ -213,9 +222,12 @@ def eu_records():
                 'previous': previous, 'current': record,
                 'different_raw_fields': {k: {'previous': previous['raw'].get(k), 'current': row.get(k)} for k in fields if previous['raw'].get(k) != row.get(k)}
             }
-            save(P / 'eu_debug.json', diagnostic)
-            raise ValueError('EU mapping conflict. See data/eu_debug.json')
+            issue('Conflicting key', diagnostic)
+            continue
         result[key] = record
+    if counts:
+        save(P / 'eu_debug.json', {'status': 'Validation failed; baseline retained', 'total_api_rows': len(rows), 'unique_valid_records': len(result), 'issue_counts': counts, 'samples': issues})
+        raise ValueError('EU validation issues: ' + str(sum(counts.values())) + '; see data/eu_debug.json')
     if len(result) < 10000:
         raise ValueError(f'Unexpectedly small EU dataset: {len(result)} records')
     debug = P / 'eu_debug.json'
@@ -348,7 +360,7 @@ def main():
     export_history(history)
     webhook = os.getenv('TEAMS_WEBHOOK_URL', '')
     if os.getenv('TEAMS_TEST', 'false').lower() == 'true':
-        alerts.insert(0, 'TEST: Global MRL Watch V1.1.2 Teams connection check. Not a regulatory update.')
+        alerts.insert(0, 'TEST: Global MRL Watch V1.1.3 Teams connection check. Not a regulatory update.')
     if alerts and webhook:
         success = send_teams(webhook, alerts)
         record_status('Microsoft Teams', 'Notification accepted' if success else 'FAILED: Delivery unsuccessful')
@@ -359,7 +371,7 @@ def main():
     else:
         record_status('Microsoft Teams', 'No new alerts')
     save(P / 'status.json', status)
-    print('Global MRL Watch V1.1.2 completed')
+    print('Global MRL Watch V1.1.3 completed')
 
 
 if __name__ == '__main__':
