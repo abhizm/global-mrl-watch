@@ -14,7 +14,7 @@ from openpyxl.styles import Font, PatternFill
 from urllib.parse import urljoin
 from decimal import Decimal, InvalidOperation
 
-VERSION = '1.1.3'
+VERSION = '1.1.4'
 P = pathlib.Path('docs/data')
 S = pathlib.Path('snapshots')
 P.mkdir(parents=True, exist_ok=True)
@@ -190,48 +190,60 @@ def normalize_mrl(value):
         return value
 
 
+def group_eu(rows):
+    groups = {}
+    counts = {'null_mrl_rows': 0, 'applicable_rows': 0, 'historical_rows': 0, 'other_status_rows': 0, 'duplicate_rows': 0}
+    for row in rows:
+        required = ('pesticide_residue_id', 'product_code', 'pesticide_residue_name', 'product_name', 'mrl_value', 'applicability', 'applicability_text')
+        if not isinstance(row, dict) or any(k not in row for k in required):
+            raise ValueError('Missing EU schema fields')
+        if not all(clean(row[k]) for k in required[:4]):
+            raise ValueError('Missing EU identity fields')
+        status = clean(row['applicability_text']).lower()
+        code = clean(row['applicability'])
+        if status == 'applicable' and code in ('1', '1.0'):
+            scope = 'applicable'
+        elif status == 'no longer applicable' and code in ('2', '2.0'):
+            scope = 'historical'
+        else:
+            scope = 'other_status'
+        counts[scope + '_rows'] += 1
+        mrl = normalize_mrl(row['mrl_value'])
+        if not mrl:
+            counts['null_mrl_rows'] += 1
+        key = json.dumps([scope, clean(row['pesticide_residue_id']), clean(row['product_code'])], ensure_ascii=False)
+        # Keep all regulatory variants, including null values and footnotes.
+        variant = {k: clean(row.get(k)) for k in ('pesticide_residue_name','product_name','application_date','regulation_number','regulation_url','included_in_annex','pesticide_residue_version_nbr','original_pesticide_residue_id','pesticide_residue_footnote','footnote_text','mrl_lod','mrl_value_only','applicability','applicability_text','voted_date')}
+        variant['mrl'] = mrl
+        token = json.dumps(variant, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
+        bucket = groups.setdefault(key, set())
+        if token in bucket:
+            counts['duplicate_rows'] += 1
+        bucket.add(token)
+    result = {}
+    for key, tokens in groups.items():
+        variants = [json.loads(t) for t in sorted(tokens)]
+        values = sorted({v['mrl'] for v in variants if v['mrl']})
+        null_present = any(not v['mrl'] for v in variants)
+        def joined(field):
+            return ' | '.join(sorted({v[field] for v in variants if v[field]}))
+        sources = sorted({v['regulation_url'] for v in variants if v['regulation_url']})
+        result[key] = dict(pesticide=joined('pesticide_residue_name'), commodity=joined('product_name'), mrl=' | '.join(values), unit='mg/kg', effective_date=joined('application_date'), reference=joined('regulation_number'), source=sources[0] if len(sources)==1 else EU_API, variants=variants, null_present=null_present, scope=json.loads(key)[0])
+    counts['groups'] = len(result)
+    counts['ambiguous_applicable_groups'] = sum(v['scope']=='applicable' and (len({x['mrl'] for x in v['variants']})>1) for v in result.values())
+    return result, counts
+
+
 def eu_records():
     rows = decode_api_records(fetch(EU_API).content.decode('utf-8-sig'))
-    result = {}
-    issues = []
-    counts = {}
-    def issue(reason, sample):
-        counts[reason] = counts.get(reason, 0) + 1
-        if counts[reason] <= 10:
-            issues.append({"reason": reason, "sample": sample})
-    for row in rows:
-        required = ['pesticide_residue_id', 'pesticide_residue_name', 'product_code', 'product_name', 'mrl_value']
-        if not isinstance(row, dict) or any(k not in row for k in required):
-            issue('Missing required fields or invalid row', row)
-            continue
-        pest_id, product_id = clean(row['pesticide_residue_id']), clean(row['product_code'])
-        pesticide, commodity = clean(row['pesticide_residue_name']), clean(row['product_name'])
-        mrl = normalize_mrl(row['mrl_value'])
-        if not all([pest_id, product_id, pesticide, commodity, mrl]):
-            missing = [name for name, value in zip(required, [pest_id, pesticide, product_id, commodity, mrl]) if not value]
-            issue('Incomplete: ' + ', '.join(missing), row)
-            continue
-        record = dict(pesticide=pesticide, commodity=commodity, mrl=mrl, unit='mg/kg', effective_date=clean(row.get('application_date')), reference=clean(row.get('regulation_number')), source=clean(row.get('regulation_url')) or EU_API, raw=row)
-        key = json.dumps([pest_id, product_id, clean(row.get('included_in_annex')), clean(row.get('pesticide_residue_version_nbr')), clean(row.get('application_date')), clean(row.get('regulation_number'))], ensure_ascii=False)
-        if key in result and result[key] != record:
-            previous = result[key]
-            fields = sorted(previous['raw'].keys() | row.keys())
-            diagnostic = {
-                'date': datetime.datetime.now(datetime.timezone.utc).isoformat(),
-                'key': key, 'total_api_rows': len(rows),
-                'previous': previous, 'current': record,
-                'different_raw_fields': {k: {'previous': previous['raw'].get(k), 'current': row.get(k)} for k in fields if previous['raw'].get(k) != row.get(k)}
-            }
-            issue('Conflicting key', diagnostic)
-            continue
-        result[key] = record
-    if counts:
-        save(P / 'eu_debug.json', {'status': 'Validation failed; baseline retained', 'total_api_rows': len(rows), 'unique_valid_records': len(result), 'issue_counts': counts, 'samples': issues})
-        raise ValueError('EU validation issues: ' + str(sum(counts.values())) + '; see data/eu_debug.json')
-    if len(result) < 10000:
-        raise ValueError(f'Unexpectedly small EU dataset: {len(result)} records')
-    debug = P / 'eu_debug.json'
-    save(debug, {'status': 'Mapping completed', 'total_api_rows': len(rows), 'unique_records': len(result)})
+    try:
+        result, counts = group_eu(rows)
+        if len(rows) < 100000 or counts['applicable_rows'] < 10000:
+            raise ValueError('Unexpectedly small EU dataset')
+    except Exception as exc:
+        save(P / 'eu_debug.json', {'status':'Validation failed; baseline retained','total_api_rows':len(rows),'error':str(exc)})
+        raise
+    save(P / 'eu_debug.json', {'status':'Grouped successfully; ambiguous values require review','total_api_rows':len(rows), **counts})
     return result
 
 
@@ -259,6 +271,11 @@ def classify(a, b):
         return 'Added record candidate'
     if b is None:
         return 'Missing record candidate'
+    if 'variants' in a or 'variants' in b:
+        if a.get('scope') != 'applicable' or b.get('scope') != 'applicable':
+            return 'Historical or other status metadata candidate'
+        if a.get('null_present') or b.get('null_present') or ' | ' in a['mrl'] or ' | ' in b['mrl']:
+            return 'Ambiguous or unavailable MRL candidate'
     if a['unit'] != b['unit']:
         return 'Unit changed candidate'
     if a['mrl'] != b['mrl']:
@@ -285,8 +302,14 @@ def monitor_numeric(authority, now, history, alerts):
         return 'Not configured: verified numerical dataset required'
     path = S / (authority + '_numeric_v11_' + mode + '.json')
     if authority == 'EU' and mode == 'api':
-        path = S / 'EU_numeric_v112_api.json.gz'
+        path = S / 'EU_numeric_v114_api.json.gz'
     old = load(path, None)
+    if old and authority == 'EU' and mode == 'api':
+        for scope in ('applicable', 'historical', 'other_status'):
+            before = sum(v.get('scope') == scope for v in old.values())
+            after = sum(v.get('scope') == scope for v in current.values())
+            if before and after < .95 * before:
+                raise ValueError('EU scope reduced by more than 5%: ' + scope)
     if old and len(current) < .95 * len(old):
         raise ValueError('Dataset reduced by more than 5%; previous baseline retained')
     changes = 0
@@ -296,7 +319,7 @@ def monitor_numeric(authority, now, history, alerts):
             kind = classify(a, b)
             history.append(event(now, authority, kind, v['source'], pesticide=v['pesticide'], commodity=v['commodity'], old=a['mrl'] if a else '', new=b['mrl'] if b else '', unit=v['unit'], effective_date=v['effective_date'], reference=v['reference'], details=json.dumps({'previous': a, 'current': b}, ensure_ascii=False), impact='Verify legal effective date, residue definition, LOQ and LIMS specification'))
             changes += 1
-            if kind != 'Record metadata changed candidate':
+            if v.get('scope', 'applicable') == 'applicable' and kind != 'Record metadata changed candidate':
                 alerts.append(f"{authority}: {v['pesticide']} / {v['commodity']} | {a['mrl'] if a else 'NEW'} -> {b['mrl'] if b else 'MISSING'} {v['unit']}")
     save(path, current)
     return f'Baseline created: {len(current):,} records ({mode})' if old is None else f'{len(current):,} records checked; {changes:,} candidate changes'
@@ -360,7 +383,7 @@ def main():
     export_history(history)
     webhook = os.getenv('TEAMS_WEBHOOK_URL', '')
     if os.getenv('TEAMS_TEST', 'false').lower() == 'true':
-        alerts.insert(0, 'TEST: Global MRL Watch V1.1.3 Teams connection check. Not a regulatory update.')
+        alerts.insert(0, 'TEST: Global MRL Watch V1.1.4 Teams connection check. Not a regulatory update.')
     if alerts and webhook:
         success = send_teams(webhook, alerts)
         record_status('Microsoft Teams', 'Notification accepted' if success else 'FAILED: Delivery unsuccessful')
@@ -371,7 +394,7 @@ def main():
     else:
         record_status('Microsoft Teams', 'No new alerts')
     save(P / 'status.json', status)
-    print('Global MRL Watch V1.1.3 completed')
+    print('Global MRL Watch V1.1.4 completed')
 
 
 if __name__ == '__main__':
