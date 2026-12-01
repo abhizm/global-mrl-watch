@@ -350,7 +350,7 @@ def monitor_fssai_pdfs(name, current, now, history, alerts):
 
 def monitor_page(name, url, now, history, alerts):
     current = extract_page(name, url)
-              if name.startswith('FSSAI'):
+    if name.startswith('FSSAI'):
         return monitor_fssai_pdfs(
             name, current, now, history, alerts
         )
