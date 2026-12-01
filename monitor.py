@@ -211,9 +211,150 @@ def extract_page(name, url):
         body = ''
     return {'text': body, 'links': [list(x) for x in sorted(links)]}
 
+def monitor_fssai_pdfs(name, current, now, history, alerts):
+    import hashlib
+    from pypdf import PdfReader
+    from urllib.parse import unquote
+
+    path = S / (name.replace(' ', '_') + '_pdf_index.json')
+    old = load(path, None)
+    index = dict(old or {})
+    checked = 0
+    relevant = 0
+    failed = 0
+
+    for title, url in current['links']:
+        filename = unquote(title)
+
+        # Ignore public comment submission templates.
+        if re.search(
+            r'format.*comment|format.*suggestion',
+            filename, re.I
+        ):
+            continue
+
+        try:
+            response = fetch(url)
+            content = response.content
+
+            if not content.startswith(b'%PDF-'):
+                raise ValueError('Invalid PDF response')
+
+            if len(content) > 30 * 1024 * 1024:
+                raise ValueError('PDF exceeds size limit')
+
+            digest = hashlib.sha256(content).hexdigest()
+            checked += 1
+
+            previous = index.get(url)
+
+            if previous and previous.get('sha256') == digest:
+                if previous.get('relevant'):
+                    relevant += 1
+                continue
+
+            reader = PdfReader(io.BytesIO(content))
+
+            text = '\n'.join(
+                page.extract_text() or ''
+                for page in reader.pages
+            )
+
+            if len(text.strip()) < 100:
+                raise ValueError(
+                    'Scanned or unreadable PDF; OCR required'
+                )
+
+            combined = filename + '\n' + text
+
+            is_relevant = bool(re.search(
+                r'pesticid|insecticid|'
+                r'maximum\s+residue\s+limit|'
+                r'tolerance\s+limit|'
+                r'\bMRLs?\b|'
+                r'कीटनाशक|अवशेष',
+                combined,
+                re.I
+            ))
+
+            is_draft = bool(re.search(
+                r'\bdraft\b|मसौदा',
+                filename + '\n' + text[:5000],
+                re.I
+            ))
+
+            category = (
+                'Draft candidate'
+                if is_draft
+                else 'Regulatory document candidate'
+            )
+
+            index[url] = {
+                'sha256': digest,
+                'title': filename,
+                'relevant': is_relevant,
+                'category': category,
+                'pages': len(reader.pages),
+                'checked_at': now
+            }
+
+            if is_relevant:
+                relevant += 1
+
+                if old is not None:
+                    change = (
+                        'Revised PDF'
+                        if previous
+                        else 'New PDF'
+                    )
+
+                    history.append(event(
+                        now,
+                        'FSSAI',
+                        change + ' - ' + category,
+                        url,
+                        reference=filename,
+                        details=text[:12000],
+                        impact=(
+                            'Verify pesticide, commodity, '
+                            'MRL and effective date before '
+                            'updating LIMS'
+                        )
+                    ))
+
+                    alerts.append(
+                        f'FSSAI: {change} | '
+                        f'{category} | {filename}'
+                    )
+
+        except Exception as error:
+            failed += 1
+            print(
+                f'FSSAI PDF failed: {filename}: {error}'
+            )
+
+    save(path, index)
+
+    result = (
+        f'{checked} PDFs checked; '
+        f'{relevant} relevant; '
+        f'{failed} failed'
+    )
+
+    if old is None:
+        result = 'PDF baseline created; ' + result
+
+    return result
+
+
 
 def monitor_page(name, url, now, history, alerts):
     current = extract_page(name, url)
+              if name.startswith('FSSAI'):
+        return monitor_fssai_pdfs(
+            name, current, now, history, alerts
+        )
+                        
     path = S / (name.replace(' ', '_') + '_v11.json')
     old = load(path, None)
     if old is not None and old != current:
@@ -456,7 +597,7 @@ def main():
     export_history(history)
     webhook = os.getenv('TEAMS_WEBHOOK_URL', '')
     if os.getenv('TEAMS_TEST', 'false').lower() == 'true':
-        alerts.insert(0, 'TEST: Global MRL Watch V1.1.4 Teams connection check. Not a regulatory update.')
+        alerts.insert(0, 'TEST: Global MRL Watch V1.1.5 Teams connection check. Not a regulatory update.')
     if alerts and webhook:
         success = send_teams(webhook, alerts)
         record_status('Microsoft Teams', 'Notification accepted' if success else 'FAILED: Delivery unsuccessful')
@@ -467,7 +608,7 @@ def main():
     else:
         record_status('Microsoft Teams', 'No new alerts')
     save(P / 'status.json', status)
-    print('Global MRL Watch V1.1.4 completed')
+    print('Global MRL Watch V1.1.5 completed')
 
 
 if __name__ == '__main__':
