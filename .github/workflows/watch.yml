@@ -1,4 +1,6 @@
+
 name: Global MRL Watch
+
 on:
   workflow_dispatch:
     inputs:
@@ -8,37 +10,74 @@ on:
         default: false
   schedule:
     - cron: '30 2 * * *'
+
 permissions:
   contents: write
   pages: write
   id-token: write
+
 concurrency: mrl-watch
+
 jobs:
   monitor:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install -r requirements.txt
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
       - name: Install OCR dependencies
         run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-eng tesseract-ocr-hin poppler-utils
-      - run: python -m playwright install --with-deps chromium
-      - run: python -m unittest test_monitor
-      - run: python monitor.py
+
+      - name: Install Playwright
+        run: python -m playwright install --with-deps chromium
+
+      - name: Run unit tests
+        run: python -m unittest test_monitor
+
+      - name: Run MRL monitoring
+        run: python monitor.py
         env:
           TEAMS_WEBHOOK_URL: ${{ secrets.TEAMS_WEBHOOK_URL }}
           TEAMS_TEST: ${{ inputs.teams_test }}
           EU_CSV_URL: ${{ vars.EU_CSV_URL }}
           FSSAI_CSV_URL: ${{ vars.FSSAI_CSV_URL }}
           CODEX_CSV_URL: ${{ vars.CODEX_CSV_URL }}
-      - run: |
+
+      - name: Commit monitoring data
+        run: |
           git config user.name 'MRL Watch Bot'
           git config user.email 'mrl-watch@users.noreply.github.com'
           git add docs/data snapshots
           git diff --cached --quiet || (git commit -m 'Update regulatory monitoring data' && git push)
-      - uses: actions/upload-pages-artifact@v3
+
+      - name: Verify dashboard files
+        run: |
+          ls -lah docs
+          ls -lah docs/data
+          test -f docs/index.html
+          du -sh docs
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
         with:
+          name: github-pages
           path: docs
-      - uses: actions/deploy-pages@v4
+          retention-days: 7
+
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages
