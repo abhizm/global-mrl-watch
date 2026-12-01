@@ -1,4 +1,5 @@
 import os
+import gzip
 import json
 import csv
 import io
@@ -13,7 +14,7 @@ from openpyxl.styles import Font, PatternFill
 from urllib.parse import urljoin
 from decimal import Decimal, InvalidOperation
 
-VERSION = '1.1.1'
+VERSION = '1.1.2'
 P = pathlib.Path('docs/data')
 S = pathlib.Path('snapshots')
 P.mkdir(parents=True, exist_ok=True)
@@ -33,12 +34,24 @@ FIELDS = 'date authority type pesticide commodity old new unit effective_date re
 
 
 def load(p, default):
-    return json.loads(p.read_text(encoding='utf-8')) if p.exists() else default
+    if not p.exists():
+        return default
+    if p.suffix == '.gz':
+        with gzip.open(p, 'rt', encoding='utf-8') as f:
+            return json.load(f)
+    return json.loads(p.read_text(encoding='utf-8'))
 
 
 def save(p, data):
     tmp = p.with_suffix(p.suffix + '.tmp')
-    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True), encoding='utf-8')
+    if p.suffix == '.gz':
+        with gzip.open(tmp, 'wt', encoding='utf-8', compresslevel=6) as f:
+            json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
+        if tmp.stat().st_size >= 95 * 1024 * 1024:
+            tmp.unlink()
+            raise ValueError('Compressed snapshot exceeds repository size safeguard')
+    else:
+        tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True), encoding='utf-8')
     tmp.replace(p)
 
 
@@ -189,8 +202,8 @@ def eu_records():
         mrl = normalize_mrl(row['mrl_value'])
         if not all([pest_id, product_id, pesticide, commodity, mrl]):
             raise ValueError('Incomplete EU record')
-        record = dict(pesticide=pesticide, commodity=commodity, mrl=mrl, unit='mg/kg', effective_date='', reference='', source=EU_API, raw=row)
-        key = json.dumps([pest_id, product_id], ensure_ascii=False)
+        record = dict(pesticide=pesticide, commodity=commodity, mrl=mrl, unit='mg/kg', effective_date=clean(row.get('application_date')), reference=clean(row.get('regulation_number')), source=clean(row.get('regulation_url')) or EU_API, raw=row)
+        key = json.dumps([pest_id, product_id, clean(row.get('included_in_annex')), clean(row.get('pesticide_residue_version_nbr')), clean(row.get('application_date')), clean(row.get('regulation_number'))], ensure_ascii=False)
         if key in result and result[key] != record:
             previous = result[key]
             fields = sorted(previous['raw'].keys() | row.keys())
@@ -205,6 +218,8 @@ def eu_records():
         result[key] = record
     if len(result) < 10000:
         raise ValueError(f'Unexpectedly small EU dataset: {len(result)} records')
+    debug = P / 'eu_debug.json'
+    save(debug, {'status': 'Mapping completed', 'total_api_rows': len(rows), 'unique_records': len(result)})
     return result
 
 
@@ -257,6 +272,8 @@ def monitor_numeric(authority, now, history, alerts):
     if current is None:
         return 'Not configured: verified numerical dataset required'
     path = S / (authority + '_numeric_v11_' + mode + '.json')
+    if authority == 'EU' and mode == 'api':
+        path = S / 'EU_numeric_v112_api.json.gz'
     old = load(path, None)
     if old and len(current) < .95 * len(old):
         raise ValueError('Dataset reduced by more than 5%; previous baseline retained')
@@ -331,7 +348,7 @@ def main():
     export_history(history)
     webhook = os.getenv('TEAMS_WEBHOOK_URL', '')
     if os.getenv('TEAMS_TEST', 'false').lower() == 'true':
-        alerts.insert(0, 'TEST: Global MRL Watch V1.1.1 Teams connection check. Not a regulatory update.')
+        alerts.insert(0, 'TEST: Global MRL Watch V1.1.2 Teams connection check. Not a regulatory update.')
     if alerts and webhook:
         success = send_teams(webhook, alerts)
         record_status('Microsoft Teams', 'Notification accepted' if success else 'FAILED: Delivery unsuccessful')
@@ -342,7 +359,7 @@ def main():
     else:
         record_status('Microsoft Teams', 'No new alerts')
     save(P / 'status.json', status)
-    print('Global MRL Watch V1.1.1 completed')
+    print('Global MRL Watch V1.1.2 completed')
 
 
 if __name__ == '__main__':
