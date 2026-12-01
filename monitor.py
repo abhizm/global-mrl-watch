@@ -1,3 +1,227 @@
+import os
+import json
+import csv
+import io
+import re
+import time
+import datetime
+import pathlib
+import requests
+from bs4 import BeautifulSoup
+from openpyxl import Workbook
+from openpyxl.styles import Font, PatternFill
+from urllib.parse import urljoin
+from decimal import Decimal, InvalidOperation
+
+VERSION = '1.1.1'
+P = pathlib.Path('docs/data')
+S = pathlib.Path('snapshots')
+P.mkdir(parents=True, exist_ok=True)
+S.mkdir(exist_ok=True)
+DASHBOARD = 'https://abhizm.github.io/global-mrl-watch/'
+EU_API = ('https://api.datalake.sante.service.ec.europa.eu/'
+          'sante/pesticides/pesticide-residues-mrls-download'
+          '?language_code=EN&format=json&api-version=v3.0')
+SOURCES = {
+    'FSSAI notifications': 'https://fssai.gov.in/food-law/notifications',
+    'FSSAI amendments': 'https://fssai.gov.in/food-law/regulations/amendments/contaminants-toxins',
+    'EU legislation': 'https://food.ec.europa.eu/plants/pesticides/maximum-residue-levels/eu-legislation-mrls_en',
+    'Codex': 'https://codex.fao.org/codex-texts/codex-online-databases/pesticides-residues',
+    'Codex pesticide index': 'https://www.fao.org/fao-who-codexalimentarius/codex-texts/dbs/pestres/pesticides/en/'
+}
+FIELDS = 'date authority type pesticide commodity old new unit effective_date reference source review details impact'.split()
+
+
+def load(p, default):
+    return json.loads(p.read_text(encoding='utf-8')) if p.exists() else default
+
+
+def save(p, data):
+    tmp = p.with_suffix(p.suffix + '.tmp')
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True), encoding='utf-8')
+    tmp.replace(p)
+
+
+def clean(value):
+    return '' if value is None else ' '.join(str(value).split())
+
+
+def fetch(url):
+    for attempt in range(4):
+        try:
+            r = requests.get(url, timeout=(20, 120), headers={'User-Agent': 'GlobalMRLWatch/1.1 regulatory monitoring', 'Accept': '*/*', 'Accept-Language': 'en-US,en;q=0.9'})
+            if r.status_code in (429, 500, 502, 503, 504) and attempt < 3:
+                delay = 10 * 2 ** attempt
+                retry = r.headers.get('Retry-After', '')
+                if retry.isdigit():
+                    delay = max(delay, int(retry))
+                r.close()
+                if delay > 120:
+                    raise RuntimeError('Server requests extended retry delay; deferred')
+                time.sleep(delay)
+                continue
+            r.raise_for_status()
+            return r
+        except (requests.Timeout, requests.ConnectionError):
+            if attempt == 3:
+                raise
+            time.sleep(10 * 2 ** attempt)
+    raise RuntimeError('Request unsuccessful')
+
+
+def compare(old, new):
+    return [(k, old.get(k), new.get(k)) for k in sorted(old.keys() | new.keys()) if old.get(k) != new.get(k)]
+
+
+def teams_payload(alerts):
+    return {'type': 'message', 'attachments': [{'contentType': 'application/vnd.microsoft.card.adaptive', 'contentUrl': None, 'content': {'$schema': 'http://adaptivecards.io/schemas/adaptive-card.json', 'type': 'AdaptiveCard', 'version': '1.2', 'body': [{'type': 'TextBlock', 'text': 'Global MRL Watch | Monitoring alert', 'weight': 'Bolder', 'size': 'Medium', 'wrap': True}, {'type': 'TextBlock', 'text': f'{len(alerts)} monitoring events. Changes are candidates, not verified legal revisions.', 'wrap': True}, {'type': 'TextBlock', 'text': '\n'.join('- ' + str(a)[:400] for a in alerts[:15]), 'wrap': True}, {'type': 'TextBlock', 'text': 'Review official evidence before changing LIMS.', 'wrap': True}], 'actions': [{'type': 'Action.OpenUrl', 'title': 'Open MRL Dashboard', 'url': DASHBOARD}]}}]}
+
+
+def send_teams(webhook, alerts):
+    if not webhook.startswith('https://'):
+        return False
+    try:
+        r = requests.post(webhook, json=teams_payload(alerts), timeout=30, allow_redirects=False)
+        return 200 <= r.status_code < 300
+    except requests.RequestException:
+        return False
+
+
+def event(now, authority, event_type, source, **kwargs):
+    record = dict.fromkeys(FIELDS, '')
+    record.update(date=now, authority=authority, type=event_type, source=source, review='Awaiting verification', impact='Review official evidence before LIMS changes')
+    record.update(kwargs)
+    return record
+
+
+def extract_page(name, url):
+    r = fetch(url)
+    soup = BeautifulSoup(r.content, 'html.parser')
+    main = soup.find('main') or soup.find('body')
+    if not main:
+        raise ValueError('No page content found')
+    for tag in main.select('script,style,nav,footer,header,noscript'):
+        tag.decompose()
+    body = clean(main.get_text(' ', strip=True))
+    if len(body) < 300:
+        raise ValueError('Unexpected short page')
+    if any(x in body[:500].lower() for x in ('just a moment', 'verify you are human', 'access denied', 'request blocked')):
+        raise ValueError('Access restriction or challenge page')
+    links = set()
+    for a in main.select('a[href]'):
+        title = clean(a.get_text(' ', strip=True))
+        href = urljoin(r.url, a['href'])
+        if name == 'FSSAI notifications':
+            parent = a.find_parent('tr')
+            if parent:
+                title = clean(parent.get_text(' ', strip=True))
+            if not re.search(r'pesticid|insecticid|residu|contaminant|\bmrl', title, re.I):
+                continue
+        if title and href.startswith(('https://', 'http://')):
+            links.add((title, href))
+    if name == 'FSSAI notifications':
+        if not links:
+            raise ValueError('No relevant notification links. Check website structure.')
+        body = ''
+    return {'text': body, 'links': [list(x) for x in sorted(links)]}
+
+
+def monitor_page(name, url, now, history, alerts):
+    current = extract_page(name, url)
+    path = S / (name.replace(' ', '_') + '_v11.json')
+    old = load(path, None)
+    if old is not None and old != current:
+        previous = {tuple(x) for x in old['links']}
+        updated = {tuple(x) for x in current['links']}
+        added, removed = sorted(updated - previous), sorted(previous - updated)
+        for title, link in added:
+            kind = 'Draft notification candidate' if re.search(r'\bdraft\b', title, re.I) else 'New document or link candidate'
+            history.append(event(now, name, kind, link, reference=title, details=title))
+        if not added or removed:
+            history.append(event(now, name, 'Source page changed', url, details=json.dumps({'added_links': added, 'removed_links': removed}, ensure_ascii=False)))
+        alerts.append(f'{name}: source changed. {len(added)} added links; {len(removed)} removed links.')
+    save(path, current)
+    return 'Baseline created' if old is None else 'Checked'
+
+
+def decode_api_records(text):
+    text = text.strip().lstrip('\ufeff')
+    if not text:
+        raise ValueError('Empty API response')
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError:
+        data = [json.loads(line) for line in text.splitlines() if line.strip()]
+    if isinstance(data, list):
+        return data
+    if isinstance(data, dict):
+        for field in ('data', 'results', 'items', 'value'):
+            if isinstance(data.get(field), list):
+                if data.get('nextLink') or data.get('@odata.nextLink'):
+                    raise ValueError('Paginated response not supported')
+                return data[field]
+        if 'pesticide_residue_id' in data:
+            return [data]
+    raise ValueError('Unknown EU API response format')
+
+
+def normalize_mrl(value):
+    value = clean(value)
+    star = value.endswith('*')
+    try:
+        number = Decimal(value.rstrip('*').strip())
+        if not number.is_finite() or number < 0:
+            raise ValueError('Invalid MRL value')
+        return format(number.normalize(), 'f') + ('*' if star else '')
+    except InvalidOperation:
+        return value
+
+
+def eu_records():
+    rows = decode_api_records(fetch(EU_API).content.decode('utf-8-sig'))
+    result = {}
+    for row in rows:
+        required = ['pesticide_residue_id', 'pesticide_residue_name', 'product_code', 'product_name', 'mrl_value']
+        if not isinstance(row, dict) or any(k not in row for k in required):
+            raise ValueError('EU API schema changed; manual review required')
+        pest_id, product_id = clean(row['pesticide_residue_id']), clean(row['product_code'])
+        pesticide, commodity = clean(row['pesticide_residue_name']), clean(row['product_name'])
+        mrl = normalize_mrl(row['mrl_value'])
+        if not all([pest_id, product_id, pesticide, commodity, mrl]):
+            raise ValueError('Incomplete EU record')
+        record = dict(pesticide=pesticide, commodity=commodity, mrl=mrl, unit='mg/kg', effective_date='', reference='', source=EU_API, raw=row)
+        key = json.dumps([pest_id, product_id], ensure_ascii=False)
+        if key in result and result[key] != record:
+            previous = result[key]
+            fields = sorted(previous['raw'].keys() | row.keys())
+            diagnostic = {
+                'date': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                'key': key, 'total_api_rows': len(rows),
+                'previous': previous, 'current': record,
+                'different_raw_fields': {k: {'previous': previous['raw'].get(k), 'current': row.get(k)} for k in fields if previous['raw'].get(k) != row.get(k)}
+            }
+            save(P / 'eu_debug.json', diagnostic)
+            raise ValueError('EU mapping conflict. See data/eu_debug.json')
+        result[key] = record
+    if len(result) < 10000:
+        raise ValueError(f'Unexpectedly small EU dataset: {len(result)} records')
+    return result
+
+
+def csv_records(authority):
+    url = os.getenv(authority.upper() + '_CSV_URL', '').strip()
+    local = pathlib.Path('inputs') / (authority + '.csv')
+    if not url and not local.exists():
+        return None
+    text = fetch(url).content.decode('utf-8-sig') if url else local.read_text(encoding='utf-8-sig')
+    result = {}
+    for row in csv.DictReader(io.StringIO(text)):
+        record = {k: clean(row.get(k)) for k in ('pesticide', 'commodity', 'unit', 'effective_date', 'reference', 'source', 'residue_definition', 'qualifier')}
+        record['mrl'] = normalize_mrl(row.get('mrl'))
+        key = json.dumps([record[k] for k in ('pesticide', 'commodity', 'residue_definition', 'qualifier')], ensure_ascii=False)
+        if not all(record[k] for k in ('pesticide', 'commodity', 'mrl', 'unit', 'source')) or key in result:
+            raise ValueError('Incomplete CSV record or duplicate key')
+        result[key] = record
     if not result:
         raise ValueError('Empty numeric dataset')
     return result
