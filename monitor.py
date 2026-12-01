@@ -253,17 +253,48 @@ def monitor_fssai_pdfs(name, current, now, history, alerts):
                     relevant += 1
                 continue
 
-            reader = PdfReader(io.BytesIO(content))
+            import subprocess
+            import tempfile
 
-            text = '\n'.join(
-                page.extract_text() or ''
-                for page in reader.pages
-            )
+            reader = PdfReader(io.BytesIO(content))
+            extracted_pages = []
+
+            with tempfile.TemporaryDirectory() as temp_dir:
+                pdf_path = pathlib.Path(temp_dir) / 'document.pdf'
+                pdf_path.write_bytes(content)
+
+                for page_no, page in enumerate(reader.pages, start=1):
+                    page_text = page.extract_text() or ''
+
+                    if len(page_text.strip()) < 100:
+                        print(f'OCR required for {filename}, page {page_no}')
+                        image_path = pathlib.Path(temp_dir) / f'page_{page_no}'
+
+                        subprocess.run([
+                            'pdftoppm', '-f', str(page_no),
+                            '-l', str(page_no), '-r', '300',
+                            '-png', '-singlefile',
+                            str(pdf_path), str(image_path)
+                        ], check=True, timeout=120)
+
+                        result = subprocess.run([
+                            'tesseract', str(image_path) + '.png',
+                            'stdout', '-l', 'eng+hin', '--psm', '3'
+                        ], capture_output=True, text=True,
+                           check=True, timeout=180)
+
+                        if len(result.stdout.strip()) > len(page_text.strip()):
+                            page_text = result.stdout
+
+                        if not page_text.strip():
+                            raise ValueError(f'Unreadable PDF page {page_no}')
+
+                    extracted_pages.append(page_text)
+
+            text = '\n'.join(extracted_pages)
 
             if len(text.strip()) < 100:
-                raise ValueError(
-                    'Scanned or unreadable PDF; OCR required'
-                )
+                raise ValueError('PDF remains unreadable after OCR')
 
             combined = filename + '\n' + text
 
