@@ -1,0 +1,37 @@
+[
+  {
+    "source": "FSSAI regulations",
+    "status": "FAILED: Unexpected short page",
+    "date": "2026-12-01T16:06:01.088640+00:00"
+  },
+  {
+    "source": "FSSAI database",
+    "status": "FAILED: 403 Client Error: Forbidden for url: https://sites.fssai.gov.in/dataportal/advanced_search.php",
+    "date": "2026-12-01T16:06:01.088640+00:00"
+  },
+  {
+    "source": "EU legislation",
+    "status": "FAILED: 429 Client Error: Too Many Requests for url: https://food.ec.europa.eu/plants/pesticides/maximum-residue-levels/eu-legislation-mrls_en",
+    "date": "2026-12-01T16:06:01.088640+00:00"
+  },
+  {
+    "source": "Codex",
+    "status": "Baseline created",
+    "date": "2026-12-01T16:06:01.088640+00:00"
+  },
+  {
+    "source": "EU numeric comparison",
+    "status": "Not configured",
+    "date": "2026-12-01T16:06:01.088640+00:00"
+  },
+  {
+    "source": "FSSAI numeric comparison",
+    "status": "Not configured",
+    "date": "2026-12-01T16:06:01.088640+00:00"
+  },
+  {
+    "source": "Codex numeric comparison",
+    "status": "Not configured",
+    "date": "2026-12-01T16:06:01.088640+00:00"
+  }
+]
