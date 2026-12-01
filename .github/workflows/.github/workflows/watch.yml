@@ -1,0 +1,41 @@
+name: Global MRL Watch
+on:
+  workflow_dispatch:
+    inputs:
+      teams_test:
+        description: Send a Teams test notification
+        type: boolean
+        default: false
+  schedule:
+    - cron: '30 2 * * *'
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency: mrl-watch
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m unittest test_monitor
+      - run: python monitor.py
+        env:
+          TEAMS_WEBHOOK_URL: ${{ secrets.TEAMS_WEBHOOK_URL }}
+          TEAMS_TEST: ${{ inputs.teams_test }}
+          EU_CSV_URL: ${{ vars.EU_CSV_URL }}
+          FSSAI_CSV_URL: ${{ vars.FSSAI_CSV_URL }}
+          CODEX_CSV_URL: ${{ vars.CODEX_CSV_URL }}
+      - run: |
+          git config user.name 'MRL Watch Bot'
+          git config user.email 'mrl-watch@users.noreply.github.com'
+          git add docs/data snapshots
+          git diff --cached --quiet || (git commit -m 'Update regulatory monitoring data' && git push)
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - uses: actions/deploy-pages@v4
