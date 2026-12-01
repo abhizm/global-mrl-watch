@@ -1,0 +1,82 @@
+{
+  "https://fssai.gov.in/docs/food-law/notice-comment/Draft%20notification%20dated%2002%20November.pdf": {
+    "category": "Draft candidate",
+    "checked_at": "2026-12-01T18:20:58.484272+00:00",
+    "pages": 3,
+    "relevant": false,
+    "sha256": "a08799a70c5b7f8b8ad9d6bc5443f1bce6d7aa561216ef15fa4e801a262f2532",
+    "title": "Draft notification dated 02 November.pdf"
+  },
+  "https://fssai.gov.in/docs/food-law/notice-comment/FSS(Labelling%20and%20Display)%20-%20Milk%20logo.pdf": {
+    "category": "Draft candidate",
+    "checked_at": "2026-12-01T18:20:58.484272+00:00",
+    "pages": 4,
+    "relevant": false,
+    "sha256": "a2148db8da75e68f66065510bcbd7d17e48a82256f8d58689ecec6a35d2c737b",
+    "title": "FSS(Labelling and Display) - Milk logo.pdf"
+  },
+  "https://fssai.gov.in/docs/food-law/notice-comment/Notification%20dated%2023.09.2026.pdf": {
+    "category": "Draft candidate",
+    "checked_at": "2026-12-01T18:20:58.484272+00:00",
+    "pages": 3,
+    "relevant": false,
+    "sha256": "cf65bae84639c8dc2914c0f90d271342a2f1f1494ba2d11bd01371631a386ab2",
+    "title": "Notification dated 23.09.2026.pdf"
+  },
+  "https://fssai.gov.in/docs/food-law/notice-comment/Notification%20dated%2028.09.2026.pdf": {
+    "category": "Regulatory document candidate",
+    "checked_at": "2026-12-01T18:20:58.484272+00:00",
+    "pages": 2,
+    "relevant": false,
+    "sha256": "e7ce3386f60117250a626aaa6d9ea1698abc854163eefd904367ab9427271206",
+    "title": "Notification dated 28.09.2026.pdf"
+  },
+  "https://fssai.gov.in/docs/food-law/notice-comment/Notification%20dt%2005.11.2026.pdf": {
+    "category": "Regulatory document candidate",
+    "checked_at": "2026-12-01T18:20:58.484272+00:00",
+    "pages": 4,
+    "relevant": true,
+    "sha256": "4c9958e1aa19c0a05078bbbb6847099a881ebbd435537b554691ab95a95732ca",
+    "title": "Notification dt 05.11.2026.pdf"
+  },
+  "https://fssai.gov.in/docs/food-law/notice-comment/Notification%20dt%2015.10.2026.pdf": {
+    "category": "Draft candidate",
+    "checked_at": "2026-12-01T18:20:58.484272+00:00",
+    "pages": 3,
+    "relevant": true,
+    "sha256": "2545fff93539c06e0dee0b8797c215dae758f942addfe087eb5c329a105d26b5",
+    "title": "Notification dt 15.10.2026.pdf"
+  },
+  "https://fssai.gov.in/docs/food-law/notice-comment/Notification%20dt%2015.10.2026_Infant%20Nutrition.pdf": {
+    "category": "Draft candidate",
+    "checked_at": "2026-12-01T18:20:58.484272+00:00",
+    "pages": 3,
+    "relevant": false,
+    "sha256": "05ca0855f15afdfc5533a851e222a5f7eaa84ab7f0a4e8ac1e1cb06d3276578b",
+    "title": "Notification dt 15.10.2026_Infant Nutrition.pdf"
+  },
+  "https://fssai.gov.in/docs/food-law/notice-comment/Notification%20dt%2018.09.2026.pdf": {
+    "category": "Regulatory document candidate",
+    "checked_at": "2026-12-01T18:20:58.484272+00:00",
+    "pages": 2,
+    "relevant": false,
+    "sha256": "e99fa0aaee78604b7b9704cb301281ce7f11d127505668745fb304ccc90c3f80",
+    "title": "Notification dt 18.09.2026.pdf"
+  },
+  "https://fssai.gov.in/docs/food-law/notice-comment/Notification%20dt%2028.09.2026.pdf": {
+    "category": "Regulatory document candidate",
+    "checked_at": "2026-12-01T18:20:58.484272+00:00",
+    "pages": 6,
+    "relevant": false,
+    "sha256": "f59a90a305ccb58d13a54a59ab65e82da6f32b1c848359c2e1dc62c62f2e724e",
+    "title": "Notification dt 28.09.2026.pdf"
+  },
+  "https://fssai.gov.in/docs/food-law/notice-comment/Notification%20dt%2030.09.2026.pdf": {
+    "category": "Regulatory document candidate",
+    "checked_at": "2026-12-01T18:20:58.484272+00:00",
+    "pages": 3,
+    "relevant": false,
+    "sha256": "1fb5137ec85b7bd6a952f696fd0f98fa9500bb3259345abd3fcf54a82841d2a4",
+    "title": "Notification dt 30.09.2026.pdf"
+  }
+}
