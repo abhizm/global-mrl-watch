@@ -1,1 +1,18 @@
-[]
+[
+  {
+    "date": "2026-12-01T16:06:29.955150+00:00",
+    "authority": "Codex",
+    "type": "Source page changed",
+    "pesticide": "",
+    "commodity": "",
+    "old": "",
+    "new": "",
+    "unit": "",
+    "effective_date": "",
+    "reference": "",
+    "source": "https://codex.fao.org/codex-texts/codex-online-databases/pesticides-residues",
+    "review": "Awaiting verification",
+    "details": "{\"added_links\": [], \"removed_links\": []}",
+    "impact": "Review official evidence before LIMS changes"
+  }
+]
