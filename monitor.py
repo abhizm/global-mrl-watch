@@ -107,7 +107,80 @@ def event(now, authority, event_type, source, **kwargs):
     return record
 
 
+def extract_fssai_page(name, url):
+    from playwright.sync_api import sync_playwright
+    from urllib.parse import urlparse
+
+    links = set()
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+
+        try:
+            page = browser.new_page(
+                locale="en-IN",
+                accept_downloads=False
+            )
+
+            response = page.goto(
+                url,
+                wait_until="domcontentloaded",
+                timeout=90000
+            )
+
+            if response is None or response.status != 200:
+                raise ValueError("FSSAI HTTP request failed")
+
+            page.wait_for_function(
+                """() => Array.from(
+                    document.querySelectorAll('a[href]')
+                ).some(a => a.href.toLowerCase().includes('.pdf'))""",
+                timeout=60000
+            )
+
+            page.wait_for_timeout(5000)
+
+            body = page.locator("body").inner_text()
+
+            for href in page.locator("a[href]").evaluate_all(
+                "(elements) => elements.map(a => a.href)"
+            ):
+                parsed = urlparse(href)
+
+                if parsed.hostname not in (
+                    "fssai.gov.in",
+                    "www.fssai.gov.in"
+                ):
+                    continue
+
+                if parsed.path.lower().endswith(".pdf"):
+                    title = parsed.path.split("/")[-1]
+                    links.add((title, href))
+
+            if len(body) < 300:
+                raise ValueError("Unexpected short FSSAI page")
+
+            if not links:
+                raise ValueError("No FSSAI PDF links found")
+
+            if name == "FSSAI amendments" and len(links) < 17:
+                raise ValueError(
+                    "Incomplete FSSAI amendment list"
+                )
+
+        finally:
+            browser.close()
+
+    return {
+        "text": "",
+        "links": [list(x) for x in sorted(links)]
+    }
+
+
 def extract_page(name, url):
+    if name.startswith("FSSAI"):
+        return extract_fssai_page(name, url)
+              
     r = fetch(url)
     soup = BeautifulSoup(r.content, 'html.parser')
     main = soup.find('main') or soup.find('body')
