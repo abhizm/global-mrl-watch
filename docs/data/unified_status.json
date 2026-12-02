@@ -1,0 +1,20 @@
+{
+  "version": "1.4.0",
+  "status": "Research export; no legal equivalence established",
+  "counts": {
+    "EU": 523511,
+    "FSSAI": 1097,
+    "Codex": 6505
+  },
+  "source_status": {
+    "EU": "Recent API observation; legal applicability unverified",
+    "FSSAI": "Unconfirmed or retained",
+    "Codex": "Recent database observation; legal applicability unverified"
+  },
+  "name_match_groups": 162,
+  "history_rows": 0,
+  "review_rows": 7597,
+  "alerts_sent": 0,
+  "teams_integration": "Existing authority-specific delivery only; no duplicate unified delivery",
+  "checked_at": "2026-12-02T11:22:19.911130+00:00"
+}
