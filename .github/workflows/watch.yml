@@ -73,7 +73,11 @@ jobs:
           TEAMS_WEBHOOK_URL: ${{ secrets.TEAMS_WEBHOOK_URL }}
           CODEX_TEAMS_TEST: ${{ inputs.codex_teams_test }}
           CODEX_TEAMS_ENABLED: ${{ vars.CODEX_TEAMS_ENABLED }}
+      - name: Run unified MRL tests
+        run: python -m unittest test_unified_mrl
 
+      - name: Build unified MRL database
+        run: python unified_mrl.py
 
       - name: Commit monitoring data
         run: |
@@ -104,8 +108,4 @@ jobs:
         uses: actions/deploy-pages@v4
         with:
           artifact_name: github-pages
-      - name: Run unified MRL tests
-        run: python -m unittest test_unified_mrl
-
-      - name: Build unified MRL database
-        run: python unified_mrl.py
+     
