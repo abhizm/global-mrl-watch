@@ -83,6 +83,12 @@ jobs:
 
       - name: Build advanced MRL mappings
         run: python mrl_mapping.py
+      - name: Run advanced Excel tests
+        run: python -m unittest test_mrl_excel
+
+      - name: Build Global MRL Master Excel
+        run: python mrl_excel.py
+
 
 
       - name: Commit monitoring data
