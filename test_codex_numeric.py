@@ -33,4 +33,18 @@ class TestQuality(unittest.TestCase):
   r=parse_detail(HTML,'177','Abamectin',URL)[0]; changes=compare(groups([r]),groups([dict(r,mrl='0.001')]))
   with TemporaryDirectory() as d:
    p=Path(d); publish_quality(p/'out',p/'hist',[r],changes,'first'); q=publish_quality(p/'out',p/'hist',[r],changes,'second'); self.assertEqual(q['historical_changes'],1)
+class TestVerification(unittest.TestCase):
+ def test_pending_and_release(self):
+  r=parse_detail(HTML,'177','Abamectin',URL)[0]; g=groups([r]); now='2026-12-02T00:00:00+00:00'
+  with TemporaryDirectory() as d:
+   root=Path(d); out=root/'docs/data'; inp=root/'inputs'; inp.mkdir()
+   regulatory_review(root,[r],g,None,[],now)
+   q=json.loads((out/'codex_verification_status.json').read_text()); self.assertEqual(q['approved_keys'],0)
+   with (out/'codex_approval_template.csv').open(encoding='utf-8-sig') as f: a=list(csv.DictReader(f))
+   a[0].update(decision='Approve',reviewer_id='test',review_date='2026-12-01',official_reference=BASE,review_note='Synthetic evidence')
+   write_csv(inp/'codex_approvals.csv',a,list(a[0])); regulatory_review(root,[r],g,None,[],now)
+   q=json.loads((out/'codex_verification_status.json').read_text()); self.assertEqual(q['approved_keys'],1)
+   save(inp/'codex_release.json',dict(observed_sha256=q['observed_sha256'],approved_sha256=q['approved_sha256'],previous_verified_sha256=None,reviewer_id='test',review_note='Synthetic release',review_date='2026-12-01'))
+   regulatory_review(root,[r],g,None,[],now); q=json.loads((out/'codex_verification_status.json').read_text()); self.assertTrue(q['release_applied']); self.assertEqual(q['protected_keys'],1)
+   a[0]['official_reference']='https://example.com/fake'; write_csv(inp/'codex_approvals.csv',a,list(a[0])); regulatory_review(root,[r],g,None,[],now); q=json.loads((out/'codex_verification_status.json').read_text()); self.assertEqual(q['approved_keys'],0); self.assertTrue(q['approval_errors']); self.assertEqual(q['protected_keys'],1)
 if __name__=='__main__': unittest.main()
