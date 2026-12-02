@@ -13,7 +13,7 @@ NUMBER = re.compile(r'^([1-9]\d*)\.\s+(.+)$')
 VALUE = re.compile(r'^(.+?)\s+(\d+(?:\.\d+)?)(\s*\*)?\s*$')
 FOODS = sorted('Sugarcane|Chilli|Dried Chilli|Rice|Okra|Cabbage|Cotton seed|Cotton seed Oil|Groundnut|Maize|Soya bean|Tomato|Mango|Grapes|Pineapple|Pine apple|Potato|Cucumber|Wheat|Sesamum|Bengal Gram|Cardamom|Apple|Mustard|Pea|Paddy|Tea|Watermelon|Corn'.split('|'), key=len, reverse=True)
 
-VERSION = '1.2.7'
+VERSION = '1.2.8'
 LIMIT = r'\d+(?:\.\d+)?'
 ROW = re.compile(r'^(.+?)\s+('+LIMIT+r'|\$)\s*(\*)?\s*(\((?:shell free basis|carcass fat basis|fat basis|F)\))?\s*$',re.I)
 PAIR = re.compile(r'(.+?)\s*(?:-\s*|\s+)('+LIMIT+r')\s*(\*)?(?=\s*(?:,|\band\b|$))',re.I)
@@ -209,37 +209,81 @@ def comparison_key(r):
         vals[2] = "fat soluble residue"
     return tuple(vals)
 
-def build_review_baseline(rows, gazette, compendium, differences, output, write):
-    """Review queue only: never promote a candidate to a legal limit."""
-    import hashlib
-    grouped = defaultdict(list)
-    for r in rows:
-        grouped[comparison_key(r)].append(r)
-    baseline = []
-    for key, records in sorted(grouped.items()):
-        values = compendium[key]
-        prior = gazette.get(key, set())
-        reason = ('Multiple reference values or qualifiers' if len(values)>1 else
-                  'Non-numerical qualifier' if any(not v[0] for v in values) else
-                  'Source agreement; legal verification required' if values == prior else
-                  'Source discrepancy; evidence review required')
-        for r in records:
-            identity = hashlib.sha256(json.dumps([key,r['mrl'],r['qualifier'],r['sha256'],r['evidence']],ensure_ascii=False).encode()).hexdigest()
-            baseline.append(dict(r, candidate_id=identity, comparison_key=json.dumps(key,ensure_ascii=False),
-                review_reason=reason, gazette_values=json.dumps(sorted(prior)),
-                approval_status='Pending', approved_by='', approval_date='', legal_reference=''))
-    fields = list(baseline[0]) if baseline else []
-    target=output/'fssai_baseline_review.csv'
-    with target.with_suffix('.tmp').open('w',encoding='utf-8-sig',newline='') as f:
+APPROVAL_FIELDS = ['candidate_id','evidence_sha256','decision','reviewer_id','review_date','legal_reference','effective_date','review_note']
+
+
+def write_csv(target, rows, fields):
+    temp=target.with_suffix(target.suffix+'.tmp')
+    with temp.open('w',encoding='utf-8-sig',newline='') as f:
         w=csv.DictWriter(f,fieldnames=fields); w.writeheader()
-        for r in baseline:
+        for r in rows:
             w.writerow({k:"'"+v if isinstance(v,str) and v.startswith(('=','+','-','@','\t','\r')) else v for k,v in r.items()})
-    target.with_suffix('.tmp').replace(target)
-    write('fssai_baseline_status.json',dict(version=VERSION, candidates=len(baseline),
-        unique_keys=len(grouped), source_agreement_keys=sum(gazette.get(k,set())==v for k,v in compendium.items()),
-        difference_groups=len(differences), verified=0, numerical_alerts_enabled=False,
-        status='Review only; not a legally verified baseline',
-        note='Approval fields are placeholders; this generated queue is overwritten on each successful run. Do not enter approvals here.'))
+    temp.replace(target)
+
+
+def build_review_baseline(rows, gazette, compendium, differences, output, write, approvals_path=Path('inputs/fssai_approvals.csv')):
+    """Apply explicit, evidence-bound human decisions; never auto-approve."""
+    import hashlib
+    from datetime import date
+    from urllib.parse import urlparse
+    grouped=defaultdict(list)
+    for r in rows: grouped[comparison_key(r)].append(r)
+    decisions=defaultdict(list)
+    errors=[]
+    if approvals_path.exists():
+        with approvals_path.open(encoding='utf-8-sig',newline='') as f:
+            reader=csv.DictReader(f)
+            if reader.fieldnames != APPROVAL_FIELDS:
+                errors.append('Invalid approval CSV header; all approvals withheld')
+            else:
+                for d in reader:
+                    if not any(d.values()): continue
+                    if None in d or any(v is None for v in d.values()):
+                        errors.append('Malformed approval row'); continue
+                    decisions[d['candidate_id'].strip()].append({k:v.strip() for k,v in d.items()})
+    baseline=[]; verified=[]; seen=set(); template=[]
+    for key,records in sorted(grouped.items()):
+        values=compendium[key]; prior=gazette.get(key,set())
+        conflict=len(values)>1 or len(prior)>1 or bool(prior and prior!=values)
+        reason=('Conflicting source values or qualifiers' if conflict else
+                'Non-numerical qualifier' if any(not v[0] for v in values) else
+                'Source agreement; legal verification required' if values==prior else
+                'Unmatched source; legal verification required')
+        for r in records:
+            identity=hashlib.sha256(json.dumps([key,r['mrl'],r['qualifier'],r['sha256'],r['evidence']],ensure_ascii=False).encode()).hexdigest()
+            evidence_hash=hashlib.sha256(json.dumps([identity,r['source'],r['line'],r['reference'],sorted(prior),sorted(values)],ensure_ascii=False).encode()).hexdigest()
+            seen.add(identity)
+            dlist=decisions.get(identity,[]); d=dlist[0] if len(dlist)==1 else {}
+            state='Pending'; issue=''
+            if errors: issue='Approval file invalid'
+            elif len(dlist)>1: issue='Duplicate decisions; withheld'
+            elif d:
+                decision=d['decision'].casefold()
+                if decision not in ('','pending','approved','rejected'): issue='Invalid decision'
+                elif decision in ('approved','rejected'):
+                    try:
+                        if d['evidence_sha256']!=evidence_hash: raise ValueError('Evidence or source comparison changed')
+                        if not d['reviewer_id'] or not d['review_note']: raise ValueError('Reviewer ID and review note required')
+                        if date.fromisoformat(d['review_date'])>date.today(): raise ValueError('Future review date')
+                        if decision=='approved':
+                            if conflict: raise ValueError('Unresolved source conflict')
+                            if not r['mrl'] or not Decimal(r['mrl']).is_finite() or Decimal(r['mrl'])<0: raise ValueError('Non-numerical or invalid limit')
+                            u=urlparse(d['legal_reference'])
+                            if u.scheme!='https' or u.hostname not in ('fssai.gov.in','www.fssai.gov.in','egazette.gov.in','www.egazette.gov.in'): raise ValueError('Official legal reference URL required')
+                            if date.fromisoformat(d['effective_date'])>date.today(): raise ValueError('Limit not yet effective')
+                        state=decision.title()
+                    except (ValueError,ArithmeticError) as exc: issue=str(exc)
+            if issue: state='Blocked'
+            row=dict(r,candidate_id=identity,evidence_sha256=evidence_hash,comparison_key=json.dumps(key,ensure_ascii=False),review_reason=reason,gazette_values=json.dumps(sorted(prior)),approval_status=state,approval_issue=issue,reviewer_id=d.get('reviewer_id',''),review_date=d.get('review_date',''),legal_reference=d.get('legal_reference',''),approved_effective_date=d.get('effective_date',''),review_note=d.get('review_note',''))
+            baseline.append(row)
+            template.append(dict(candidate_id=identity,evidence_sha256=evidence_hash,decision='',reviewer_id='',review_date='',legal_reference='',effective_date='',review_note=''))
+            if state=='Approved': verified.append(dict(row,effective_date=d['effective_date'],review='Human approved; legal reference not independently validated'))
+    fields=list(baseline[0]) if baseline else []
+    write_csv(output/'fssai_baseline_review.csv',baseline,fields)
+    write_csv(output/'fssai_approval_template.csv',template,APPROVAL_FIELDS)
+    write_csv(output/'fssai_verified_baseline.csv',verified,fields)
+    counts={state:sum(r['approval_status']==state for r in baseline) for state in ('Pending','Approved','Rejected','Blocked')}
+    write('fssai_baseline_status.json',dict(version=VERSION,candidates=len(baseline),unique_keys=len(grouped),source_agreement_keys=sum(gazette.get(k,set())==v for k,v in compendium.items()),difference_groups=len(differences),verified=len(verified),approval_counts=counts,orphan_decisions=sorted(set(decisions)-seen),approval_errors=errors,numerical_alerts_enabled=False,status='Human review records only; legal validity and freshness not independently verified',note='Edit inputs/fssai_approvals.csv only; generated outputs are overwritten.'))
 
 COMPENDIUM_SEED = 'https://fssai.gov.in/upload/uploadfiles/files/Comp_Contaminants_Regulations_03_02_2026_IX.pdf'
 DISCOVERY = 'https://www.fssai.gov.in/food-law/regulations'
@@ -328,7 +372,7 @@ def compendium_run(gazette, snapshots, output, fields):
             issues=[]
             rows=extract_compendium(pdf,issues)
         status.update(candidates=len(rows), unresolved=issues)
-        if not rows: raise ValueError('Compendium layout not supported; prior results preserved')
+        if not rows or issues: raise ValueError('Compendium extraction incomplete; approvals withheld')
         if old.get('candidates',0) and len(rows)<old['candidates']*.95: raise ValueError('Candidate count fell by more than 5%; prior results preserved')
         rows=[dict(**r,source=url,reference='FSSAI Compendium Version IX (03.02.2026)',category='Compendium reference candidate',effective_date='',sha256=digest,review='Unverified') for r in rows]
         def group(records):
@@ -350,7 +394,9 @@ def compendium_run(gazette, snapshots, output, fields):
         previous.write_text(json.dumps(dict(sha256=digest,candidates=len(rows))),encoding='utf-8')
         status.update(status='Extracted; review required', difference_groups=len(differences))
     except Exception as exc:
-        status.update(status='Failed; prior results retained if available',error=str(exc)[:500])
+        status.update(status='Failed; prior candidate results retained if available',error=str(exc)[:500])
+        write_csv(output/'fssai_verified_baseline.csv',[],['candidate_id','review'])
+        write('fssai_baseline_status.json',dict(version=VERSION,verified=0,numerical_alerts_enabled=False,status='Extraction failed; approvals withheld',error=str(exc)[:500]))
     write('fssai_compendium_status.json',status)
 
 if __name__ == '__main__':
