@@ -1,0 +1,51 @@
+[
+  {
+    "key": [
+      "carbaryl",
+      "",
+      "",
+      "maize",
+      "mg/kg"
+    ],
+    "values": [
+      "0.02",
+      "0.5"
+    ],
+    "evidence": [
+      {
+        "pesticide": "Carbaryl",
+        "commodity": "Maize",
+        "mrl": "0.02",
+        "qualifier": "",
+        "unit": "mg/kg",
+        "line": 1624,
+        "evidence": "Food grains Wheat-2.0 and Maize-0.02, | Wheat-2.0 and  Maize-0.02, other food grains 1.5",
+        "residue_definition": "",
+        "subgroup": "",
+        "source": "https://fssai.gov.in/docs/food-law/regulations/amendments/contaminants-toxins/Gazette_Notification_MRL_Pesticides_03_01_2019.pdf",
+        "reference": "Gazette_Notification_MRL_Pesticides_03_01_2019.pdf",
+        "category": "Final regulation candidate",
+        "effective_date": "",
+        "sha256": "4e46563bc34cc1f4da630a48266aec723cdd666d448803bd965c5aa20c86fc20",
+        "review": "Unverified"
+      },
+      {
+        "pesticide": "Carbaryl",
+        "commodity": "Maize",
+        "mrl": "0.5",
+        "qualifier": "",
+        "unit": "mg/kg",
+        "line": 1633,
+        "evidence": "Maize 0.5",
+        "residue_definition": "",
+        "subgroup": "",
+        "source": "https://fssai.gov.in/docs/food-law/regulations/amendments/contaminants-toxins/Gazette_Notification_MRL_Pesticides_03_01_2019.pdf",
+        "reference": "Gazette_Notification_MRL_Pesticides_03_01_2019.pdf",
+        "category": "Final regulation candidate",
+        "effective_date": "",
+        "sha256": "4e46563bc34cc1f4da630a48266aec723cdd666d448803bd965c5aa20c86fc20",
+        "review": "Unverified"
+      }
+    ]
+  }
+]

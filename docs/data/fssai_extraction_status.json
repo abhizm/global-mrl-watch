@@ -38,13 +38,12 @@
   {
     "source": "https://fssai.gov.in/docs/food-law/regulations/amendments/contaminants-toxins/Gazette_Notification_MRL_Pesticides_03_01_2019.pdf",
     "reference": "Gazette_Notification_MRL_Pesticides_03_01_2019.pdf",
-    "candidates": 1079,
+    "candidates": 1080,
     "unresolved": [
       "Line 1618: complex paired row: Cherries -25, Grapes -25 and  Melons-10, other fruits & other",
       "Line 1640: complex paired row: Wheat-0.05, Rice-2.0 and  other",
       "Line 1721: complex paired row: Wheat-0.5, Rice-0.5 and  Food",
       "Line 1772: incomplete residue definition: Copper Sulphate (Copper determined as elemental copper",
-      "Line 1829: subgroup requires review: (a) Alpha Cypermethrin Cotton seed Oil 0.05",
       "Line 1918: from the use of mancozeb, maneb or zineb",
       "Line 1919: (including zineb derived from nabam plus zinc",
       "Line 1920: sulphate)",
