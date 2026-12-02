@@ -23,8 +23,9 @@ def official(url):
 def text(v):
     return re.sub(r'[\x00-\x08\x0b\x0c\x0e-\x1f]','',str(v if v is not None else ''))[:32767]
 
+from rice_scope import rice_category
 def rice(r):
-    return bool(re.search(r'\brice\b',norm(r['commodity'])))
+    return bool(rice_category(r["commodity"]))
 
 class Sheet:
     def __init__(self,wb,name,fields,links=False):
@@ -109,7 +110,7 @@ def run(root=Path('.')):
             if r['review_status']=='Pending': ma.add({k:r[k] for k in ('mapping_id','evidence_sha256')})
         src=sheet('Source Status',['authority','scope','rows','freshness','checked_at'])
         for (a,s),n in sorted(scopes.items()): src.add(dict(authority=a,scope=s,rows=n,freshness=u['source_status'][a],checked_at=u['checked_at']))
-        for metric,value,interpretation in [('Research only','NOT APPROVED','No automatic LIMS updates or alerts'),('Total records',sum(counts.values()),'Includes historical and other variants'),('Rice text matches',rs.n,'Includes rice-derived products; no group inheritance'),('Mapping pairs',m['pairs'],'Review only'),('Verification records',u['review_rows'],'Not necessarily all pending'),('History rows',u['history_rows'],'Available upstream history'),('Source observation',u['checked_at'],'Not legal effective date'),('Approval templates','Read only export','Enter decisions in existing inputs CSV ledgers, not this workbook')]+[(a,counts[a],u['source_status'][a]) for a in AUTHORITIES]: dash.add(dict(metric=metric,value=value,interpretation=interpretation))
+        for metric,value,interpretation in [('Research only','NOT APPROVED','No automatic LIMS updates or alerts'),('Total records',sum(counts.values()),'Includes historical and other variants'),('Rice name-screened records',rs.n,'Includes rice-derived products; no group inheritance'),('Mapping pairs',m['pairs'],'Review only'),('Verification records',u['review_rows'],'Not necessarily all pending'),('History rows',u['history_rows'],'Available upstream history'),('Source observation',u['checked_at'],'Not legal effective date'),('Approval templates','Read only export','Enter decisions in existing inputs CSV ledgers, not this workbook')]+[(a,counts[a],u['source_status'][a]) for a in AUTHORITIES]: dash.add(dict(metric=metric,value=value,interpretation=interpretation))
         for s in sheets: s.finish()
         wb.save(temp)
         if temp.stat().st_size>=95*1024**2: raise ValueError('Workbook exceeds safe GitHub file size; split export required')
