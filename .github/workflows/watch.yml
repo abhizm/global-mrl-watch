@@ -8,8 +8,13 @@ on:
         description: Send a Teams test notification
         type: boolean
         default: false
+      codex_teams_test:
+        description: Send a Codex Teams test notification
+        type: boolean
+        default: false
   schedule:
     - cron: '30 2 * * *'
+
 
 permissions:
   contents: write
@@ -59,6 +64,16 @@ jobs:
 
       - name: Run Codex numerical monitoring
         run: python codex_numeric.py
+      - name: Run Codex Teams tests
+        run: python -m unittest test_codex_teams
+
+      - name: Send eligible Codex Teams alerts
+        run: python codex_teams.py
+        env:
+          TEAMS_WEBHOOK_URL: ${{ secrets.TEAMS_WEBHOOK_URL }}
+          CODEX_TEAMS_TEST: ${{ inputs.codex_teams_test }}
+          CODEX_TEAMS_ENABLED: ${{ vars.CODEX_TEAMS_ENABLED }}
+
 
       - name: Commit monitoring data
         run: |
