@@ -1,0 +1,17 @@
+{
+  "version": "1.3.0",
+  "checked_at": "2026-12-02T08:30:23.363420+00:00",
+  "source": "https://codex.fao.org/codex-texts/codex-online-databases/pesticides-residues/pesticide-index",
+  "alert_eligible": 0,
+  "numerical_alerts_enabled": false,
+  "pesticides_discovered": 240,
+  "status": "Reference established",
+  "rows": 6505,
+  "numeric_rows": 6501,
+  "unique_keys": 6504,
+  "candidate_changes": 0,
+  "snapshot_sha256": "591c3c265fe72b3b258e4ef28f93d7b27af25f32c2b67e0a32eacb42c48781f3",
+  "reference_sha256": "591c3c265fe72b3b258e4ef28f93d7b27af25f32c2b67e0a32eacb42c48781f3",
+  "blank_mrl_rows": 4,
+  "missing_residue_definition_rows": 0
+}
