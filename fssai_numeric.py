@@ -13,7 +13,7 @@ NUMBER = re.compile(r'^([1-9]\d*)\.\s+(.+)$')
 VALUE = re.compile(r'^(.+?)\s+(\d+(?:\.\d+)?)(\s*\*)?\s*$')
 FOODS = sorted('Sugarcane|Chilli|Dried Chilli|Rice|Okra|Cabbage|Cotton seed|Cotton seed Oil|Groundnut|Maize|Soya bean|Tomato|Mango|Grapes|Pineapple|Pine apple|Potato|Cucumber|Wheat|Sesamum|Bengal Gram|Cardamom|Apple|Mustard|Pea|Paddy|Tea|Watermelon|Corn'.split('|'), key=len, reverse=True)
 
-VERSION = '1.2.3'
+VERSION = '1.2.4'
 LIMIT = r'\d+(?:\.\d+)?'
 ROW = re.compile(r'^(.+?)\s+('+LIMIT+r'|\$)\s*(\*)?\s*(\((?:shell free basis|carcass fat basis|fat basis|F)\))?\s*$',re.I)
 PAIR = re.compile(r'(.+?)\s*(?:-\s*|\s+)('+LIMIT+r')\s*(\*)?(?=\s*(?:,|\band\b|$))',re.I)
@@ -32,7 +32,7 @@ def extract(text, issues=None):
     blocks=[]; serial=0
     for n,raw in enumerate(tail[:end.start()].splitlines(),text[:h.end()].count('\n')+1):
         line=' '.join(raw.split())
-        if not line or 'GAZETTE OF INDIA' in line or 'Hkkjr dk' in line or line=='(1) (2) (3) (4)': continue
+        if not line or re.fullmatch(r'Version\s*[-–—].*|\d+', line, re.I) or 'GAZETTE OF INDIA' in line or 'Hkkjr dk' in line or line=='(1) (2) (3) (4)': continue
         m=NUMBER.fullmatch(line)
         if m and int(m[1])==serial+1:
             serial+=1; blocks.append((serial,[(n,m[2])]))
@@ -135,7 +135,97 @@ def run(snapshots=Path('snapshots'), output=Path('docs/data')):
         for row in rows:
             w.writerow({k: "'"+v if isinstance(v,str) and v.startswith(('=','+','-','@','\t','\r')) else v for k,v in row.items()})
     (output / 'fssai_extraction_status.json').write_text(json.dumps(documents, ensure_ascii=False, indent=2), encoding='utf-8')
+    compendium_run(rows, snapshots, output, fields)
     return f'{len(rows)} unverified candidates from {len(documents)} documents; verified baseline still required'
+
+
+COMPENDIUM_SEED = 'https://fssai.gov.in/upload/uploadfiles/files/Comp_Contaminants_Regulations_03_02_2026_IX.pdf'
+DISCOVERY = 'https://www.fssai.gov.in/food-law/regulations'
+
+def compendium_run(gazette, snapshots, output, fields):
+    import hashlib
+    import subprocess
+    import tempfile
+    from urllib.parse import urljoin, urlparse
+    status = dict(version=VERSION, verified=0, numerical_alerts_enabled=False, discovery='not completed')
+    def official(url):
+        p = urlparse(url)
+        return p.scheme == 'https' and p.hostname in ('fssai.gov.in','www.fssai.gov.in','stg-old.fssai.gov.in')
+    def write(name, data):
+        target = output / name
+        temp = target.with_suffix(target.suffix + '.tmp')
+        temp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding='utf-8')
+        temp.replace(target)
+    try:
+        import requests
+        from bs4 import BeautifulSoup
+        urls = {COMPENDIUM_SEED}
+        try:
+            response = requests.get(DISCOVERY, timeout=30)
+            response.raise_for_status()
+            def collect(base, html):
+                for a in BeautifulSoup(html, 'html.parser').select('a[href]'):
+                    u = urljoin(base, a['href'])
+                    if official(u) and re.search(r'comp[^/]*contaminant[^/]*\.pdf$',urlparse(u).path,re.I):
+                        urls.add(u)
+            collect(response.url,response.text)
+            if len(urls)==1:
+                from playwright.sync_api import sync_playwright
+                with sync_playwright() as pw:
+                    browser=pw.chromium.launch(headless=True)
+                    page=browser.new_page()
+                    page.goto(DISCOVERY,wait_until='domcontentloaded',timeout=45000)
+                    page.wait_for_timeout(3000)
+                    collect(page.url,page.content())
+                    browser.close()
+            status['discovery']='additional links found' if len(urls)>1 else 'seed only; discovery coverage unconfirmed'
+        except Exception as exc:
+            status['discovery']='seed fallback: '+str(exc)[:300]
+        status['discovered_urls']=sorted(urls)
+        # Do not silently select a new edition by filename or guess effective dates.
+        url=COMPENDIUM_SEED
+        status['source']=url
+        response=requests.get(url,timeout=90,stream=True)
+        response.raise_for_status()
+        if not official(response.url): raise ValueError('Unexpected redirect')
+        data=bytearray()
+        for chunk in response.iter_content(65536):
+            data.extend(chunk)
+            if len(data)>30*1024*1024: raise ValueError('PDF exceeds size limit')
+        if not data.startswith(b'%PDF-'): raise ValueError('Not a PDF')
+        digest=hashlib.sha256(data).hexdigest()
+        cache=snapshots/'fssai_compendium'; cache.mkdir(parents=True,exist_ok=True)
+        previous=cache/'last_success.json'
+        old=json.loads(previous.read_text()) if previous.exists() else {}
+        status.update(sha256=digest, previous_sha256=old.get('sha256'), revision_detected=bool(old.get('sha256') and old['sha256']!=digest))
+        with tempfile.TemporaryDirectory() as tmp:
+            pdf=Path(tmp)/'source.pdf'; pdf.write_bytes(data)
+            text=subprocess.run(['pdftotext','-layout',str(pdf),'-'],check=True,capture_output=True,timeout=120).stdout.decode('utf-8')
+        issues=[]
+        rows=list(extract(text,issues))
+        status.update(candidates=len(rows), unresolved=issues)
+        if not rows: raise ValueError('Compendium layout not supported; prior results preserved')
+        if old.get('candidates',0) and len(rows)<old['candidates']*.95: raise ValueError('Candidate count fell by more than 5%; prior results preserved')
+        rows=[dict(**r,source=url,reference='FSSAI Compendium Version IX (03.02.2026)',category='Compendium reference candidate',effective_date='',sha256=digest,review='Unverified') for r in rows]
+        def group(records):
+            result=defaultdict(set)
+            for r in records:
+                key=tuple(' '.join(str(r.get(k,'')).casefold().split()) for k in ('pesticide','subgroup','residue_definition','commodity','unit'))
+                result[key].add((str(Decimal(r['mrl']).normalize()) if r['mrl'] else '',r['qualifier']))
+            return result
+        a,b=group(gazette),group(rows)
+        differences=[dict(key=k,gazette=sorted(a.get(k,set())),compendium=sorted(b.get(k,set())),status='Review required; not a regulatory change') for k in sorted(a.keys()|b.keys()) if a.get(k,set())!=b.get(k,set())]
+        with (output/'fssai_compendium_candidates.csv.tmp').open('w',encoding='utf-8-sig',newline='') as f:
+            w=csv.DictWriter(f,fieldnames=fields); w.writeheader()
+            for r in rows: w.writerow({k:"'"+v if isinstance(v,str) and v.startswith(('=','+','-','@','\t','\r')) else v for k,v in r.items()})
+        (output/'fssai_compendium_candidates.csv.tmp').replace(output/'fssai_compendium_candidates.csv')
+        write('fssai_compendium_comparison.json',differences)
+        (cache/(digest+'.txt')).write_text(text,encoding='utf-8')
+        previous.write_text(json.dumps(dict(sha256=digest,candidates=len(rows))),encoding='utf-8')
+        status.update(status='Extracted; review required', difference_groups=len(differences))
+    except Exception as exc:
+        status.update(status='Failed; prior results retained if available',error=str(exc)[:500])
+    write('fssai_compendium_status.json',status)
 
 if __name__ == '__main__':
     print(run())
