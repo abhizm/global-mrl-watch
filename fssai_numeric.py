@@ -1,5 +1,6 @@
 """Conservative candidate extraction; never promotes OCR to legal baseline."""
 import csv
+from collections import defaultdict
 import json
 import re
 from pathlib import Path
@@ -12,7 +13,7 @@ NUMBER = re.compile(r'^([1-9]\d*)\.\s+(.+)$')
 VALUE = re.compile(r'^(.+?)\s+(\d+(?:\.\d+)?)(\s*\*)?\s*$')
 FOODS = sorted('Sugarcane|Chilli|Dried Chilli|Rice|Okra|Cabbage|Cotton seed|Cotton seed Oil|Groundnut|Maize|Soya bean|Tomato|Mango|Grapes|Pineapple|Pine apple|Potato|Cucumber|Wheat|Sesamum|Bengal Gram|Cardamom|Apple|Mustard|Pea|Paddy|Tea|Watermelon|Corn'.split('|'), key=len, reverse=True)
 
-VERSION = '1.2.2'
+VERSION = '1.2.3'
 LIMIT = r'\d+(?:\.\d+)?'
 ROW = re.compile(r'^(.+?)\s+('+LIMIT+r'|\$)\s*(\*)?\s*(\((?:shell free basis|carcass fat basis|fat basis|F)\))?\s*$',re.I)
 PAIR = re.compile(r'(.+?)\s*(?:-\s*|\s+)('+LIMIT+r')\s*(\*)?(?=\s*(?:,|\band\b|$))',re.I)
@@ -63,6 +64,12 @@ def extract(text, issues=None):
             ln,raw=rest[i]; i+=1
             s=re.sub(r'(?<=\d)\.\s+(?=\d)', '.',raw)
             if re.match(r'^\([a-z]\)',s,re.I):
+                inline = ROW.fullmatch(s)
+                food = next((f for f in FOODS if inline and inline[1].lower().endswith(' '+f.lower())), None)
+                if food:
+                    subgroup = inline[1][:-len(food)].strip()
+                    yield emit(food, inline[2], inline[3], inline[4], ln, raw)
+                    continue
                 subgroup=s
                 while i<len(rest) and subgroup.count('(')>subgroup.count(')') and not ROW.fullmatch(rest[i][1]):
                     subgroup+=' '+rest[i][1]; i+=1
@@ -109,6 +116,19 @@ def run(snapshots=Path('snapshots'), output=Path('docs/data')):
             documents.append(dict(source=url, reference=doc.get('title',''), candidates=len(found), unresolved=issues, status='Review required' if path.exists() else 'Evidence missing'))
             for row in found:
                 rows.append(dict(**row, source=url, reference=doc.get('title',''), category=doc.get('category',''), effective_date=doc.get('effective_date_candidate',''), sha256=digest, review='Unverified'))
+    # Keep regulatory variants separate; never select a winning value automatically.
+    groups = defaultdict(list)
+    for row in rows:
+        key = tuple(' '.join(str(row.get(k, '')).casefold().split()) for k in
+                    ('pesticide', 'subgroup', 'residue_definition', 'commodity', 'unit'))
+        groups[key].append(row)
+    conflicts = []
+    for key, variants in groups.items():
+        values = {Decimal(r['mrl']) for r in variants if r['mrl']}
+        if len(values) > 1:
+            conflicts.append(dict(key=key, values=sorted(map(str, values)), evidence=variants))
+    (output / 'fssai_conflicts.json').write_text(json.dumps(conflicts, ensure_ascii=False, indent=2), encoding='utf-8')
+    (output / 'fssai_validation_status.json').write_text(json.dumps(dict(version=VERSION, candidates=len(rows), conflict_groups=len(conflicts), unresolved=sum(len(d['unresolved']) for d in documents), verified=0, numerical_alerts_enabled=False), indent=2), encoding='utf-8')
     fields = 'pesticide commodity mrl qualifier unit line evidence residue_definition subgroup source reference category effective_date sha256 review'.split()
     with (output / 'fssai_candidates.csv').open('w', encoding='utf-8-sig', newline='') as f:
         w = csv.DictWriter(f, fieldnames=fields); w.writeheader()
