@@ -1,5 +1,5 @@
 {
-  "version": "1.2.7",
+  "version": "1.2.8",
   "verified": 0,
   "numerical_alerts_enabled": false,
   "discovery": "seed fallback: 502 Server Error: Proxy Error for url: https://www.fssai.gov.in/food-law/regulations",

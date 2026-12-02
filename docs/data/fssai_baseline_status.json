@@ -1,11 +1,19 @@
 {
-  "version": "1.2.7",
+  "version": "1.2.8",
   "candidates": 1097,
   "unique_keys": 1095,
   "source_agreement_keys": 1068,
   "difference_groups": 36,
   "verified": 0,
+  "approval_counts": {
+    "Pending": 1097,
+    "Approved": 0,
+    "Rejected": 0,
+    "Blocked": 0
+  },
+  "orphan_decisions": [],
+  "approval_errors": [],
   "numerical_alerts_enabled": false,
-  "status": "Review only; not a legally verified baseline",
-  "note": "Approval fields are placeholders; this generated queue is overwritten on each successful run. Do not enter approvals here."
+  "status": "Human review records only; legal validity and freshness not independently verified",
+  "note": "Edit inputs/fssai_approvals.csv only; generated outputs are overwritten."
 }
