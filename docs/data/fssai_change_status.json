@@ -1,0 +1,15 @@
+{
+  "version": "1.2.9",
+  "protected_baseline_sha256": null,
+  "protected_keys": 0,
+  "approved_dataset_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+  "approved_keys": 0,
+  "candidate_changes": 0,
+  "eligible": 0,
+  "numerical_alerts_enabled": false,
+  "source_freshness_confirmed": false,
+  "download_method": "local reference",
+  "release_applied": false,
+  "release_error": "",
+  "status": "Review only; no verified alert delivery"
+}
