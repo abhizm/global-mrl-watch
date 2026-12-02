@@ -20,4 +20,17 @@ class TestCodex(unittest.TestCase):
    root=Path(d); p=root/'snapshots/codex_numeric/reference.json'; old={'x':[]}; save(p,{'records':old,'sha256':digest(old)}); before=p.read_bytes()
    with patch('requests.Session.get',side_effect=requests.ConnectionError('offline')): status=run(root)
    self.assertEqual(p.read_bytes(),before); self.assertIsNone(status['candidate_changes'])
+class TestQuality(unittest.TestCase):
+ def test_duplicate_year(self):
+  r=parse_detail(HTML,'177','Abamectin',URL)[0]; n=dict(r,year='2022'); v,d,b,c=quality([r,n]); self.assertEqual(len(v),1); self.assertEqual(len(d),2); self.assertFalse(c); self.assertEqual(compare(groups([r]),groups([r,n]))[0]['classification'],'Adoption year changed')
+ def test_conflict(self):
+  r=parse_detail(HTML,'177','Abamectin',URL)[0]; self.assertEqual(len(quality([r,dict(r,mrl='2')])[3]),2)
+ def test_blank_quality(self):
+  r=parse_detail(HTML,'177','Abamectin',URL)[0]; self.assertEqual(len(quality([dict(r,mrl='')])[2]),1)
+ def test_emrl(self):
+  r=parse_detail(HTML,'177','Abamectin',URL)[0]; self.assertEqual(quality([dict(r,symbols='(fat) E')])[0][0]['limit_type'],'EMRL')
+ def test_history(self):
+  r=parse_detail(HTML,'177','Abamectin',URL)[0]; changes=compare(groups([r]),groups([dict(r,mrl='0.001')]))
+  with TemporaryDirectory() as d:
+   p=Path(d); publish_quality(p/'out',p/'hist',[r],changes,'first'); q=publish_quality(p/'out',p/'hist',[r],changes,'second'); self.assertEqual(q['historical_changes'],1)
 if __name__=='__main__': unittest.main()
