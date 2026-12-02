@@ -51,7 +51,8 @@ jobs:
           EU_CSV_URL: ${{ vars.EU_CSV_URL }}
           FSSAI_CSV_URL: ${{ vars.FSSAI_CSV_URL }}
           CODEX_CSV_URL: ${{ vars.CODEX_CSV_URL }}
-
+      - name: Extract FSSAI numerical candidates
+        run: python fssai_numeric.py
       - name: Commit monitoring data
         run: |
           git config user.name 'MRL Watch Bot'
