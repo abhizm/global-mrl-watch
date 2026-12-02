@@ -13,7 +13,7 @@ NUMBER = re.compile(r'^([1-9]\d*)\.\s+(.+)$')
 VALUE = re.compile(r'^(.+?)\s+(\d+(?:\.\d+)?)(\s*\*)?\s*$')
 FOODS = sorted('Sugarcane|Chilli|Dried Chilli|Rice|Okra|Cabbage|Cotton seed|Cotton seed Oil|Groundnut|Maize|Soya bean|Tomato|Mango|Grapes|Pineapple|Pine apple|Potato|Cucumber|Wheat|Sesamum|Bengal Gram|Cardamom|Apple|Mustard|Pea|Paddy|Tea|Watermelon|Corn'.split('|'), key=len, reverse=True)
 
-VERSION = '1.2.6'
+VERSION = '1.2.7'
 LIMIT = r'\d+(?:\.\d+)?'
 ROW = re.compile(r'^(.+?)\s+('+LIMIT+r'|\$)\s*(\*)?\s*(\((?:shell free basis|carcass fat basis|fat basis|F)\))?\s*$',re.I)
 PAIR = re.compile(r'(.+?)\s*(?:-\s*|\s+)('+LIMIT+r')\s*(\*)?(?=\s*(?:,|\band\b|$))',re.I)
@@ -205,7 +205,41 @@ def comparison_key(r):
     vals[3]=re.sub(r'\bground\s*nut\b','groundnut',vals[3])
     vals[3]=re.sub(r'\bsoya\s*bean\b','soyabean',vals[3])
     vals[2]=re.sub(r'\s*([(),])\s*',r'\1',vals[2]).rstrip(').')
+    if vals[0] == "fenvalerate" and vals[2] == "f at soluble residue":
+        vals[2] = "fat soluble residue"
     return tuple(vals)
+
+def build_review_baseline(rows, gazette, compendium, differences, output, write):
+    """Review queue only: never promote a candidate to a legal limit."""
+    import hashlib
+    grouped = defaultdict(list)
+    for r in rows:
+        grouped[comparison_key(r)].append(r)
+    baseline = []
+    for key, records in sorted(grouped.items()):
+        values = compendium[key]
+        prior = gazette.get(key, set())
+        reason = ('Multiple reference values or qualifiers' if len(values)>1 else
+                  'Non-numerical qualifier' if any(not v[0] for v in values) else
+                  'Source agreement; legal verification required' if values == prior else
+                  'Source discrepancy; evidence review required')
+        for r in records:
+            identity = hashlib.sha256(json.dumps([key,r['mrl'],r['qualifier'],r['sha256'],r['evidence']],ensure_ascii=False).encode()).hexdigest()
+            baseline.append(dict(r, candidate_id=identity, comparison_key=json.dumps(key,ensure_ascii=False),
+                review_reason=reason, gazette_values=json.dumps(sorted(prior)),
+                approval_status='Pending', approved_by='', approval_date='', legal_reference=''))
+    fields = list(baseline[0]) if baseline else []
+    target=output/'fssai_baseline_review.csv'
+    with target.with_suffix('.tmp').open('w',encoding='utf-8-sig',newline='') as f:
+        w=csv.DictWriter(f,fieldnames=fields); w.writeheader()
+        for r in baseline:
+            w.writerow({k:"'"+v if isinstance(v,str) and v.startswith(('=','+','-','@','\t','\r')) else v for k,v in r.items()})
+    target.with_suffix('.tmp').replace(target)
+    write('fssai_baseline_status.json',dict(version=VERSION, candidates=len(baseline),
+        unique_keys=len(grouped), source_agreement_keys=sum(gazette.get(k,set())==v for k,v in compendium.items()),
+        difference_groups=len(differences), verified=0, numerical_alerts_enabled=False,
+        status='Review only; not a legally verified baseline',
+        note='Approval fields are placeholders; this generated queue is overwritten on each successful run. Do not enter approvals here.'))
 
 COMPENDIUM_SEED = 'https://fssai.gov.in/upload/uploadfiles/files/Comp_Contaminants_Regulations_03_02_2026_IX.pdf'
 DISCOVERY = 'https://www.fssai.gov.in/food-law/regulations'
@@ -310,6 +344,7 @@ def compendium_run(gazette, snapshots, output, fields):
             for r in rows: w.writerow({k:"'"+v if isinstance(v,str) and v.startswith(('=','+','-','@','\t','\r')) else v for k,v in r.items()})
         (output/'fssai_compendium_candidates.csv.tmp').replace(output/'fssai_compendium_candidates.csv')
         write('fssai_compendium_comparison.json',differences)
+        build_review_baseline(rows, a, b, differences, output, write)
         (cache/(digest+'.txt')).write_text(text,encoding='utf-8')
         (cache/'last_success.pdf').write_bytes(data)
         previous.write_text(json.dumps(dict(sha256=digest,candidates=len(rows))),encoding='utf-8')
