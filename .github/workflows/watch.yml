@@ -88,6 +88,12 @@ jobs:
 
       - name: Build Global MRL Master Excel
         run: python mrl_excel.py
+      - name: Run dashboard index tests
+        run: python -m unittest test_build_dashboard
+
+      - name: Build V2 dashboard search index
+        run: python build_dashboard.py
+
 
 
 
