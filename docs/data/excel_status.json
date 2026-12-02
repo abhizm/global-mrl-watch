@@ -1,0 +1,31 @@
+{
+  "version": "1.5.0",
+  "status": "Research workbook generated; no legal approval or alerts",
+  "counts": {
+    "EU": 523511,
+    "FSSAI": 1097,
+    "Codex": 6505
+  },
+  "total": 531113,
+  "rice_rows": 1638,
+  "mapping_pairs": 304,
+  "sheets": {
+    "Dashboard": 11,
+    "Master MRL Database": 531113,
+    "Rice MRLs": 1638,
+    "Pesticide Comparison": 304,
+    "Commodity Comparison": 304,
+    "Mapping Review": 304,
+    "Name Match Review": 162,
+    "Regulatory Changes": 0,
+    "Verification Queue": 7597,
+    "Laboratory Impact": 304,
+    "FSSAI Approval Template": 1097,
+    "Codex Approval Template": 6500,
+    "Mapping Approval Template": 304,
+    "Source Status": 5
+  },
+  "bytes": 52980031,
+  "checked_at": "2026-12-02T11:53:51.398922+00:00",
+  "alerts_sent": 0
+}
