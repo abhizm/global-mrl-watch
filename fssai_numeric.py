@@ -13,7 +13,7 @@ NUMBER = re.compile(r'^([1-9]\d*)\.\s+(.+)$')
 VALUE = re.compile(r'^(.+?)\s+(\d+(?:\.\d+)?)(\s*\*)?\s*$')
 FOODS = sorted('Sugarcane|Chilli|Dried Chilli|Rice|Okra|Cabbage|Cotton seed|Cotton seed Oil|Groundnut|Maize|Soya bean|Tomato|Mango|Grapes|Pineapple|Pine apple|Potato|Cucumber|Wheat|Sesamum|Bengal Gram|Cardamom|Apple|Mustard|Pea|Paddy|Tea|Watermelon|Corn'.split('|'), key=len, reverse=True)
 
-VERSION = '1.2.8'
+VERSION = '1.2.9'
 LIMIT = r'\d+(?:\.\d+)?'
 ROW = re.compile(r'^(.+?)\s+('+LIMIT+r'|\$)\s*(\*)?\s*(\((?:shell free basis|carcass fat basis|fat basis|F)\))?\s*$',re.I)
 PAIR = re.compile(r'(.+?)\s*(?:-\s*|\s+)('+LIMIT+r')\s*(\*)?(?=\s*(?:,|\band\b|$))',re.I)
@@ -285,6 +285,8 @@ def build_review_baseline(rows, gazette, compendium, differences, output, write,
     counts={state:sum(r['approval_status']==state for r in baseline) for state in ('Pending','Approved','Rejected','Blocked')}
     write('fssai_baseline_status.json',dict(version=VERSION,candidates=len(baseline),unique_keys=len(grouped),source_agreement_keys=sum(gazette.get(k,set())==v for k,v in compendium.items()),difference_groups=len(differences),verified=len(verified),approval_counts=counts,orphan_decisions=sorted(set(decisions)-seen),approval_errors=errors,numerical_alerts_enabled=False,status='Human review records only; legal validity and freshness not independently verified',note='Edit inputs/fssai_approvals.csv only; generated outputs are overwritten.'))
 
+    return baseline, verified, errors
+
 COMPENDIUM_SEED = 'https://fssai.gov.in/upload/uploadfiles/files/Comp_Contaminants_Regulations_03_02_2026_IX.pdf'
 DISCOVERY = 'https://www.fssai.gov.in/food-law/regulations'
 
@@ -388,16 +390,94 @@ def compendium_run(gazette, snapshots, output, fields):
             for r in rows: w.writerow({k:"'"+v if isinstance(v,str) and v.startswith(('=','+','-','@','\t','\r')) else v for k,v in r.items()})
         (output/'fssai_compendium_candidates.csv.tmp').replace(output/'fssai_compendium_candidates.csv')
         write('fssai_compendium_comparison.json',differences)
-        build_review_baseline(rows, a, b, differences, output, write)
+        review, verified, approval_errors = build_review_baseline(rows, a, b, differences, output, write)
+        safe_changes(review, verified, approval_errors, status, snapshots, output, write)
         (cache/(digest+'.txt')).write_text(text,encoding='utf-8')
         (cache/'last_success.pdf').write_bytes(data)
         previous.write_text(json.dumps(dict(sha256=digest,candidates=len(rows))),encoding='utf-8')
         status.update(status='Extracted; review required', difference_groups=len(differences))
     except Exception as exc:
         status.update(status='Failed; prior candidate results retained if available',error=str(exc)[:500])
+        write('fssai_change_status.json',dict(version=VERSION,status='Blocked: extraction failure',numerical_alerts_enabled=False,eligible=0))
+        write('fssai_change_candidates.json',[])
+        write('fssai_eligible_alerts.json',[])
         write_csv(output/'fssai_verified_baseline.csv',[],['candidate_id','review'])
         write('fssai_baseline_status.json',dict(version=VERSION,verified=0,numerical_alerts_enabled=False,status='Extraction failed; approvals withheld',error=str(exc)[:500]))
     write('fssai_compendium_status.json',status)
+
+
+def safe_changes(review, verified, approval_errors, source, snapshots, output, write):
+    """Compare against an explicitly released, immutable human-reviewed snapshot.
+    Never infer withdrawal from absence or send alerts from a pinned compendium.
+    """
+    import hashlib
+    from datetime import date
+    from urllib.parse import urlparse
+    def digest(obj):
+        return hashlib.sha256(json.dumps(obj,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
+    def record(r):
+        return {k:r[k] for k in ('comparison_key','pesticide','commodity','unit','mrl','qualifier','candidate_id','evidence_sha256','legal_reference','effective_date','sha256')}
+    current={}
+    for r in verified:
+        k=r['comparison_key']; item=record(r)
+        if k in current and current[k]!=item: raise ValueError('Duplicate approved comparison key')
+        current[k]=item
+    store=snapshots/'fssai_protected'; store.mkdir(parents=True,exist_ok=True)
+    pointer=store/'active.json'; old={}; active=None
+    if pointer.exists():
+        active=json.loads(pointer.read_text())['sha256']
+        if not re.fullmatch('[a-f0-9]{64}',active): raise ValueError('Invalid baseline pointer')
+        old=json.loads((store/(active+'.json')).read_text())
+        if digest(old)!=active: raise ValueError('Protected baseline integrity failure')
+    proposed=digest(current)
+    # A release is explicit and bound to the exact approved dataset. Initial or
+    # subsequent release never deletes existing keys or silently shrinks coverage.
+    release_path=Path('inputs/fssai_baseline_release.json')
+    release_error=''; released=False
+    changes=[]
+    bykey=defaultdict(list)
+    for r in review: bykey[r['comparison_key']].append(r)
+    for k in sorted(set(old)|set(bykey)):
+        before=old.get(k); candidates=bykey.get(k,[])
+        variants=sorted({(r['mrl'],r['qualifier']) for r in candidates})
+        after=current.get(k)
+        if before and variants and all(v[0] and Decimal(v[0])==Decimal(before['mrl']) and v[1]==before['qualifier'] for v in variants): continue
+        if not before and not active: continue
+        if not before: kind='New candidate'; impact='Review new testing specification and scope'
+        elif not candidates: kind='Missing candidate'; impact='Investigate coverage; do not remove LIMS limit'
+        elif len(variants)!=1 or not variants[0][0]: kind='Ambiguous'; impact='Resolve conflicting values or qualifiers'
+        elif variants[0][1]!=before['qualifier']: kind='Qualifier changed'; impact='Review residue basis, reporting and footnotes'
+        else:
+            delta=Decimal(variants[0][0])-Decimal(before['mrl'])
+            kind='Stricter' if delta<0 else 'Relaxed' if delta>0 else 'Unchanged'
+            impact='Review LOQ, method capability, LIMS and report limits' if delta<0 else 'Review LIMS and report specifications'
+        changes.append(dict(comparison_key=k,old_mrl=before['mrl'] if before else None,old_qualifier=before['qualifier'] if before else None,new_variants=variants,unit=(before or candidates[0])['unit'],classification=kind,laboratory_impact=impact,human_approved=bool(after),eligible=False,eligibility_reason='Current source freshness and legal change not independently established',candidate_ids=[r['candidate_id'] for r in candidates]))
+    if release_path.exists():
+        try:
+            release=json.loads(release_path.read_text())
+            if release.get('approved_dataset_sha256')==active and active: pass # already applied
+            else:
+                if approval_errors or any(r['approval_status']=='Blocked' for r in review): raise ValueError('Approval errors or blocked decisions')
+                if not current or release.get('approved_dataset_sha256')!=proposed: raise ValueError('Release hash does not match nonempty approved dataset')
+                if release.get('previous_baseline_sha256')!=active: raise ValueError('Release previous hash mismatch')
+                if not release.get('reviewer_id','').strip() or not release.get('review_note','').strip(): raise ValueError('Release reviewer and note required')
+                if date.fromisoformat(release['review_date'])>date.today(): raise ValueError('Future release date')
+                if not set(old)<=set(current): raise ValueError('Release would remove protected keys')
+                if active and any(old[k]!=current[k] for k in old): raise ValueError('Existing protected records cannot be replaced until legal change verification is implemented')
+                target=store/(proposed+'.json')
+                if target.exists() and digest(json.loads(target.read_text()))!=proposed: raise ValueError('Existing snapshot integrity failure')
+                if not target.exists(): target.write_text(json.dumps(current,ensure_ascii=False,indent=2),encoding='utf-8')
+                temp=pointer.with_suffix('.tmp'); temp.write_text(json.dumps({'sha256':proposed})); temp.replace(pointer)
+                active=proposed; released=True
+        except (ValueError,KeyError,TypeError,AttributeError) as exc: release_error=str(exc)
+    write('fssai_change_candidates.json',changes)
+    write('fssai_eligible_alerts.json',[])
+    write('fssai_change_status.json',dict(version=VERSION,protected_baseline_sha256=active,protected_keys=len(current) if released else len(old),approved_dataset_sha256=proposed,approved_keys=len(current),candidate_changes=len(changes),eligible=0,numerical_alerts_enabled=False,source_freshness_confirmed=bool(source.get('freshness_confirmed')),download_method=source.get('download_method'),release_applied=released,release_error=release_error,status='Review only; no verified alert delivery'))
+    # Prioritized bulk queue; decisions still belong exclusively in inputs.
+    priority={'Conflicting source values or qualifiers':0,'Non-numerical qualifier':1,'Unmatched source; legal verification required':2,'Source agreement; legal verification required':3}
+    ordered=sorted(review,key=lambda r:(priority.get(r['review_reason'],4),r['pesticide'],r['commodity']))
+    if ordered: write_csv(output/'fssai_bulk_review.csv',ordered,list(ordered[0]))
+
 
 if __name__ == '__main__':
     print(run())
