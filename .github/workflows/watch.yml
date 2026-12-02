@@ -53,6 +53,13 @@ jobs:
           CODEX_CSV_URL: ${{ vars.CODEX_CSV_URL }}
       - name: Extract FSSAI numerical candidates
         run: python fssai_numeric.py
+        
+      - name: Run Codex unit tests
+        run: python -m unittest test_codex_numeric
+
+      - name: Run Codex numerical monitoring
+        run: python codex_numeric.py
+
       - name: Commit monitoring data
         run: |
           git config user.name 'MRL Watch Bot'
