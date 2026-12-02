@@ -1,0 +1,17 @@
+{
+  "version": "1.3.2",
+  "checked_at": "2026-12-02T09:57:34.204107+00:00",
+  "review_items": 6500,
+  "approved_keys": 0,
+  "approved_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+  "observed_sha256": "591c3c265fe72b3b258e4ef28f93d7b27af25f32c2b67e0a32eacb42c48781f3",
+  "protected_keys": 0,
+  "protected_sha256": null,
+  "approval_errors": [],
+  "orphan_decisions": [],
+  "release_applied": false,
+  "release_error": "",
+  "eligible": 0,
+  "numerical_alerts_enabled": false,
+  "status": "Human attestation only; no automatic legal verification or delivery"
+}
