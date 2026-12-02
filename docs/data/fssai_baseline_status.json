@@ -1,0 +1,11 @@
+{
+  "version": "1.2.7",
+  "candidates": 1097,
+  "unique_keys": 1095,
+  "source_agreement_keys": 1068,
+  "difference_groups": 36,
+  "verified": 0,
+  "numerical_alerts_enabled": false,
+  "status": "Review only; not a legally verified baseline",
+  "note": "Approval fields are placeholders; this generated queue is overwritten on each successful run. Do not enter approvals here."
+}
