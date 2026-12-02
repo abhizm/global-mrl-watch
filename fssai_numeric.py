@@ -8,12 +8,12 @@ from decimal import Decimal
 
 # Only the explicit four-column insecticide table is supported.
 # Unknown layouts and ambiguous rows are retained for review, never guessed.
-HEADER = re.compile(r'Name of the Insecticide\s+Food\s+Maximum Residue Limit\s*\(MRL\)\s*in mg/kg', re.I)
+HEADER = re.compile(r'Name of the Insecticide\s+Food\s+Maximum Residue\s+Limit\s*\(MRL\)\s*in mg/kg', re.I)
 NUMBER = re.compile(r'^([1-9]\d*)\.\s+(.+)$')
 VALUE = re.compile(r'^(.+?)\s+(\d+(?:\.\d+)?)(\s*\*)?\s*$')
 FOODS = sorted('Sugarcane|Chilli|Dried Chilli|Rice|Okra|Cabbage|Cotton seed|Cotton seed Oil|Groundnut|Maize|Soya bean|Tomato|Mango|Grapes|Pineapple|Pine apple|Potato|Cucumber|Wheat|Sesamum|Bengal Gram|Cardamom|Apple|Mustard|Pea|Paddy|Tea|Watermelon|Corn'.split('|'), key=len, reverse=True)
 
-VERSION = '1.2.4'
+VERSION = '1.2.5'
 LIMIT = r'\d+(?:\.\d+)?'
 ROW = re.compile(r'^(.+?)\s+('+LIMIT+r'|\$)\s*(\*)?\s*(\((?:shell free basis|carcass fat basis|fat basis|F)\))?\s*$',re.I)
 PAIR = re.compile(r'(.+?)\s*(?:-\s*|\s+)('+LIMIT+r')\s*(\*)?(?=\s*(?:,|\band\b|$))',re.I)
@@ -185,14 +185,36 @@ def compendium_run(gazette, snapshots, output, fields):
         # Do not silently select a new edition by filename or guess effective dates.
         url=COMPENDIUM_SEED
         status['source']=url
-        response=requests.get(url,timeout=90,stream=True)
-        response.raise_for_status()
-        if not official(response.url): raise ValueError('Unexpected redirect')
-        data=bytearray()
-        for chunk in response.iter_content(65536):
-            data.extend(chunk)
-            if len(data)>30*1024*1024: raise ValueError('PDF exceeds size limit')
-        if not data.startswith(b'%PDF-'): raise ValueError('Not a PDF')
+        data = None
+        errors = []
+        for candidate in (url, url.replace('https://fssai.gov.in/', 'https://www.fssai.gov.in/')):
+            try:
+                with requests.get(candidate, timeout=45, stream=True) as response:
+                    response.raise_for_status()
+                    if not official(response.url): raise ValueError('Unexpected redirect')
+                    buf = bytearray()
+                    for chunk in response.iter_content(65536):
+                        buf.extend(chunk)
+                        if len(buf)>30*1024*1024: raise ValueError('PDF exceeds size limit')
+                    if not buf.startswith(b'%PDF-'): raise ValueError('Not a PDF')
+                    data = bytes(buf)
+                    status['download_method']='official HTTP'
+                    break
+            except Exception as exc:
+                errors.append(str(exc)[:300])
+        if data is None:
+            local = Path('inputs') / 'Comp_Contaminants_Regulations_03_02_2026_IX.pdf'
+            cached = snapshots / 'fssai_compendium' / 'last_success.pdf'
+            for path in (local, cached):
+                if path.is_file() and path.stat().st_size <= 30*1024*1024:
+                    buf = path.read_bytes()
+                    if buf.startswith(b'%PDF-'):
+                        data = buf
+                        status['download_method']='local reference' if path == local else 'cached reference'
+                        break
+        status['download_errors']=errors
+        status['freshness_confirmed']=status.get('download_method')=='official HTTP'
+        if data is None: raise ValueError('No valid online or local PDF available')
         digest=hashlib.sha256(data).hexdigest()
         cache=snapshots/'fssai_compendium'; cache.mkdir(parents=True,exist_ok=True)
         previous=cache/'last_success.json'
@@ -221,6 +243,7 @@ def compendium_run(gazette, snapshots, output, fields):
         (output/'fssai_compendium_candidates.csv.tmp').replace(output/'fssai_compendium_candidates.csv')
         write('fssai_compendium_comparison.json',differences)
         (cache/(digest+'.txt')).write_text(text,encoding='utf-8')
+        (cache/'last_success.pdf').write_bytes(data)
         previous.write_text(json.dumps(dict(sha256=digest,candidates=len(rows))),encoding='utf-8')
         status.update(status='Extracted; review required', difference_groups=len(differences))
     except Exception as exc:
