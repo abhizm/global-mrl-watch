@@ -1,0 +1,17 @@
+{
+  "version": "1.4.1",
+  "status": "Research mapping only; no legal equivalence or alerts",
+  "source_counts": {
+    "FSSAI": 1097,
+    "Codex": 6505,
+    "EU": 523511
+  },
+  "pairs": 304,
+  "statistics": {
+    "Pending": 304,
+    "blocked": 304,
+    "numerical_comparisons": 0
+  },
+  "orphan_decisions": [],
+  "alerts_sent": 0
+}
