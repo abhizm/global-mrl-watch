@@ -38,7 +38,7 @@
   {
     "source": "https://fssai.gov.in/docs/food-law/regulations/amendments/contaminants-toxins/Gazette_Notification_MRL_Pesticides_03_01_2019.pdf",
     "reference": "Gazette_Notification_MRL_Pesticides_03_01_2019.pdf",
-    "candidates": 1080,
+    "candidates": 1079,
     "unresolved": [
       "Line 1618: complex paired row: Cherries -25, Grapes -25 and  Melons-10, other fruits & other",
       "Line 1640: complex paired row: Wheat-0.05, Rice-2.0 and  other",
@@ -47,6 +47,7 @@
       "Line 1918: from the use of mancozeb, maneb or zineb",
       "Line 1919: (including zineb derived from nabam plus zinc",
       "Line 1920: sulphate)",
+      "Line 1922: Other fruits",
       "Line 1984: Milk and Milk products 0.01( F)",
       "Line 2443: complex paired row: Sorghum-0.03 and  other food",
       "Line 2858: complex paired row: Desmethylsulfentrazone and 3- Hydroxymethylsulfentrazone",

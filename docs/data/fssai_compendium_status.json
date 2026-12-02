@@ -1,0 +1,12 @@
+{
+  "version": "1.2.4",
+  "verified": 0,
+  "numerical_alerts_enabled": false,
+  "discovery": "seed fallback: 502 Server Error: Proxy Error for url: https://www.fssai.gov.in/food-law/regulations",
+  "discovered_urls": [
+    "https://fssai.gov.in/upload/uploadfiles/files/Comp_Contaminants_Regulations_03_02_2026_IX.pdf"
+  ],
+  "source": "https://fssai.gov.in/upload/uploadfiles/files/Comp_Contaminants_Regulations_03_02_2026_IX.pdf",
+  "status": "Failed; prior results retained if available",
+  "error": "502 Server Error: Proxy Error for url: https://fssai.gov.in/upload/uploadfiles/files/Comp_Contaminants_Regulations_03_02_2026_IX.pdf"
+}

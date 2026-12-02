@@ -1,8 +1,8 @@
 {
-  "version": "1.2.3",
-  "candidates": 1080,
+  "version": "1.2.4",
+  "candidates": 1079,
   "conflict_groups": 1,
-  "unresolved": 16,
+  "unresolved": 17,
   "verified": 0,
   "numerical_alerts_enabled": false
 }
