@@ -13,7 +13,7 @@ NUMBER = re.compile(r'^([1-9]\d*)\.\s+(.+)$')
 VALUE = re.compile(r'^(.+?)\s+(\d+(?:\.\d+)?)(\s*\*)?\s*$')
 FOODS = sorted('Sugarcane|Chilli|Dried Chilli|Rice|Okra|Cabbage|Cotton seed|Cotton seed Oil|Groundnut|Maize|Soya bean|Tomato|Mango|Grapes|Pineapple|Pine apple|Potato|Cucumber|Wheat|Sesamum|Bengal Gram|Cardamom|Apple|Mustard|Pea|Paddy|Tea|Watermelon|Corn'.split('|'), key=len, reverse=True)
 
-VERSION = '1.2.5'
+VERSION = '1.2.6'
 LIMIT = r'\d+(?:\.\d+)?'
 ROW = re.compile(r'^(.+?)\s+('+LIMIT+r'|\$)\s*(\*)?\s*(\((?:shell free basis|carcass fat basis|fat basis|F)\))?\s*$',re.I)
 PAIR = re.compile(r'(.+?)\s*(?:-\s*|\s+)('+LIMIT+r')\s*(\*)?(?=\s*(?:,|\band\b|$))',re.I)
@@ -139,6 +139,74 @@ def run(snapshots=Path('snapshots'), output=Path('docs/data')):
     return f'{len(rows)} unverified candidates from {len(documents)} documents; verified baseline still required'
 
 
+
+def extract_compendium(pdf, issues):
+    import pdfplumber
+    def clean(s): return ' '.join((s or '').split())
+    rows=[]; serial=0; active=False; subgroup=''; start=0
+    with pdfplumber.open(pdf) as doc:
+        for page_no,page in enumerate(doc.pages,1):
+            for table in page.extract_tables():
+                for cells in table:
+                    if len(cells)!=4: continue
+                    a,b,c,d=map(clean,cells)
+                    d=re.sub(r"(?<=\d)\.\s+(?=\d)", ".", d)
+                    if 'Name of the Insecticide' in b and 'MRL' in d:
+                        active=True; continue
+                    if not active: continue
+                    if a=='(1)': continue
+                    m=re.fullmatch(r'(\d+)\.',a)
+                    if m:
+                        if int(m[1])!=serial+1:
+                            raise ValueError(f'Unexpected serial {a} after {serial}, page {page_no}')
+                        serial=int(m[1]); subgroup=''; start=len(rows)
+                        pesticide,sep,definition=b.partition('(')
+                        pesticide=pesticide.strip(); definition=definition.strip().rstrip(').')
+                        unit='mg CS2/kg' if 'mg/CS2/kg' in definition else 'mg/kg'
+                    elif a: 
+                        if serial==213: active=False; break
+                        issues.append(f'Page {page_no}: unexpected serial {a}'); continue
+                    elif b:
+                        if re.match(r'^\([a-z]\)',b,re.I): subgroup=b; substart=len(rows)
+                        elif subgroup and b.lower().startswith('resulting from'):
+                            subgroup+=' '+b
+                            for r in rows[substart:]: r['subgroup']=subgroup
+                        else:
+                            issues.append(f'Page {page_no}: unexpected pesticide continuation {b}'); continue
+                    if not serial: continue
+                    evidence=f'PDF page {page_no}; serial {serial}; cells: '+repr(cells)
+                    def emit(food,value,qualifier=''):
+                        rows.append(dict(pesticide=pesticide,commodity=food,mrl='' if value=='$' else str(Decimal(value)),qualifier='$' if value=='$' else qualifier,unit=unit,line=page_no,evidence=evidence,residue_definition=definition,subgroup=subgroup))
+                    v=re.fullmatch(r'(\d+(?:\.\d+)?|\$)\s*(\*?)(?:\s*(\([^)]*\)))?',d)
+                    if c and v:
+                        emit(c,v[1],' '.join(x for x in (v[2],v[3]) if x)); continue
+                    if c and d:
+                        s=re.sub(r'(?<=\d)\s*and\b',' and ',d,flags=re.I)
+                        s=re.sub(r'(?<=-)\s+(?=\d)','',s)
+                        parts=list(PAIR.finditer(s)); cursor=0; parsed=[]
+                        for part in parts:
+                            if re.sub(r'\band\b|[,\s]','',s[cursor:part.start()],flags=re.I): break
+                            food=re.sub(r'^(?:and\s+|,\s*)+','',part[1].strip(),flags=re.I)
+                            if not food or re.search(r'\d',food): break
+                            parsed.append((food,part[2],part[3] or '')); cursor=part.end()
+                        if parsed and len(parsed)==len(parts) and not s[cursor:].strip():
+                            for item in parsed: emit(*item)
+                            continue
+                    if c or d: issues.append(f'Page {page_no}, serial {serial}: {c} | {d}')
+                if serial==213: active=False; break
+            if serial==213: break
+    if serial!=213: raise ValueError(f'Expected 213 serials in supported edition, found {serial}')
+    return rows
+
+def comparison_key(r):
+    vals=[' '.join(str(r.get(k,'')).casefold().split()) for k in ('pesticide','subgroup','residue_definition','commodity','unit')]
+    vals[0]={'cyazo famid':'cyazofamid'}.get(vals[0],vals[0])
+    vals[3]=re.sub(r'\bcotton\s*seed\b','cottonseed',vals[3])
+    vals[3]=re.sub(r'\bground\s*nut\b','groundnut',vals[3])
+    vals[3]=re.sub(r'\bsoya\s*bean\b','soyabean',vals[3])
+    vals[2]=re.sub(r'\s*([(),])\s*',r'\1',vals[2]).rstrip(').')
+    return tuple(vals)
+
 COMPENDIUM_SEED = 'https://fssai.gov.in/upload/uploadfiles/files/Comp_Contaminants_Regulations_03_02_2026_IX.pdf'
 DISCOVERY = 'https://www.fssai.gov.in/food-law/regulations'
 
@@ -213,7 +281,7 @@ def compendium_run(gazette, snapshots, output, fields):
                         status['download_method']='local reference' if path == local else 'cached reference'
                         break
         status['download_errors']=errors
-        status['freshness_confirmed']=status.get('download_method')=='official HTTP'
+        status['freshness_confirmed']=False  # Fetching the pinned edition does not establish latest revision.
         if data is None: raise ValueError('No valid online or local PDF available')
         digest=hashlib.sha256(data).hexdigest()
         cache=snapshots/'fssai_compendium'; cache.mkdir(parents=True,exist_ok=True)
@@ -223,8 +291,8 @@ def compendium_run(gazette, snapshots, output, fields):
         with tempfile.TemporaryDirectory() as tmp:
             pdf=Path(tmp)/'source.pdf'; pdf.write_bytes(data)
             text=subprocess.run(['pdftotext','-layout',str(pdf),'-'],check=True,capture_output=True,timeout=120).stdout.decode('utf-8')
-        issues=[]
-        rows=list(extract(text,issues))
+            issues=[]
+            rows=extract_compendium(pdf,issues)
         status.update(candidates=len(rows), unresolved=issues)
         if not rows: raise ValueError('Compendium layout not supported; prior results preserved')
         if old.get('candidates',0) and len(rows)<old['candidates']*.95: raise ValueError('Candidate count fell by more than 5%; prior results preserved')
@@ -232,11 +300,11 @@ def compendium_run(gazette, snapshots, output, fields):
         def group(records):
             result=defaultdict(set)
             for r in records:
-                key=tuple(' '.join(str(r.get(k,'')).casefold().split()) for k in ('pesticide','subgroup','residue_definition','commodity','unit'))
+                key=comparison_key(r)
                 result[key].add((str(Decimal(r['mrl']).normalize()) if r['mrl'] else '',r['qualifier']))
             return result
         a,b=group(gazette),group(rows)
-        differences=[dict(key=k,gazette=sorted(a.get(k,set())),compendium=sorted(b.get(k,set())),status='Review required; not a regulatory change') for k in sorted(a.keys()|b.keys()) if a.get(k,set())!=b.get(k,set())]
+        differences=[dict(key=k,gazette=sorted(a.get(k,set())),compendium=sorted(b.get(k,set())),difference_type=('both sources differ' if k in a and k in b else 'unmatched source key'),status='Review required; not a regulatory change') for k in sorted(a.keys()|b.keys()) if a.get(k,set())!=b.get(k,set())]
         with (output/'fssai_compendium_candidates.csv.tmp').open('w',encoding='utf-8-sig',newline='') as f:
             w=csv.DictWriter(f,fieldnames=fields); w.writeheader()
             for r in rows: w.writerow({k:"'"+v if isinstance(v,str) and v.startswith(('=','+','-','@','\t','\r')) else v for k,v in r.items()})
