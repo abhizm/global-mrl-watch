@@ -1,4 +1,3 @@
-
 name: Global MRL Watch
 
 on:
@@ -12,9 +11,9 @@ on:
         description: Send a Codex Teams test notification
         type: boolean
         default: false
+
   schedule:
     - cron: '30 2 * * *'
-
 
 permissions:
   contents: write
@@ -51,19 +50,20 @@ jobs:
       - name: Run MRL monitoring
         run: python monitor.py
         env:
-          TEAMS_WEBHOOK_URL: ${{ secrets.TEAMS_WEBHOOK_URL }}
-          TEAMS_TEST: ${{ inputs.teams_test }}
+          TEAMS_TEST: 'false'
           EU_CSV_URL: ${{ vars.EU_CSV_URL }}
           FSSAI_CSV_URL: ${{ vars.FSSAI_CSV_URL }}
           CODEX_CSV_URL: ${{ vars.CODEX_CSV_URL }}
+
       - name: Extract FSSAI numerical candidates
         run: python fssai_numeric.py
-        
+
       - name: Run Codex unit tests
         run: python -m unittest test_codex_numeric
 
       - name: Run Codex numerical monitoring
         run: python codex_numeric.py
+
       - name: Run Codex Teams tests
         run: python -m unittest test_codex_teams
 
@@ -72,35 +72,40 @@ jobs:
         env:
           TEAMS_WEBHOOK_URL: ${{ secrets.TEAMS_WEBHOOK_URL }}
           CODEX_TEAMS_TEST: ${{ inputs.codex_teams_test }}
-          CODEX_TEAMS_ENABLED: ${{ vars.CODEX_TEAMS_ENABLED }}
+          CODEX_TEAMS_ENABLED: 'false'
+
       - name: Run unified MRL tests
         run: python -m unittest test_unified_mrl
 
       - name: Build unified MRL database
         run: python unified_mrl.py
+
       - name: Run advanced mapping tests
         run: python -m unittest test_mrl_mapping
 
       - name: Build advanced MRL mappings
         run: python mrl_mapping.py
+
+      - name: Run rice classification tests
+        run: python -m unittest test_rice_scope
+
       - name: Run advanced Excel tests
         run: python -m unittest test_mrl_excel
 
       - name: Build Global MRL Master Excel
         run: python mrl_excel.py
+
       - name: Run dashboard index tests
         run: python -m unittest test_build_dashboard
 
       - name: Build V2 dashboard search index
         run: python build_dashboard.py
+
       - name: Run stability tests
         run: python -m unittest test_stability
 
       - name: Prepare monitoring notifications
         run: python stability.py
-
-
-
 
       - name: Commit monitoring data
         run: |
@@ -108,9 +113,11 @@ jobs:
           git config user.email 'mrl-watch@users.noreply.github.com'
           git add docs/data snapshots
           git diff --cached --quiet || (git commit -m 'Update regulatory monitoring data' && git push)
+
       - name: Deliver persistent monitoring notifications
         run: python stability.py deliver
         env:
+          TEAMS_WEBHOOK_URL: ${{ secrets.TEAMS_WEBHOOK_URL }}
 
       - name: Verify dashboard files
         run: |
@@ -134,4 +141,3 @@ jobs:
         uses: actions/deploy-pages@v4
         with:
           artifact_name: github-pages
-     
