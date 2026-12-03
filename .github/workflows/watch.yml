@@ -93,6 +93,11 @@ jobs:
 
       - name: Build V2 dashboard search index
         run: python build_dashboard.py
+      - name: Run stability tests
+        run: python -m unittest test_stability
+
+      - name: Prepare monitoring notifications
+        run: python stability.py
 
 
 
