@@ -6,7 +6,7 @@
         "source": "FSSAI notifications",
         "status": "Failed or stale observation"
       },
-      "state": "pending",
+      "state": "uncertain",
       "created_at": "2026-12-03T17:21:21.126690+00:00"
     },
     "c26942007c6db92cff5ebdddb760396947fad58de0aed5b32429ab8208b0e9a4": {
