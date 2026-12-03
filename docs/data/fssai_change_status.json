@@ -8,7 +8,7 @@
   "eligible": 0,
   "numerical_alerts_enabled": false,
   "source_freshness_confirmed": false,
-  "download_method": "local reference",
+  "download_method": "official browser request",
   "release_applied": false,
   "release_error": "",
   "status": "Review only; no verified alert delivery"

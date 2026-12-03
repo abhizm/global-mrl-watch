@@ -1,0 +1,66 @@
+{
+  "messages": {
+    "a2bc754b8fda721b009d2bff649668cc690b4c4ac1412e39fbf2b6b58623c6c4": {
+      "kind": "Monitoring issue",
+      "body": {
+        "source": "FSSAI notifications",
+        "status": "Failed or stale observation"
+      },
+      "state": "pending",
+      "created_at": "2026-12-03T17:21:21.126690+00:00"
+    },
+    "c26942007c6db92cff5ebdddb760396947fad58de0aed5b32429ab8208b0e9a4": {
+      "kind": "Monitoring issue",
+      "body": {
+        "source": "FSSAI amendments",
+        "status": "Failed or stale observation"
+      },
+      "state": "pending",
+      "created_at": "2026-12-03T17:21:21.126702+00:00"
+    },
+    "8ea2c86424b5fd0b104653d05f74550e822dc68e32a0cc5ae807ebf822cd112a": {
+      "kind": "Monitoring issue",
+      "body": {
+        "source": "FSSAI freshness",
+        "status": "Latest edition not established; reference only"
+      },
+      "state": "pending",
+      "created_at": "2026-12-03T17:21:21.126710+00:00"
+    },
+    "8769eea765e11c6b8eb3ccdbbbd1b1ce95d24dc0bfef5b0359821a1cf0a19e37": {
+      "kind": "Monitoring issue",
+      "body": {
+        "source": "FSSAI coverage",
+        "status": "Notification pagination not verified"
+      },
+      "state": "pending",
+      "created_at": "2026-12-03T17:21:21.126716+00:00"
+    },
+    "210418129e6b751ef05bf20c78c853e468dc6512e04e5f9b9d5af40fc15674c3": {
+      "kind": "Monitoring issue",
+      "body": {
+        "source": "fssai_change_status.json",
+        "status": "Protected baseline not released"
+      },
+      "state": "pending",
+      "created_at": "2026-12-03T17:21:21.126721+00:00"
+    },
+    "72e0d75fbb5c940f4eb1629c3dcd9894c3624348c1aafb8eb4029faef004d7ae": {
+      "kind": "Monitoring issue",
+      "body": {
+        "source": "codex_verification_status.json",
+        "status": "Protected baseline not released"
+      },
+      "state": "pending",
+      "created_at": "2026-12-03T17:21:21.126726+00:00"
+    }
+  },
+  "problems": {
+    "FSSAI notifications": "Failed or stale observation",
+    "FSSAI amendments": "Failed or stale observation",
+    "FSSAI freshness": "Latest edition not established; reference only",
+    "FSSAI coverage": "Notification pagination not verified",
+    "fssai_change_status.json": "Protected baseline not released",
+    "codex_verification_status.json": "Protected baseline not released"
+  }
+}

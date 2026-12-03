@@ -12,5 +12,63 @@
     "message": "Page text or links changed; not a confirmed MRL revision",
     "removed_links": [],
     "source": "Codex pesticide index"
+  },
+  {
+    "added_links": [
+      [
+        "Follow On Facebook",
+        "https://www.facebook.com/sharer/sharer.php?u=https%3a%2f%2fcodex.fao.org%2fcodex-texts%2fcodex-online-databases%2fpesticides-residues%3futm_source%3dchatgpt.com"
+      ],
+      [
+        "Follow On Linkedin",
+        "https://www.linkedin.com/shareArticle?mini=true&title=Pesticide+Residues+in+Foods+and+Feeds+Database&url=https%3a%2f%2fcodex.fao.org%2fcodex-texts%2fcodex-online-databases%2fpesticides-residues%3futm_source%3dchatgpt.com"
+      ],
+      [
+        "Follow On X",
+        "https://x.com/intent/tweet?text=https%3a%2f%2fcodex.fao.org%2fcodex-texts%2fcodex-online-databases%2fpesticides-residues%3futm_source%3dchatgpt.com"
+      ]
+    ],
+    "date": "2026-12-03T17:03:03.551955+00:00",
+    "message": "Page text or links changed; not a confirmed MRL revision",
+    "removed_links": [
+      [
+        "Follow On Facebook",
+        "https://www.facebook.com/sharer/sharer.php?u=https%3a%2f%2fcodex.fao.org%2fcodex-texts%2fcodex-online-databases%2fpesticides-residues"
+      ],
+      [
+        "Follow On Linkedin",
+        "https://www.linkedin.com/shareArticle?mini=true&title=Pesticide+Residues+in+Foods+and+Feeds+Database&url=https%3a%2f%2fcodex.fao.org%2fcodex-texts%2fcodex-online-databases%2fpesticides-residues"
+      ],
+      [
+        "Follow On X",
+        "https://x.com/intent/tweet?text=https%3a%2f%2fcodex.fao.org%2fcodex-texts%2fcodex-online-databases%2fpesticides-residues"
+      ]
+    ],
+    "source": "Codex"
+  },
+  {
+    "added_links": [
+      [
+        "Codex MRLs put into action to support smallholders",
+        "https://codex.fao.org/news/news-detail/2026/12/03/codex-mrls-put-into-action-to-support-smallholders"
+      ],
+      [
+        "Use & impact of Codex texts",
+        "https://codex.fao.org/codex/categories-and-tags-search?indexCatalogue=codexcategoriestagssearch&searchQuery=*&category=a089821f-976a-4efd-8098-e2f6fef46647&orderField=Date"
+      ]
+    ],
+    "date": "2026-12-03T17:03:03.551955+00:00",
+    "message": "Page text or links changed; not a confirmed MRL revision",
+    "removed_links": [
+      [
+        "CCCF",
+        "https://codex.fao.org/codex/categories-and-tags-search?indexCatalogue=codexcategoriestagssearch&searchQuery=*&category=df6448a1-984b-445e-a768-700bb697c8e0&orderField=Date"
+      ],
+      [
+        "Contaminants committee advances codes of practice for final adoption and new work proposals for approval by the Codex Alimentarius Commission",
+        "https://codex.fao.org/news/news-detail/2026/10/27/cccf19-advances-codes-of-practice-for-final-adoption-and-new-work-proposals-for-approval-by-cac"
+      ]
+    ],
+    "source": "Codex pesticide index"
   }
 ]

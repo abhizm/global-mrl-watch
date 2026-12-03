@@ -7,7 +7,7 @@
     "https://fssai.gov.in/upload/uploadfiles/files/Comp_Contaminants_Regulations_03_02_2026_IX.pdf"
   ],
   "source": "https://fssai.gov.in/upload/uploadfiles/files/Comp_Contaminants_Regulations_03_02_2026_IX.pdf",
-  "download_method": "local reference",
+  "download_method": "official browser request",
   "download_errors": [
     "502 Server Error: Proxy Error for url: https://fssai.gov.in/upload/uploadfiles/files/Comp_Contaminants_Regulations_03_02_2026_IX.pdf",
     "502 Server Error: Proxy Error for url: https://www.fssai.gov.in/upload/uploadfiles/files/Comp_Contaminants_Regulations_03_02_2026_IX.pdf"
