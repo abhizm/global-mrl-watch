@@ -351,6 +351,21 @@ def compendium_run(gazette, snapshots, output, fields):
             except Exception as exc:
                 errors.append(str(exc)[:300])
         if data is None:
+            try:
+                from playwright.sync_api import sync_playwright
+                with sync_playwright() as pw:
+                    browser=pw.chromium.launch(headless=True)
+                    try:
+                        response=browser.new_context().request.get(url,timeout=45000)
+                        if not response.ok or not official(response.url): raise ValueError('Browser PDF request failed')
+                        buf=response.body()
+                        if len(buf)>30*1024*1024 or not buf.startswith(b'%PDF-'): raise ValueError('Invalid browser PDF')
+                        data=buf
+                        status['download_method']='official browser request'
+                    finally: browser.close()
+            except Exception as exc:
+                errors.append(type(exc).__name__+': browser PDF retrieval failed')
+        if data is None:
             local = Path('inputs') / 'Comp_Contaminants_Regulations_03_02_2026_IX.pdf'
             cached = snapshots / 'fssai_compendium' / 'last_success.pdf'
             for path in (local, cached):

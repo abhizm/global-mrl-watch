@@ -242,7 +242,14 @@ def run(root=Path('.')):
         g=validate(rows,idx,old); sha=digest(g); changes=compare(old,g) if old is not None else []
         snap=dict(sha256=sha,records=g,source=BASE,observed_at=now)
         if not (history/(sha+'.json')).exists(): save(history/(sha+'.json'),snap)
-        publish_quality(output,history,rows,changes,now)
+        observed_path=history/'last_observed.json'
+        last=old
+        if observed_path.exists():
+            prior=json.loads(observed_path.read_text())
+            last=prior['records']
+            if digest(last)!=prior['sha256']: raise ValueError('Observation integrity failure')
+        transitions=compare(last,g) if last is not None else []
+        publish_quality(output,history,rows,transitions,now)
         save(output/'codex_numeric_changes.json',changes)
         output.mkdir(parents=True,exist_ok=True); path=output/'codex_numeric_current.csv'; tmp=path.with_suffix('.tmp')
         with tmp.open('w',encoding='utf-8-sig',newline='') as f:
@@ -251,6 +258,7 @@ def run(root=Path('.')):
         # Keep initial comparison reference until intentionally reviewed; never silently advance it.
         if old is None: save(baseline,snap)
         regulatory_review(root,rows,g,old,changes,now)
+        save(observed_path,snap)
         status.update(status='Reference established' if old is None else 'Compared; review required',rows=len(rows),numeric_rows=sum(bool(r['mrl']) for r in rows),unique_keys=len(g),candidate_changes=len(changes),snapshot_sha256=sha,reference_sha256=digest(old) if old is not None else sha,blank_mrl_rows=sum(not r['mrl'] for r in rows),missing_residue_definition_rows=sum(not r['residue_definition'] for r in rows))
     except Exception as e:
         save(output/'codex_eligible_alerts.json',[])
