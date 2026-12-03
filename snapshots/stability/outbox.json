@@ -51,7 +51,7 @@
         "source": "codex_verification_status.json",
         "status": "Protected baseline not released"
       },
-      "state": "uncertain",
+      "state": "accepted",
       "created_at": "2026-12-03T17:21:21.126726+00:00"
     }
   },
