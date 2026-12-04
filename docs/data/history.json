@@ -78,5 +78,53 @@
     "source": "https://codex.fao.org/codex/categories-and-tags-search?indexCatalogue=codexcategoriestagssearch&searchQuery=*&category=a089821f-976a-4efd-8098-e2f6fef46647&orderField=Date",
     "type": "New document or link candidate",
     "unit": ""
+  },
+  {
+    "authority": "Codex",
+    "commodity": "",
+    "date": "2026-12-04T13:43:44.142648+00:00",
+    "details": "Follow On Facebook",
+    "effective_date": "",
+    "impact": "Review official evidence before LIMS changes",
+    "new": "",
+    "old": "",
+    "pesticide": "",
+    "reference": "Follow On Facebook",
+    "review": "Awaiting verification",
+    "source": "https://www.facebook.com/sharer/sharer.php?u=https%3a%2f%2fcodex.fao.org%2fcodex-texts%2fcodex-online-databases%2fpesticides-residues",
+    "type": "New document or link candidate",
+    "unit": ""
+  },
+  {
+    "authority": "Codex",
+    "commodity": "",
+    "date": "2026-12-04T13:43:44.142648+00:00",
+    "details": "Follow On Linkedin",
+    "effective_date": "",
+    "impact": "Review official evidence before LIMS changes",
+    "new": "",
+    "old": "",
+    "pesticide": "",
+    "reference": "Follow On Linkedin",
+    "review": "Awaiting verification",
+    "source": "https://www.linkedin.com/shareArticle?mini=true&title=Pesticide+Residues+in+Foods+and+Feeds+Database&url=https%3a%2f%2fcodex.fao.org%2fcodex-texts%2fcodex-online-databases%2fpesticides-residues",
+    "type": "New document or link candidate",
+    "unit": ""
+  },
+  {
+    "authority": "Codex",
+    "commodity": "",
+    "date": "2026-12-04T13:43:44.142648+00:00",
+    "details": "Follow On X",
+    "effective_date": "",
+    "impact": "Review official evidence before LIMS changes",
+    "new": "",
+    "old": "",
+    "pesticide": "",
+    "reference": "Follow On X",
+    "review": "Awaiting verification",
+    "source": "https://x.com/intent/tweet?text=https%3a%2f%2fcodex.fao.org%2fcodex-texts%2fcodex-online-databases%2fpesticides-residues",
+    "type": "New document or link candidate",
+    "unit": ""
   }
 ]
