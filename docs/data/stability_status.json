@@ -1,6 +1,6 @@
 {
   "version": "2.1.1",
-  "checked_at": "2026-12-06T10:49:34.034192+00:00",
+  "checked_at": "2026-12-07T12:07:22.087752+00:00",
   "issues": {
     "FSSAI notifications": "Failed or stale observation",
     "FSSAI amendments": "Failed or stale observation",
@@ -9,7 +9,7 @@
     "fssai_change_status.json": "Protected baseline not released",
     "codex_verification_status.json": "Protected baseline not released"
   },
-  "docs_bytes": 777015435,
+  "docs_bytes": 777015654,
   "large_files": [],
   "pending": 0,
   "status": "Observations only; no legal approval"
