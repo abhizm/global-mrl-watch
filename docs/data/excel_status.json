@@ -17,15 +17,15 @@
     "Commodity Comparison": 304,
     "Mapping Review": 304,
     "Name Match Review": 162,
-    "Regulatory Changes": 8,
+    "Regulatory Changes": 14,
     "Verification Queue": 7597,
-    "Laboratory Impact": 312,
+    "Laboratory Impact": 318,
     "FSSAI Approval Template": 1097,
     "Codex Approval Template": 6500,
     "Mapping Approval Template": 304,
     "Source Status": 5
   },
-  "bytes": 52812725,
-  "checked_at": "2026-12-07T12:07:12.089483+00:00",
+  "bytes": 52814057,
+  "checked_at": "2026-12-08T13:45:15.312112+00:00",
   "alerts_sent": 0
 }

@@ -124,5 +124,62 @@
     "message": "Page text or links changed; not a confirmed MRL revision",
     "removed_links": [],
     "source": "Codex pesticide index"
+  },
+  {
+    "added_links": [
+      [
+        "#ICYMI",
+        "https://x.com/hashtag/ICYMI"
+      ],
+      [
+        "@FAO",
+        "https://x.com/FAO"
+      ],
+      [
+        "bit.ly/4y2Yv7S",
+        "https://bit.ly/4y2Yv7S"
+      ],
+      [
+        "pic.x.com/SYvdAXwPeQ",
+        "https://x.com/FAOWHOCodex/status/2129833285098557681/photo/1"
+      ],
+      [
+        "pic.x.com/WD5UesRFbS",
+        "https://x.com/FAOWHOCodex/status/2130195675526668570/photo/1"
+      ],
+      [
+        "pic.x.com/rhf9eKhC9Z",
+        "https://x.com/FAOWHOCodex/status/2129901236447014922/photo/1"
+      ]
+    ],
+    "date": "2026-12-08T13:31:11.480752+00:00",
+    "message": "Page text or links changed; not a confirmed MRL revision",
+    "removed_links": [
+      [
+        "#AntimicrobialResistance",
+        "https://x.com/hashtag/AntimicrobialResistance"
+      ],
+      [
+        "#CCMAS44",
+        "https://x.com/hashtag/CCMAS44"
+      ],
+      [
+        "@FAOLivestock",
+        "https://x.com/FAOLivestock"
+      ],
+      [
+        "bit.ly/CCMAS44",
+        "http://bit.ly/CCMAS44"
+      ],
+      [
+        "pic.x.com/JUrKtss8ga",
+        "https://x.com/FAOWHOCodex/status/1922624434323542497/photo/1"
+      ],
+      [
+        "pic.x.com/YhMD6GayC0",
+        "https://x.com/FAOWHOCodex/status/1922579135551205679/photo/1"
+      ]
+    ],
+    "source": "Codex pesticide index"
   }
 ]
