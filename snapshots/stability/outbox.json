@@ -1941,7 +1941,7 @@
         "change_id": "06a49e45c8a6280d5766d77c625dcecc2bcb0fc80421ca2de2002ba0fd2137ee",
         "first_seen": "2026-12-09T15:15:27.568709+00:00"
       },
-      "state": "pending",
+      "state": "uncertain",
       "created_at": "2026-12-09T15:25:42.262150+00:00"
     },
     "1fa439450c4f1b6b20f527584651666806b814d737237fdde72dcde1663082c3": {
