@@ -12,9 +12,9 @@
     "Codex": "Recent database observation; legal applicability unverified"
   },
   "name_match_groups": 162,
-  "history_rows": 14,
-  "review_rows": 7597,
+  "history_rows": 64,
+  "review_rows": 7643,
   "alerts_sent": 0,
   "teams_integration": "Existing authority-specific delivery only; no duplicate unified delivery",
-  "checked_at": "2026-12-08T13:43:28.732068+00:00"
+  "checked_at": "2026-12-09T15:24:05.432875+00:00"
 }

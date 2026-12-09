@@ -53,6 +53,1938 @@
       },
       "state": "accepted",
       "created_at": "2026-12-03T17:21:21.126726+00:00"
+    },
+    "dfc2642d8f323c391e9d51d656e959bfcf2055e3eaa1bfc0a70b332b817f0c8c": {
+      "kind": "Codex observation",
+      "body": {
+        "key": "177|0487e56e-179b-f111-b8dc-70a8a5613865",
+        "classification": "Relaxed",
+        "previous": [
+          {
+            "pesticide_id": "177",
+            "pesticide": "Abamectin",
+            "commodity_id": "0487e56e-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Herbs",
+            "mrl": "0.01",
+            "unit": "mg/kg",
+            "year": "2019",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL and for dietary risk assessment for plant and animal commodities: Avermectin B1a. The residue is fat-soluble."
+          }
+        ],
+        "revised": [
+          {
+            "pesticide_id": "177",
+            "pesticide": "Abamectin",
+            "commodity_id": "0487e56e-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Herbs",
+            "mrl": "0.015",
+            "unit": "mg/kg",
+            "year": "2019",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL and for dietary risk assessment for plant and animal commodities: Avermectin B1a. The residue is fat-soluble."
+          }
+        ],
+        "impact": "Review LIMS and report limits after verification",
+        "review": "Awaiting verification",
+        "alert_eligible": false,
+        "change_id": "c9a07fa9a37faaa8863fb6566cedaac06e4233f3adaa31d1c4fb912e2a4d9937",
+        "first_seen": "2026-12-09T15:15:27.568709+00:00"
+      },
+      "state": "pending",
+      "created_at": "2026-12-09T15:25:42.261369+00:00"
+    },
+    "caa59b8e507a29620fe5f09ad8a29f7a58bf09e3e295c10a887ec30832e1ccb7": {
+      "kind": "Codex observation",
+      "body": {
+        "key": "177|1c52602c-179b-f111-b8dc-70a8a5613865",
+        "classification": "Relaxed",
+        "previous": [
+          {
+            "pesticide_id": "177",
+            "pesticide": "Abamectin",
+            "commodity_id": "1c52602c-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Avocado",
+            "mrl": "0.01",
+            "unit": "mg/kg",
+            "year": "2016",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL and for dietary risk assessment for plant and animal commodities: Avermectin B1a. The residue is fat-soluble."
+          }
+        ],
+        "revised": [
+          {
+            "pesticide_id": "177",
+            "pesticide": "Abamectin",
+            "commodity_id": "1c52602c-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Avocado",
+            "mrl": "0.015",
+            "unit": "mg/kg",
+            "year": "2016",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL and for dietary risk assessment for plant and animal commodities: Avermectin B1a. The residue is fat-soluble."
+          }
+        ],
+        "impact": "Review LIMS and report limits after verification",
+        "review": "Awaiting verification",
+        "alert_eligible": false,
+        "change_id": "5af2cea7a792bd32bec6405af800447c5676dc3ddd3447e4e02c3ddaf9de6fc7",
+        "first_seen": "2026-12-09T15:15:27.568709+00:00"
+      },
+      "state": "pending",
+      "created_at": "2026-12-09T15:25:42.261397+00:00"
+    },
+    "1ce00bf180117dabca460014b12018082d34603127c503872a75881a6e27364b": {
+      "kind": "Codex observation",
+      "body": {
+        "key": "177|1f52602c-179b-f111-b8dc-70a8a5613865",
+        "classification": "Relaxed",
+        "previous": [
+          {
+            "pesticide_id": "177",
+            "pesticide": "Abamectin",
+            "commodity_id": "1f52602c-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Papaya",
+            "mrl": "0.01",
+            "unit": "mg/kg",
+            "year": "2016",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL and for dietary risk assessment for plant and animal commodities: Avermectin B1a. The residue is fat-soluble."
+          }
+        ],
+        "revised": [
+          {
+            "pesticide_id": "177",
+            "pesticide": "Abamectin",
+            "commodity_id": "1f52602c-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Papaya",
+            "mrl": "0.015",
+            "unit": "mg/kg",
+            "year": "2016",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL and for dietary risk assessment for plant and animal commodities: Avermectin B1a. The residue is fat-soluble."
+          }
+        ],
+        "impact": "Review LIMS and report limits after verification",
+        "review": "Awaiting verification",
+        "alert_eligible": false,
+        "change_id": "b86a778886b0f7ddac221401985949feffb673c9462247a4b2e74cf1769c8994",
+        "first_seen": "2026-12-09T15:15:27.568709+00:00"
+      },
+      "state": "pending",
+      "created_at": "2026-12-09T15:25:42.261413+00:00"
+    },
+    "8c2a3bc176ddeac5a35260e1ba62b2067fc1ceaafff628f362739d5ac5be1d1c": {
+      "kind": "Codex observation",
+      "body": {
+        "key": "177|7d076032-179b-f111-b8dc-70a8a5613865",
+        "classification": "Relaxed",
+        "previous": [
+          {
+            "pesticide_id": "177",
+            "pesticide": "Abamectin",
+            "commodity_id": "7d076032-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Cotton seed",
+            "mrl": "0.01",
+            "unit": "mg/kg",
+            "year": "2016",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL and for dietary risk assessment for plant and animal commodities: Avermectin B1a. The residue is fat-soluble."
+          }
+        ],
+        "revised": [
+          {
+            "pesticide_id": "177",
+            "pesticide": "Abamectin",
+            "commodity_id": "7d076032-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Cotton seed",
+            "mrl": "0.015",
+            "unit": "mg/kg",
+            "year": "2016",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL and for dietary risk assessment for plant and animal commodities: Avermectin B1a. The residue is fat-soluble."
+          }
+        ],
+        "impact": "Review LIMS and report limits after verification",
+        "review": "Awaiting verification",
+        "alert_eligible": false,
+        "change_id": "f5c394b399334ae8610fab0af43195d5b6a4cb528bc8273db306fb76e5740e47",
+        "first_seen": "2026-12-09T15:15:27.568709+00:00"
+      },
+      "state": "pending",
+      "created_at": "2026-12-09T15:25:42.261428+00:00"
+    },
+    "3a07bdcdad919e634ab7e1027761f9a54da3c203220c8b3918c31c409d50cb81": {
+      "kind": "Codex observation",
+      "body": {
+        "key": "190|6c076032-179b-f111-b8dc-70a8a5613865",
+        "classification": "Relaxed",
+        "previous": [
+          {
+            "pesticide_id": "190",
+            "pesticide": "Teflubenzuron",
+            "commodity_id": "6c076032-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Maize oil, edible",
+            "mrl": "0.01",
+            "unit": "mg/kg",
+            "year": "2017",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL and for dietary risk assessment for plant and animal commodities: Teflubenzuron. The residue is fat soluble."
+          }
+        ],
+        "revised": [
+          {
+            "pesticide_id": "190",
+            "pesticide": "Teflubenzuron",
+            "commodity_id": "6c076032-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Maize oil, edible",
+            "mrl": "0.015",
+            "unit": "mg/kg",
+            "year": "2017",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL and for dietary risk assessment for plant and animal commodities: Teflubenzuron. The residue is fat soluble."
+          }
+        ],
+        "impact": "Review LIMS and report limits after verification",
+        "review": "Awaiting verification",
+        "alert_eligible": false,
+        "change_id": "b34b73a3475a3b8fac879df16b03cfab7011c84633f13437fd03b66c9d4e6e05",
+        "first_seen": "2026-12-09T15:15:27.568709+00:00"
+      },
+      "state": "pending",
+      "created_at": "2026-12-09T15:25:42.261442+00:00"
+    },
+    "c85ff8268f97bf20983cc485edde5c5e4c92ccd9bb94a40bd360e322fb15ebfc": {
+      "kind": "Codex observation",
+      "body": {
+        "key": "202|2187e56e-179b-f111-b8dc-70a8a5613865",
+        "classification": "Relaxed",
+        "previous": [
+          {
+            "pesticide_id": "202",
+            "pesticide": "Fipronil",
+            "commodity_id": "2187e56e-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Soya bean, hulls",
+            "mrl": "0.01",
+            "unit": "mg/kg",
+            "year": "2025",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL for plant and animal commodities: Sum of fipronil and 5-amino-3-cyano-1-(2,6-dichloro-4-trifluoromethylphenyl)-4- trifluoromethylsulfonylpyrazole (MB46136) expressed in terms of fipronil. For dietary risk assessment for plant and animal commodities: Sum of fipronil and 5-amino-3-cyano-1-(2,6-dichloro-4-trifluoromethylphenyl)-4- trifluoromethylsulfonylpyrazole (MB46136), 5-amino-3-cyano-1-(2,6-dichloro-4- trifluoromethylphenyl)-4-trifluoromethylthiopyrazole (MB45950) and 5-amino-3-cyano-1-(2,6- dichloro-4-trifluoromethylphenyl)-4-trifluoromethylpyrazole (MB46513) expressed in terms of fipronil. The residue is fat-soluble."
+          }
+        ],
+        "revised": [
+          {
+            "pesticide_id": "202",
+            "pesticide": "Fipronil",
+            "commodity_id": "2187e56e-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Soya bean, hulls",
+            "mrl": "0.015",
+            "unit": "mg/kg",
+            "year": "2025",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL for plant and animal commodities: Sum of fipronil and 5-amino-3-cyano-1-(2,6-dichloro-4-trifluoromethylphenyl)-4- trifluoromethylsulfonylpyrazole (MB46136) expressed in terms of fipronil. For dietary risk assessment for plant and animal commodities: Sum of fipronil and 5-amino-3-cyano-1-(2,6-dichloro-4-trifluoromethylphenyl)-4- trifluoromethylsulfonylpyrazole (MB46136), 5-amino-3-cyano-1-(2,6-dichloro-4- trifluoromethylphenyl)-4-trifluoromethylthiopyrazole (MB45950) and 5-amino-3-cyano-1-(2,6- dichloro-4-trifluoromethylphenyl)-4-trifluoromethylpyrazole (MB46513) expressed in terms of fipronil. The residue is fat-soluble."
+          }
+        ],
+        "impact": "Review LIMS and report limits after verification",
+        "review": "Awaiting verification",
+        "alert_eligible": false,
+        "change_id": "7bed50d001ec33abd4752ec519efcaa85c5b269ffce14d245513403b1df18993",
+        "first_seen": "2026-12-09T15:15:27.568709+00:00"
+      },
+      "state": "pending",
+      "created_at": "2026-12-09T15:25:42.261459+00:00"
+    },
+    "dd87954ff84aebeaa023fa8338adef6e1c32034acd55ca909f4755d227baef91": {
+      "kind": "Codex observation",
+      "body": {
+        "key": "202|4f076032-179b-f111-b8dc-70a8a5613865",
+        "classification": "Relaxed",
+        "previous": [
+          {
+            "pesticide_id": "202",
+            "pesticide": "Fipronil",
+            "commodity_id": "4f076032-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Muscle (from mammals other than marine mammals) (group)",
+            "mrl": "0.01",
+            "unit": "mg/kg",
+            "year": "2025",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL for plant and animal commodities: Sum of fipronil and 5-amino-3-cyano-1-(2,6-dichloro-4-trifluoromethylphenyl)-4- trifluoromethylsulfonylpyrazole (MB46136) expressed in terms of fipronil. For dietary risk assessment for plant and animal commodities: Sum of fipronil and 5-amino-3-cyano-1-(2,6-dichloro-4-trifluoromethylphenyl)-4- trifluoromethylsulfonylpyrazole (MB46136), 5-amino-3-cyano-1-(2,6-dichloro-4- trifluoromethylphenyl)-4-trifluoromethylthiopyrazole (MB45950) and 5-amino-3-cyano-1-(2,6- dichloro-4-trifluoromethylphenyl)-4-trifluoromethylpyrazole (MB46513) expressed in terms of fipronil. The residue is fat-soluble."
+          }
+        ],
+        "revised": [
+          {
+            "pesticide_id": "202",
+            "pesticide": "Fipronil",
+            "commodity_id": "4f076032-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Muscle (from mammals other than marine mammals) (group)",
+            "mrl": "0.015",
+            "unit": "mg/kg",
+            "year": "2025",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL for plant and animal commodities: Sum of fipronil and 5-amino-3-cyano-1-(2,6-dichloro-4-trifluoromethylphenyl)-4- trifluoromethylsulfonylpyrazole (MB46136) expressed in terms of fipronil. For dietary risk assessment for plant and animal commodities: Sum of fipronil and 5-amino-3-cyano-1-(2,6-dichloro-4-trifluoromethylphenyl)-4- trifluoromethylsulfonylpyrazole (MB46136), 5-amino-3-cyano-1-(2,6-dichloro-4- trifluoromethylphenyl)-4-trifluoromethylthiopyrazole (MB45950) and 5-amino-3-cyano-1-(2,6- dichloro-4-trifluoromethylphenyl)-4-trifluoromethylpyrazole (MB46513) expressed in terms of fipronil. The residue is fat-soluble."
+          }
+        ],
+        "impact": "Review LIMS and report limits after verification",
+        "review": "Awaiting verification",
+        "alert_eligible": false,
+        "change_id": "fbcf7f2fa5815c0d09592f3b71f678e4eb4bc2c2806053e434320e63b65e2e13",
+        "first_seen": "2026-12-09T15:15:27.568709+00:00"
+      },
+      "state": "pending",
+      "created_at": "2026-12-09T15:25:42.261476+00:00"
+    },
+    "a0232b1c4244f111972b3265355bfcb46a8e4b1a91c01b989832872cbdeb1151": {
+      "kind": "Codex observation",
+      "body": {
+        "key": "209|4052602c-179b-f111-b8dc-70a8a5613865",
+        "classification": "Relaxed",
+        "previous": [
+          {
+            "pesticide_id": "209",
+            "pesticide": "Methoxyfenozide",
+            "commodity_id": "4052602c-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Sugar cane",
+            "mrl": "0.01",
+            "unit": "mg/kg",
+            "year": "2022",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL and dietary risk assessment for plant and animal commodities: Methoxyfenozide. The residue is fat-soluble in its distribution between meat muscle and fat, but not in its distribution in milk."
+          }
+        ],
+        "revised": [
+          {
+            "pesticide_id": "209",
+            "pesticide": "Methoxyfenozide",
+            "commodity_id": "4052602c-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Sugar cane",
+            "mrl": "0.015",
+            "unit": "mg/kg",
+            "year": "2022",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL and dietary risk assessment for plant and animal commodities: Methoxyfenozide. The residue is fat-soluble in its distribution between meat muscle and fat, but not in its distribution in milk."
+          }
+        ],
+        "impact": "Review LIMS and report limits after verification",
+        "review": "Awaiting verification",
+        "alert_eligible": false,
+        "change_id": "211297ed231aeb9a35a800e6c046f8313ad0c3d71acde25b1bb9066bd5d48029",
+        "first_seen": "2026-12-09T15:15:27.568709+00:00"
+      },
+      "state": "pending",
+      "created_at": "2026-12-09T15:25:42.261491+00:00"
+    },
+    "c59b9332eb921837931ea82181c06dcee793d4c81e39948ed56de933108e6ac2": {
+      "kind": "Codex observation",
+      "body": {
+        "key": "213|7b076032-179b-f111-b8dc-70a8a5613865",
+        "classification": "Relaxed",
+        "previous": [
+          {
+            "pesticide_id": "213",
+            "pesticide": "Trifloxystrobin",
+            "commodity_id": "7b076032-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Coffee beans",
+            "mrl": "0.01",
+            "unit": "mg/kg",
+            "year": "2022",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL for plant commodities: Trifloxystrobin. For estimation of dietary exposure of plant commodities: Sum of trifloxystrobin and [(E,E)-methoxyimino-{2-[1-(3- trifluoromethylphenyl)ethylideneaminooxymethyl]phenyl}acetic acid] (CGA 321113), expressed as trifloxystrobin. For compliance with the MRL and estimation of dietary exposure in animal commodities: Sum of trifloxystrobin and [(E,E)-methoxyimino-{2-[1-(3-trifluoromethylphenyl)ethylideneamino-oxymethyl]phenyl}acetic acid] (CGA 321113), expressed as trifloxystrobin. The residue is fat soluble."
+          }
+        ],
+        "revised": [
+          {
+            "pesticide_id": "213",
+            "pesticide": "Trifloxystrobin",
+            "commodity_id": "7b076032-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Coffee beans",
+            "mrl": "0.015",
+            "unit": "mg/kg",
+            "year": "2022",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL for plant commodities: Trifloxystrobin. For estimation of dietary exposure of plant commodities: Sum of trifloxystrobin and [(E,E)-methoxyimino-{2-[1-(3- trifluoromethylphenyl)ethylideneaminooxymethyl]phenyl}acetic acid] (CGA 321113), expressed as trifloxystrobin. For compliance with the MRL and estimation of dietary exposure in animal commodities: Sum of trifloxystrobin and [(E,E)-methoxyimino-{2-[1-(3-trifluoromethylphenyl)ethylideneamino-oxymethyl]phenyl}acetic acid] (CGA 321113), expressed as trifloxystrobin. The residue is fat soluble."
+          }
+        ],
+        "impact": "Review LIMS and report limits after verification",
+        "review": "Awaiting verification",
+        "alert_eligible": false,
+        "change_id": "0af8fbe71291f7da8e2fd5437145f185eb83fb1e7c9f13dfb7edab1e4e74378e",
+        "first_seen": "2026-12-09T15:15:27.568709+00:00"
+      },
+      "state": "pending",
+      "created_at": "2026-12-09T15:25:42.261507+00:00"
+    },
+    "d3eb6bf3a25b8fd55abebed2da3a17149431c476999403f8d5e46be2290553ae": {
+      "kind": "Codex observation",
+      "body": {
+        "key": "216|0087e56e-179b-f111-b8dc-70a8a5613865",
+        "classification": "Relaxed",
+        "previous": [
+          {
+            "pesticide_id": "216",
+            "pesticide": "Indoxacarb",
+            "commodity_id": "0087e56e-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Maize cereals (subgroup)",
+            "mrl": "0.01",
+            "unit": "mg/kg",
+            "year": "2023",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL for all commodities and for estimation of dietary intake for plant commodities: Sum of indoxacarb and its R enantiomer. For estimation of dietary intake for animal commodities: Sum of indoxacarb, its R enantiomer and methyl 7-chloro-2,5-dihydro-2-[[[4-(trifluoromethoxy)phenyl] amino]carbonyl]indeno[1,2-e][1,3,4]oxadiazine-4a(3H)-carboxylate, expressed as indoxacarb. The residue is fat soluble."
+          }
+        ],
+        "revised": [
+          {
+            "pesticide_id": "216",
+            "pesticide": "Indoxacarb",
+            "commodity_id": "0087e56e-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Maize cereals (subgroup)",
+            "mrl": "0.015",
+            "unit": "mg/kg",
+            "year": "2023",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL for all commodities and for estimation of dietary intake for plant commodities: Sum of indoxacarb and its R enantiomer. For estimation of dietary intake for animal commodities: Sum of indoxacarb, its R enantiomer and methyl 7-chloro-2,5-dihydro-2-[[[4-(trifluoromethoxy)phenyl] amino]carbonyl]indeno[1,2-e][1,3,4]oxadiazine-4a(3H)-carboxylate, expressed as indoxacarb. The residue is fat soluble."
+          }
+        ],
+        "impact": "Review LIMS and report limits after verification",
+        "review": "Awaiting verification",
+        "alert_eligible": false,
+        "change_id": "18b9f41f01c67baa44c76aa488db25a1bd377235ffff88cb41335f8737ca8c72",
+        "first_seen": "2026-12-09T15:15:27.568709+00:00"
+      },
+      "state": "pending",
+      "created_at": "2026-12-09T15:25:42.261523+00:00"
+    },
+    "cc3f40a9339b60657c585847f644c5b4a6b6c18968d09b1f3c0189f4e5cb30bf": {
+      "kind": "Codex observation",
+      "body": {
+        "key": "224|0087e56e-179b-f111-b8dc-70a8a5613865",
+        "classification": "Relaxed",
+        "previous": [
+          {
+            "pesticide_id": "224",
+            "pesticide": "Difenoconazole",
+            "commodity_id": "0087e56e-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Maize cereals (subgroup)",
+            "mrl": "0.01",
+            "unit": "mg/kg",
+            "year": "2024",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL and for estimation of dietary exposure for plant commodities: Difenoconazole. For compliance with the MRL and for estimation of dietary exposure for animal commodities: Sum of difenoconazole and 1-[2-chloro-4-(4-chloro-phenoxy)-phenyl]-2-(1,2,4-triazol)-1-yl-ethanol), expressed as difenoconazole. Residue is fat-soluble."
+          }
+        ],
+        "revised": [
+          {
+            "pesticide_id": "224",
+            "pesticide": "Difenoconazole",
+            "commodity_id": "0087e56e-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Maize cereals (subgroup)",
+            "mrl": "0.015",
+            "unit": "mg/kg",
+            "year": "2024",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL and for estimation of dietary exposure for plant commodities: Difenoconazole. For compliance with the MRL and for estimation of dietary exposure for animal commodities: Sum of difenoconazole and 1-[2-chloro-4-(4-chloro-phenoxy)-phenyl]-2-(1,2,4-triazol)-1-yl-ethanol), expressed as difenoconazole. Residue is fat-soluble."
+          }
+        ],
+        "impact": "Review LIMS and report limits after verification",
+        "review": "Awaiting verification",
+        "alert_eligible": false,
+        "change_id": "2c5ec67560fb3fc927bae93cb8b507d9cb12adc3cc050acf1ff8ec868fc66708",
+        "first_seen": "2026-12-09T15:15:27.568709+00:00"
+      },
+      "state": "pending",
+      "created_at": "2026-12-09T15:25:42.261538+00:00"
+    },
+    "4d71d1bad10f469736c21efa0a8d3a030fe6257ad0cf7b99e9fe59d55a738c69": {
+      "kind": "Codex observation",
+      "body": {
+        "key": "224|c27c2e26-179b-f111-b8dc-70a8a5613865",
+        "classification": "Relaxed",
+        "previous": [
+          {
+            "pesticide_id": "224",
+            "pesticide": "Difenoconazole",
+            "commodity_id": "c27c2e26-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Maize flour",
+            "mrl": "0.01",
+            "unit": "mg/kg",
+            "year": "2024",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL and for estimation of dietary exposure for plant commodities: Difenoconazole. For compliance with the MRL and for estimation of dietary exposure for animal commodities: Sum of difenoconazole and 1-[2-chloro-4-(4-chloro-phenoxy)-phenyl]-2-(1,2,4-triazol)-1-yl-ethanol), expressed as difenoconazole. Residue is fat-soluble."
+          }
+        ],
+        "revised": [
+          {
+            "pesticide_id": "224",
+            "pesticide": "Difenoconazole",
+            "commodity_id": "c27c2e26-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Maize flour",
+            "mrl": "0.015",
+            "unit": "mg/kg",
+            "year": "2024",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL and for estimation of dietary exposure for plant commodities: Difenoconazole. For compliance with the MRL and for estimation of dietary exposure for animal commodities: Sum of difenoconazole and 1-[2-chloro-4-(4-chloro-phenoxy)-phenyl]-2-(1,2,4-triazol)-1-yl-ethanol), expressed as difenoconazole. Residue is fat-soluble."
+          }
+        ],
+        "impact": "Review LIMS and report limits after verification",
+        "review": "Awaiting verification",
+        "alert_eligible": false,
+        "change_id": "828a2f1d4cdc5367ffbe655a910a8f37dfe0dda68e78e9e2bc508af85a4265c6",
+        "first_seen": "2026-12-09T15:15:27.568709+00:00"
+      },
+      "state": "pending",
+      "created_at": "2026-12-09T15:25:42.261552+00:00"
+    },
+    "c5be112f539e0073fe7ed207f4d0b50ea5a7ddf165aa64e1fd9b4e309a381fee": {
+      "kind": "Codex observation",
+      "body": {
+        "key": "233|4fe97938-179b-f111-b8dc-70a8a5613865",
+        "classification": "Relaxed",
+        "previous": [
+          {
+            "pesticide_id": "233",
+            "pesticide": "Spinetoram",
+            "commodity_id": "4fe97938-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Litchi",
+            "mrl": "0.01",
+            "unit": "mg/kg",
+            "year": "2018",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with MRLs for plant and animal commodities: Spinetoram. For estimation of dietary intake for plant and animal commodities: Spinetoram and N-demethyl and N-formyl metabolites of the major spinetoram component. The residue is fat soluble."
+          }
+        ],
+        "revised": [
+          {
+            "pesticide_id": "233",
+            "pesticide": "Spinetoram",
+            "commodity_id": "4fe97938-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Litchi",
+            "mrl": "0.015",
+            "unit": "mg/kg",
+            "year": "2018",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with MRLs for plant and animal commodities: Spinetoram. For estimation of dietary intake for plant and animal commodities: Spinetoram and N-demethyl and N-formyl metabolites of the major spinetoram component. The residue is fat soluble."
+          }
+        ],
+        "impact": "Review LIMS and report limits after verification",
+        "review": "Awaiting verification",
+        "alert_eligible": false,
+        "change_id": "3f67ecb7714bcba8b8b5e3d67664cf91700788fa0177510e254a8029168abdd1",
+        "first_seen": "2026-12-09T15:15:27.568709+00:00"
+      },
+      "state": "pending",
+      "created_at": "2026-12-09T15:25:42.261566+00:00"
+    },
+    "1d3d7da2467a5c60da752121e84d07748145132fea6390c67d2acbfbe8e87a23": {
+      "kind": "Codex observation",
+      "body": {
+        "key": "243|7b076032-179b-f111-b8dc-70a8a5613865",
+        "classification": "Relaxed",
+        "previous": [
+          {
+            "pesticide_id": "243",
+            "pesticide": "Fluopyram",
+            "commodity_id": "7b076032-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Coffee beans",
+            "mrl": "0.01",
+            "unit": "mg/kg",
+            "year": "2022",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL and for estimation of dietary intake for plant commodities: Fluopyram. For compliance with the MRL for animal commodities: Sum of fluopyram and 2(trifluoromethyl)benzamide, expressed as fluopyram. For estimation of dietary intake for animal commodities: Sum of fluopyram, 2(trifluoromethyl)benzamide and the combined residues of the E-olefine and Z-olefine isomers of fluopyram, all expressed as fluopyram. Although fluopyram (parent compound) is fat-soluble, the 2-(trifluoromethyl)benzamide metabolite (the major component of the residue) is not fat soluble."
+          }
+        ],
+        "revised": [
+          {
+            "pesticide_id": "243",
+            "pesticide": "Fluopyram",
+            "commodity_id": "7b076032-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Coffee beans",
+            "mrl": "0.015",
+            "unit": "mg/kg",
+            "year": "2022",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL and for estimation of dietary intake for plant commodities: Fluopyram. For compliance with the MRL for animal commodities: Sum of fluopyram and 2(trifluoromethyl)benzamide, expressed as fluopyram. For estimation of dietary intake for animal commodities: Sum of fluopyram, 2(trifluoromethyl)benzamide and the combined residues of the E-olefine and Z-olefine isomers of fluopyram, all expressed as fluopyram. Although fluopyram (parent compound) is fat-soluble, the 2-(trifluoromethyl)benzamide metabolite (the major component of the residue) is not fat soluble."
+          }
+        ],
+        "impact": "Review LIMS and report limits after verification",
+        "review": "Awaiting verification",
+        "alert_eligible": false,
+        "change_id": "0e32b199a6b051d2a62799d830f6d4e35493e28b509742839eff89ba66ba5750",
+        "first_seen": "2026-12-09T15:15:27.568709+00:00"
+      },
+      "state": "pending",
+      "created_at": "2026-12-09T15:25:42.261583+00:00"
+    },
+    "d3c3a43fce3d03e54a2c4ad952e85867f7fca84c1ecf88a92f8b0a5ccfd138ec": {
+      "kind": "Codex observation",
+      "body": {
+        "key": "247|37e97938-179b-f111-b8dc-70a8a5613865",
+        "classification": "Relaxed",
+        "previous": [
+          {
+            "pesticide_id": "247",
+            "pesticide": "Emamectin benzoate",
+            "commodity_id": "37e97938-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Beans with pods (Phaseolus spp.) (immature pods and succulent seeds)",
+            "mrl": "0.01",
+            "unit": "mg/kg",
+            "year": "2012",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL and estimation of dietary intake for plant and animal commodities: Emamectin B1a benzoate. The residue is not fat soluble."
+          }
+        ],
+        "revised": [
+          {
+            "pesticide_id": "247",
+            "pesticide": "Emamectin benzoate",
+            "commodity_id": "37e97938-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Beans with pods (Phaseolus spp.) (immature pods and succulent seeds)",
+            "mrl": "0.015",
+            "unit": "mg/kg",
+            "year": "2012",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL and estimation of dietary intake for plant and animal commodities: Emamectin B1a benzoate. The residue is not fat soluble."
+          }
+        ],
+        "impact": "Review LIMS and report limits after verification",
+        "review": "Awaiting verification",
+        "alert_eligible": false,
+        "change_id": "9e7471c07ef216332153c5687b332ca635caa7d60d74ba91cb78ca5fe3088ca6",
+        "first_seen": "2026-12-09T15:15:27.568709+00:00"
+      },
+      "state": "pending",
+      "created_at": "2026-12-09T15:25:42.261597+00:00"
+    },
+    "fedf3d9b42a6e297b117d0184d3ffef1e14f07bbf3ca5a6e26b53db359e995b8": {
+      "kind": "Codex observation",
+      "body": {
+        "key": "252|4be97938-179b-f111-b8dc-70a8a5613865",
+        "classification": "Relaxed",
+        "previous": [
+          {
+            "pesticide_id": "252",
+            "pesticide": "Sulfoxaflor",
+            "commodity_id": "4be97938-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Asparagus",
+            "mrl": "0.01",
+            "unit": "mg/kg",
+            "year": "2022",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL and for estimation of dietary intake / risk assessment for plant and animal commodities: Sulfoxaflor. The residue is not fat soluble."
+          }
+        ],
+        "revised": [
+          {
+            "pesticide_id": "252",
+            "pesticide": "Sulfoxaflor",
+            "commodity_id": "4be97938-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Asparagus",
+            "mrl": "0.015",
+            "unit": "mg/kg",
+            "year": "2022",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL and for estimation of dietary intake / risk assessment for plant and animal commodities: Sulfoxaflor. The residue is not fat soluble."
+          }
+        ],
+        "impact": "Review LIMS and report limits after verification",
+        "review": "Awaiting verification",
+        "alert_eligible": false,
+        "change_id": "10383bbdb880fcbccddd247a1efca01e2bfacebba35c036db1936ee3083d77cc",
+        "first_seen": "2026-12-09T15:15:27.568709+00:00"
+      },
+      "state": "pending",
+      "created_at": "2026-12-09T15:25:42.261610+00:00"
+    },
+    "b3b9b4645f188373d5cf7bd90d5ae4f34b8b6ced437d03a38ed356d7a4619569": {
+      "kind": "Codex observation",
+      "body": {
+        "key": "258|3752602c-179b-f111-b8dc-70a8a5613865",
+        "classification": "Relaxed",
+        "previous": [
+          {
+            "pesticide_id": "258",
+            "pesticide": "Picoxystrobin",
+            "commodity_id": "3752602c-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Maize",
+            "mrl": "0.01",
+            "unit": "mg/kg",
+            "year": "2018",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL and for estimation of dietary exposure for animal and plant commodities: Picoxystrobin. The residue is fat-soluble"
+          }
+        ],
+        "revised": [
+          {
+            "pesticide_id": "258",
+            "pesticide": "Picoxystrobin",
+            "commodity_id": "3752602c-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Maize",
+            "mrl": "0.015",
+            "unit": "mg/kg",
+            "year": "2018",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL and for estimation of dietary exposure for animal and plant commodities: Picoxystrobin. The residue is fat-soluble"
+          }
+        ],
+        "impact": "Review LIMS and report limits after verification",
+        "review": "Awaiting verification",
+        "alert_eligible": false,
+        "change_id": "457d2316ce8b72cf3b7fa50ecacc6fdb75e57ea63a8358e198be712f36b0cf5b",
+        "first_seen": "2026-12-09T15:15:27.568709+00:00"
+      },
+      "state": "pending",
+      "created_at": "2026-12-09T15:25:42.261623+00:00"
+    },
+    "f6350f0b1e80673e0d5279a61e8590bfab532191af46a4dbc854cabca48ec747": {
+      "kind": "Codex observation",
+      "body": {
+        "key": "258|3d52602c-179b-f111-b8dc-70a8a5613865",
+        "classification": "Relaxed",
+        "previous": [
+          {
+            "pesticide_id": "258",
+            "pesticide": "Picoxystrobin",
+            "commodity_id": "3d52602c-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Popcorn",
+            "mrl": "0.01",
+            "unit": "mg/kg",
+            "year": "2018",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL and for estimation of dietary exposure for animal and plant commodities: Picoxystrobin. The residue is fat-soluble"
+          }
+        ],
+        "revised": [
+          {
+            "pesticide_id": "258",
+            "pesticide": "Picoxystrobin",
+            "commodity_id": "3d52602c-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Popcorn",
+            "mrl": "0.015",
+            "unit": "mg/kg",
+            "year": "2018",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL and for estimation of dietary exposure for animal and plant commodities: Picoxystrobin. The residue is fat-soluble"
+          }
+        ],
+        "impact": "Review LIMS and report limits after verification",
+        "review": "Awaiting verification",
+        "alert_eligible": false,
+        "change_id": "1ea2d1cfbe3279065e44695471b29cb6d3c5a21629b0816b75ad3ff73d00bce6",
+        "first_seen": "2026-12-09T15:15:27.568709+00:00"
+      },
+      "state": "pending",
+      "created_at": "2026-12-09T15:25:42.261635+00:00"
+    },
+    "bdc3858462891da9f6c567247b3b1ea9faa0202edadf187d90c3842e16250768": {
+      "kind": "Codex observation",
+      "body": {
+        "key": "265|8e076032-179b-f111-b8dc-70a8a5613865",
+        "classification": "Relaxed",
+        "previous": [
+          {
+            "pesticide_id": "265",
+            "pesticide": "Fluensulfone",
+            "commodity_id": "8e076032-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Tree nuts (group)",
+            "mrl": "0.02",
+            "unit": "mg/kg",
+            "year": "2021",
+            "symbols": "(*)",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with MRLs) for plant commodities: Sum of fluensulfone and 3,4,4-trifluorobut-3-ene-1-sulfonic acid (BSA), expressed as fluensulfone equivalents. For estimation of dietary exposure) for plant commodities: Fluensulfone. For compliance with MRLs and for estimation of dietary exposure) for animal commodities: Fluensulfone. Residue is fat-soluble."
+          }
+        ],
+        "revised": [
+          {
+            "pesticide_id": "265",
+            "pesticide": "Fluensulfone",
+            "commodity_id": "8e076032-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Tree nuts (group)",
+            "mrl": "0.025",
+            "unit": "mg/kg",
+            "year": "2021",
+            "symbols": "(*)",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with MRLs) for plant commodities: Sum of fluensulfone and 3,4,4-trifluorobut-3-ene-1-sulfonic acid (BSA), expressed as fluensulfone equivalents. For estimation of dietary exposure) for plant commodities: Fluensulfone. For compliance with MRLs and for estimation of dietary exposure) for animal commodities: Fluensulfone. Residue is fat-soluble."
+          }
+        ],
+        "impact": "Review LIMS and report limits after verification",
+        "review": "Awaiting verification",
+        "alert_eligible": false,
+        "change_id": "7b61d6df244f9db81e7f1fd42a52825784377b4e78c9e24e89721685af589fbb",
+        "first_seen": "2026-12-09T15:15:27.568709+00:00"
+      },
+      "state": "pending",
+      "created_at": "2026-12-09T15:25:42.261650+00:00"
+    },
+    "c5fa1a4b1c5bf83931fb189779c2bfceaac5521aca251dc42f05a19cc25a3154": {
+      "kind": "Codex observation",
+      "body": {
+        "key": "267|b57c2e26-179b-f111-b8dc-70a8a5613865",
+        "classification": "Relaxed",
+        "previous": [
+          {
+            "pesticide_id": "267",
+            "pesticide": "Imazapyr",
+            "commodity_id": "b57c2e26-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Rice, hay and/or straw",
+            "mrl": "0.01",
+            "unit": "mg/kg",
+            "year": "2024",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL and for estimation of dietary exposure) for plant and animal commodities: Imazapyr. The residue is not fat-soluble."
+          }
+        ],
+        "revised": [
+          {
+            "pesticide_id": "267",
+            "pesticide": "Imazapyr",
+            "commodity_id": "b57c2e26-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Rice, hay and/or straw",
+            "mrl": "0.015",
+            "unit": "mg/kg",
+            "year": "2024",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL and for estimation of dietary exposure) for plant and animal commodities: Imazapyr. The residue is not fat-soluble."
+          }
+        ],
+        "impact": "Review LIMS and report limits after verification",
+        "review": "Awaiting verification",
+        "alert_eligible": false,
+        "change_id": "1d390a2a684d488f94584ad0bbf3dcc04cf90474f5c3be46e50183e5fdd0197a",
+        "first_seen": "2026-12-09T15:15:27.568709+00:00"
+      },
+      "state": "pending",
+      "created_at": "2026-12-09T15:25:42.261681+00:00"
+    },
+    "4001074a299bb770f2dbfe63f88eeaef3563390e89d3a9339384a25c6f30219f": {
+      "kind": "Codex observation",
+      "body": {
+        "key": "282|45e97938-179b-f111-b8dc-70a8a5613865",
+        "classification": "Relaxed",
+        "previous": [
+          {
+            "pesticide_id": "282",
+            "pesticide": "Flonicamid",
+            "commodity_id": "45e97938-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Potato",
+            "mrl": "0.01",
+            "unit": "mg/kg",
+            "year": "2017",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with MRLs and estimation for estimation of dietary exposure for plant commodities: Flonicamid For compliance with MRLs and estimation of dietary exposure) for animal commodities: Flonicamid and the metabolite TFNA-AM, expressed as flonicamid. The residue is not fat soluble."
+          }
+        ],
+        "revised": [
+          {
+            "pesticide_id": "282",
+            "pesticide": "Flonicamid",
+            "commodity_id": "45e97938-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Potato",
+            "mrl": "0.015",
+            "unit": "mg/kg",
+            "year": "2017",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with MRLs and estimation for estimation of dietary exposure for plant commodities: Flonicamid For compliance with MRLs and estimation of dietary exposure) for animal commodities: Flonicamid and the metabolite TFNA-AM, expressed as flonicamid. The residue is not fat soluble."
+          }
+        ],
+        "impact": "Review LIMS and report limits after verification",
+        "review": "Awaiting verification",
+        "alert_eligible": false,
+        "change_id": "b2c6a60258527d36c1c2159703a578a350a5aa34478c7de86f06173f8b9ee728",
+        "first_seen": "2026-12-09T15:15:27.568709+00:00"
+      },
+      "state": "pending",
+      "created_at": "2026-12-09T15:25:42.261702+00:00"
+    },
+    "08dc1aa7ee36f998a808e3d66fd77c33a5dad5207a6b9980ffda7dcdd975f5c6": {
+      "kind": "Codex observation",
+      "body": {
+        "key": "285|3752602c-179b-f111-b8dc-70a8a5613865",
+        "classification": "Relaxed",
+        "previous": [
+          {
+            "pesticide_id": "285",
+            "pesticide": "Flupyradifurone",
+            "commodity_id": "3752602c-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Maize",
+            "mrl": "0.01",
+            "unit": "mg/kg",
+            "year": "2017",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL for plant commodities: Flupyradifurone. For estimation of dietary exposure for plant commodities: Sum of flupyradifurone, difluoroacetic acid and 6-chloronicotinic acid, expressed as parent equivalents. For compliance with the MRL and for estimation of dietary exposure for animal commodities: Sum of flupyradifurone and difluoroacetic acid, expressed as parent equivalents. The residue is not fat-soluble."
+          }
+        ],
+        "revised": [
+          {
+            "pesticide_id": "285",
+            "pesticide": "Flupyradifurone",
+            "commodity_id": "3752602c-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Maize",
+            "mrl": "0.015",
+            "unit": "mg/kg",
+            "year": "2017",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL for plant commodities: Flupyradifurone. For estimation of dietary exposure for plant commodities: Sum of flupyradifurone, difluoroacetic acid and 6-chloronicotinic acid, expressed as parent equivalents. For compliance with the MRL and for estimation of dietary exposure for animal commodities: Sum of flupyradifurone and difluoroacetic acid, expressed as parent equivalents. The residue is not fat-soluble."
+          }
+        ],
+        "impact": "Review LIMS and report limits after verification",
+        "review": "Awaiting verification",
+        "alert_eligible": false,
+        "change_id": "ecc3b9b4c69e9abafbb1753f7e3049ca95545bdfc11e0c32f836c8b3432c96cf",
+        "first_seen": "2026-12-09T15:15:27.568709+00:00"
+      },
+      "state": "pending",
+      "created_at": "2026-12-09T15:25:42.261721+00:00"
+    },
+    "a6ee605a5bab2c02afa08d8f37dea3c9486b44eb6d1eadeb2781c8cb86c33807": {
+      "kind": "Codex observation",
+      "body": {
+        "key": "285|8a076032-179b-f111-b8dc-70a8a5613865",
+        "classification": "Relaxed",
+        "previous": [
+          {
+            "pesticide_id": "285",
+            "pesticide": "Flupyradifurone",
+            "commodity_id": "8a076032-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Pecan",
+            "mrl": "0.01",
+            "unit": "mg/kg",
+            "year": "2017",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL for plant commodities: Flupyradifurone. For estimation of dietary exposure for plant commodities: Sum of flupyradifurone, difluoroacetic acid and 6-chloronicotinic acid, expressed as parent equivalents. For compliance with the MRL and for estimation of dietary exposure for animal commodities: Sum of flupyradifurone and difluoroacetic acid, expressed as parent equivalents. The residue is not fat-soluble."
+          }
+        ],
+        "revised": [
+          {
+            "pesticide_id": "285",
+            "pesticide": "Flupyradifurone",
+            "commodity_id": "8a076032-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Pecan",
+            "mrl": "0.015",
+            "unit": "mg/kg",
+            "year": "2017",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL for plant commodities: Flupyradifurone. For estimation of dietary exposure for plant commodities: Sum of flupyradifurone, difluoroacetic acid and 6-chloronicotinic acid, expressed as parent equivalents. For compliance with the MRL and for estimation of dietary exposure for animal commodities: Sum of flupyradifurone and difluoroacetic acid, expressed as parent equivalents. The residue is not fat-soluble."
+          }
+        ],
+        "impact": "Review LIMS and report limits after verification",
+        "review": "Awaiting verification",
+        "alert_eligible": false,
+        "change_id": "88d376da3c9bcab63ed21d1363fbb0cc6a25123980abd54785a9a8909d93f3c4",
+        "first_seen": "2026-12-09T15:15:27.568709+00:00"
+      },
+      "state": "pending",
+      "created_at": "2026-12-09T15:25:42.261739+00:00"
+    },
+    "87322e99ca2afb7b001b3d30bbf1d7e8219131ba5d8bcd8a310ce5b0b120584f": {
+      "kind": "Codex observation",
+      "body": {
+        "key": "288|1452602c-179b-f111-b8dc-70a8a5613865",
+        "classification": "Relaxed",
+        "previous": [
+          {
+            "pesticide_id": "288",
+            "pesticide": "Acibenzolar-S-methyl",
+            "commodity_id": "1452602c-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Citrus fruits (group)",
+            "mrl": "0.01",
+            "unit": "mg/kg",
+            "year": "2017",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL for plant and animal commodities: Sum of acibenzolar-S-methyl and 1,2,3benzothiadiazole-7-carboxylic acid (acibenzolar acid) (free and conjugates), expressed as acibenzolar-S-methyl. For dietary risk assessment for animal commodities: Sum of acibenzolar-S-methyl and 1,2,3benzothiadiazole-7-carboxylic acid (acibenzolar acid) (free and conjugates), expressed as acibenzolar-S-methyl. For dietary risk assessment for plant commodities: Sum of acibenzolar-S-methyl and 1,2,3-benzothiadiazole-7-carboxylic acid (acibenzolar acid) (free and conjugated), and 1,2,3-benzothiadiazole-4-hydroxy-7-carboxylic acid (4-OH acibenzolar acid) (free and conjugated), expressed as acibenzolar-S-methyl. The residue is not fat-soluble."
+          }
+        ],
+        "revised": [
+          {
+            "pesticide_id": "288",
+            "pesticide": "Acibenzolar-S-methyl",
+            "commodity_id": "1452602c-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Citrus fruits (group)",
+            "mrl": "0.015",
+            "unit": "mg/kg",
+            "year": "2017",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL for plant and animal commodities: Sum of acibenzolar-S-methyl and 1,2,3benzothiadiazole-7-carboxylic acid (acibenzolar acid) (free and conjugates), expressed as acibenzolar-S-methyl. For dietary risk assessment for animal commodities: Sum of acibenzolar-S-methyl and 1,2,3benzothiadiazole-7-carboxylic acid (acibenzolar acid) (free and conjugates), expressed as acibenzolar-S-methyl. For dietary risk assessment for plant commodities: Sum of acibenzolar-S-methyl and 1,2,3-benzothiadiazole-7-carboxylic acid (acibenzolar acid) (free and conjugated), and 1,2,3-benzothiadiazole-4-hydroxy-7-carboxylic acid (4-OH acibenzolar acid) (free and conjugated), expressed as acibenzolar-S-methyl. The residue is not fat-soluble."
+          }
+        ],
+        "impact": "Review LIMS and report limits after verification",
+        "review": "Awaiting verification",
+        "alert_eligible": false,
+        "change_id": "5beb5e1076914dae794e59a22cbd8b11d3a34f7195a9c1bcae2f23c973c4bef8",
+        "first_seen": "2026-12-09T15:15:27.568709+00:00"
+      },
+      "state": "pending",
+      "created_at": "2026-12-09T15:25:42.261761+00:00"
+    },
+    "4df8523632c01f7282c813e503318186533abc634254eb0cb83286fa35de90f5": {
+      "kind": "Codex observation",
+      "body": {
+        "key": "290|7e076032-179b-f111-b8dc-70a8a5613865",
+        "classification": "Relaxed",
+        "previous": [
+          {
+            "pesticide_id": "290",
+            "pesticide": "Isofetamid",
+            "commodity_id": "7e076032-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Rape seed",
+            "mrl": "0.01",
+            "unit": "mg/kg",
+            "year": "2017",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with MRLs and for dietary risk assessment for plant commodities: Isofetamid. For compliance with MRLs and for dietary risk assessment for animal commodities: Sum of isofetamid and 2-[3-methyl-4-[2-methyl-2-(3-methylthiophene-2-carboxamido) propanoyl]phenoxy]propanoic acid (PPA), expressed as isofetamid.The residue is fat soluble."
+          }
+        ],
+        "revised": [
+          {
+            "pesticide_id": "290",
+            "pesticide": "Isofetamid",
+            "commodity_id": "7e076032-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Rape seed",
+            "mrl": "0.015",
+            "unit": "mg/kg",
+            "year": "2017",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with MRLs and for dietary risk assessment for plant commodities: Isofetamid. For compliance with MRLs and for dietary risk assessment for animal commodities: Sum of isofetamid and 2-[3-methyl-4-[2-methyl-2-(3-methylthiophene-2-carboxamido) propanoyl]phenoxy]propanoic acid (PPA), expressed as isofetamid.The residue is fat soluble."
+          }
+        ],
+        "impact": "Review LIMS and report limits after verification",
+        "review": "Awaiting verification",
+        "alert_eligible": false,
+        "change_id": "805b516b9b25d377cdfeda16c738034d3c24650ecfa497495bed11e45a931b78",
+        "first_seen": "2026-12-09T15:15:27.568709+00:00"
+      },
+      "state": "pending",
+      "created_at": "2026-12-09T15:25:42.261776+00:00"
+    },
+    "fa0913a78707629d56fe1e7a40f931c06eed1e05f465a2e1960a67042838c1fa": {
+      "kind": "Codex observation",
+      "body": {
+        "key": "294|45076032-179b-f111-b8dc-70a8a5613865",
+        "classification": "Relaxed",
+        "previous": [
+          {
+            "pesticide_id": "294",
+            "pesticide": "Spiromesifen",
+            "commodity_id": "45076032-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Milks (group)",
+            "mrl": "0.01",
+            "unit": "mg/kg",
+            "year": "2023",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL for plant and animal commodities: Sum of spiromesifen and 4-hydroxy-3-(2,4,6-trimethylphenyl)-1-oxaspiro[4.4]non-3-en-2-one, expressed as spiromesifen. For dietary risk assessment for plant commodities: Sum of spiromesifen, 4-hydroxy-3-(2,4,6-trimethylphenyl)-1-oxaspiro[4.4]non-3-en-2-one, and 4-hydroxy-3-[4-(hydroxymethyl)-2,6-dimethylphenyl]-1-oxaspiro[4.4]non-3-en-2-one (free and conjugated), all expressed as spiromesifen. For dietary risk assessment) for animal commodities: sum of spiromesifen and 4-hydroxy-3-(2,4,6-trimethylphenyl)-1-oxaspiro[4.4]non-3-en-2-one, expressed as spiromesifen. Residue is fat soluble."
+          }
+        ],
+        "revised": [
+          {
+            "pesticide_id": "294",
+            "pesticide": "Spiromesifen",
+            "commodity_id": "45076032-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Milks (group)",
+            "mrl": "0.015",
+            "unit": "mg/kg",
+            "year": "2023",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL for plant and animal commodities: Sum of spiromesifen and 4-hydroxy-3-(2,4,6-trimethylphenyl)-1-oxaspiro[4.4]non-3-en-2-one, expressed as spiromesifen. For dietary risk assessment for plant commodities: Sum of spiromesifen, 4-hydroxy-3-(2,4,6-trimethylphenyl)-1-oxaspiro[4.4]non-3-en-2-one, and 4-hydroxy-3-[4-(hydroxymethyl)-2,6-dimethylphenyl]-1-oxaspiro[4.4]non-3-en-2-one (free and conjugated), all expressed as spiromesifen. For dietary risk assessment) for animal commodities: sum of spiromesifen and 4-hydroxy-3-(2,4,6-trimethylphenyl)-1-oxaspiro[4.4]non-3-en-2-one, expressed as spiromesifen. Residue is fat soluble."
+          }
+        ],
+        "impact": "Review LIMS and report limits after verification",
+        "review": "Awaiting verification",
+        "alert_eligible": false,
+        "change_id": "a41006b39384c6832b4dd35c4cab8bbb09edbac5d8bff324dc7ab0bf921b7b40",
+        "first_seen": "2026-12-09T15:15:27.568709+00:00"
+      },
+      "state": "pending",
+      "created_at": "2026-12-09T15:25:42.261792+00:00"
+    },
+    "9620d3303c8b4d24f9a045ff1ca8ede5c1fee78cf03f22902b5bb7c3f8638627": {
+      "kind": "Codex observation",
+      "body": {
+        "key": "304|45076032-179b-f111-b8dc-70a8a5613865",
+        "classification": "Relaxed",
+        "previous": [
+          {
+            "pesticide_id": "304",
+            "pesticide": "Ethiprole",
+            "commodity_id": "45076032-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Milks (group)",
+            "mrl": "0.01",
+            "unit": "mg/kg",
+            "year": "2019",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL for plant commodities: Ethiprole. For dietary risk assessment for plant commodities: Sum of ethiprole, 5-amino-1-[2,6-dichloro-4-(trifluoromethyl)phenyl]-4-(ethylsulfinyl)-1H-pyrazole-3-carboxamide (ethiprole-amide) and 5-amino-1-(2,6-dichloro-4-trifluoromethylphenyl)-4-ethylsulfonylpyrazole-3-carbonitrile (ethiprole-sulfone), expressed as parent equivalents. For compliance with the MRL and dietary risk assessment for animal commodities: Sum of ethiprole and 5-amino-1-(2,6-dichloro-4-trifluoromethylphenyl)-4-ethylsulfonylpyrazole-3-carbonitrile (ethiprole-sulfone), expressed as parent equivalents. The residue is fat soluble."
+          }
+        ],
+        "revised": [
+          {
+            "pesticide_id": "304",
+            "pesticide": "Ethiprole",
+            "commodity_id": "45076032-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Milks (group)",
+            "mrl": "0.015",
+            "unit": "mg/kg",
+            "year": "2019",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL for plant commodities: Ethiprole. For dietary risk assessment for plant commodities: Sum of ethiprole, 5-amino-1-[2,6-dichloro-4-(trifluoromethyl)phenyl]-4-(ethylsulfinyl)-1H-pyrazole-3-carboxamide (ethiprole-amide) and 5-amino-1-(2,6-dichloro-4-trifluoromethylphenyl)-4-ethylsulfonylpyrazole-3-carbonitrile (ethiprole-sulfone), expressed as parent equivalents. For compliance with the MRL and dietary risk assessment for animal commodities: Sum of ethiprole and 5-amino-1-(2,6-dichloro-4-trifluoromethylphenyl)-4-ethylsulfonylpyrazole-3-carbonitrile (ethiprole-sulfone), expressed as parent equivalents. The residue is fat soluble."
+          }
+        ],
+        "impact": "Review LIMS and report limits after verification",
+        "review": "Awaiting verification",
+        "alert_eligible": false,
+        "change_id": "0d7b9528d1628f0d322e10817817b9a978d89f9572af616f03f3b9a5671cc1a4",
+        "first_seen": "2026-12-09T15:15:27.568709+00:00"
+      },
+      "state": "pending",
+      "created_at": "2026-12-09T15:25:42.261808+00:00"
+    },
+    "212a18621900a5a23938b216744ca7872f2739f550864fbe16788dadb5200a7e": {
+      "kind": "Codex observation",
+      "body": {
+        "key": "305|40076032-179b-f111-b8dc-70a8a5613865",
+        "classification": "Relaxed",
+        "previous": [
+          {
+            "pesticide_id": "305",
+            "pesticide": "Fenpicoxamid",
+            "commodity_id": "40076032-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Mammalian fats (except milk fats) (group)",
+            "mrl": "0.01",
+            "unit": "mg/kg",
+            "year": "2022",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL and dietary risk assessment for plant commodities: Fenpicoxamid (2018). For compliance with the MRL and dietary risk assessment for milk and tissues of mammals (other than marine mammals): 2-benzyl-2,5-dideoxy-4-O-{N- [(3-hydroxy-4-methoxypyridin- 2-yl)carbonyl]-L-seryl}-L-arabinoic acid (X12326349), expressed as fenpicoxamid (2021). The residue is not fat-soluble (2021)."
+          }
+        ],
+        "revised": [
+          {
+            "pesticide_id": "305",
+            "pesticide": "Fenpicoxamid",
+            "commodity_id": "40076032-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Mammalian fats (except milk fats) (group)",
+            "mrl": "0.015",
+            "unit": "mg/kg",
+            "year": "2022",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL and dietary risk assessment for plant commodities: Fenpicoxamid (2018). For compliance with the MRL and dietary risk assessment for milk and tissues of mammals (other than marine mammals): 2-benzyl-2,5-dideoxy-4-O-{N- [(3-hydroxy-4-methoxypyridin- 2-yl)carbonyl]-L-seryl}-L-arabinoic acid (X12326349), expressed as fenpicoxamid (2021). The residue is not fat-soluble (2021)."
+          }
+        ],
+        "impact": "Review LIMS and report limits after verification",
+        "review": "Awaiting verification",
+        "alert_eligible": false,
+        "change_id": "0005ec67b987014d39f9fb49f1a8accee8b85f091171c7f55a48bc1efcb5b81a",
+        "first_seen": "2026-12-09T15:15:27.568709+00:00"
+      },
+      "state": "pending",
+      "created_at": "2026-12-09T15:25:42.261824+00:00"
+    },
+    "f5dbb93015630c8d26bf192e52f09e38bee391eb91c76d5bc67257f7d6adf987": {
+      "kind": "Codex observation",
+      "body": {
+        "key": "305|45076032-179b-f111-b8dc-70a8a5613865",
+        "classification": "Relaxed",
+        "previous": [
+          {
+            "pesticide_id": "305",
+            "pesticide": "Fenpicoxamid",
+            "commodity_id": "45076032-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Milks (group)",
+            "mrl": "0.01",
+            "unit": "mg/kg",
+            "year": "2022",
+            "symbols": "(*)",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL and dietary risk assessment for plant commodities: Fenpicoxamid (2018). For compliance with the MRL and dietary risk assessment for milk and tissues of mammals (other than marine mammals): 2-benzyl-2,5-dideoxy-4-O-{N- [(3-hydroxy-4-methoxypyridin- 2-yl)carbonyl]-L-seryl}-L-arabinoic acid (X12326349), expressed as fenpicoxamid (2021). The residue is not fat-soluble (2021)."
+          }
+        ],
+        "revised": [
+          {
+            "pesticide_id": "305",
+            "pesticide": "Fenpicoxamid",
+            "commodity_id": "45076032-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Milks (group)",
+            "mrl": "0.015",
+            "unit": "mg/kg",
+            "year": "2022",
+            "symbols": "(*)",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL and dietary risk assessment for plant commodities: Fenpicoxamid (2018). For compliance with the MRL and dietary risk assessment for milk and tissues of mammals (other than marine mammals): 2-benzyl-2,5-dideoxy-4-O-{N- [(3-hydroxy-4-methoxypyridin- 2-yl)carbonyl]-L-seryl}-L-arabinoic acid (X12326349), expressed as fenpicoxamid (2021). The residue is not fat-soluble (2021)."
+          }
+        ],
+        "impact": "Review LIMS and report limits after verification",
+        "review": "Awaiting verification",
+        "alert_eligible": false,
+        "change_id": "471957f8f1f3c56852c485e7800a05d2a0bd76b9022c62badf2f79f986cc1d1f",
+        "first_seen": "2026-12-09T15:15:27.568709+00:00"
+      },
+      "state": "pending",
+      "created_at": "2026-12-09T15:25:42.261838+00:00"
+    },
+    "ef4cc4a73d1922b8dfb5346103123297e6d44e8b2cd30230a11bd2a986d8b10f": {
+      "kind": "Codex observation",
+      "body": {
+        "key": "305|4f076032-179b-f111-b8dc-70a8a5613865",
+        "classification": "Relaxed",
+        "previous": [
+          {
+            "pesticide_id": "305",
+            "pesticide": "Fenpicoxamid",
+            "commodity_id": "4f076032-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Muscle (from mammals other than marine mammals) (group)",
+            "mrl": "0.01",
+            "unit": "mg/kg",
+            "year": "2022",
+            "symbols": "(*)",
+            "notes": "The MRL refers to “meat” for which the portion of the commodity to which the MRL applies, and which is analysed, is the whole commodity (without bones). For fat-soluble pesticides, a portion of the adhering fat is analysed, and MRLs apply to the fat.",
+            "residue_definition": "Residue definition: For compliance with the MRL and dietary risk assessment for plant commodities: Fenpicoxamid (2018). For compliance with the MRL and dietary risk assessment for milk and tissues of mammals (other than marine mammals): 2-benzyl-2,5-dideoxy-4-O-{N- [(3-hydroxy-4-methoxypyridin- 2-yl)carbonyl]-L-seryl}-L-arabinoic acid (X12326349), expressed as fenpicoxamid (2021). The residue is not fat-soluble (2021)."
+          }
+        ],
+        "revised": [
+          {
+            "pesticide_id": "305",
+            "pesticide": "Fenpicoxamid",
+            "commodity_id": "4f076032-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Muscle (from mammals other than marine mammals) (group)",
+            "mrl": "0.015",
+            "unit": "mg/kg",
+            "year": "2022",
+            "symbols": "(*)",
+            "notes": "The MRL refers to “meat” for which the portion of the commodity to which the MRL applies, and which is analysed, is the whole commodity (without bones). For fat-soluble pesticides, a portion of the adhering fat is analysed, and MRLs apply to the fat.",
+            "residue_definition": "Residue definition: For compliance with the MRL and dietary risk assessment for plant commodities: Fenpicoxamid (2018). For compliance with the MRL and dietary risk assessment for milk and tissues of mammals (other than marine mammals): 2-benzyl-2,5-dideoxy-4-O-{N- [(3-hydroxy-4-methoxypyridin- 2-yl)carbonyl]-L-seryl}-L-arabinoic acid (X12326349), expressed as fenpicoxamid (2021). The residue is not fat-soluble (2021)."
+          }
+        ],
+        "impact": "Review LIMS and report limits after verification",
+        "review": "Awaiting verification",
+        "alert_eligible": false,
+        "change_id": "72f94bfc38043d963d05f280824d298150c121cca50c18b8ffb080c3aaaab730",
+        "first_seen": "2026-12-09T15:15:27.568709+00:00"
+      },
+      "state": "pending",
+      "created_at": "2026-12-09T15:25:42.261862+00:00"
+    },
+    "f65771d55be93aae7bd982ee6083c0f72cafee07c7f1f1f498504fd125771043": {
+      "kind": "Codex observation",
+      "body": {
+        "key": "312|72076032-179b-f111-b8dc-70a8a5613865",
+        "classification": "Relaxed",
+        "previous": [
+          {
+            "pesticide_id": "312",
+            "pesticide": "Afidopyropen",
+            "commodity_id": "72076032-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Avian fats (group)",
+            "mrl": "0.01",
+            "unit": "mg/kg",
+            "year": "2023",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL for plant commodities: Afidopyropen. For dietary risk assessment for plant commodities: Sum of afidopyropen + dimer of [(3R,6R,6aR,12S,12bR)-3-[(cyclopropanecarbonyl)oxy]-6,12-dihydroxy-4,6a,12b-trimethyl- 11-oxo-9-(pyridin-3-yl)-1,3,4,4a,5,6,6a,12,12a,12b-decahydro-2H,11H-naphtho[2,1-b]pyrano[3,4- e]pyran-4-yl]methyl rac-cyclopropanecarboxylate (M007). For compliance with the MRL for animal commodities: Afidopyropen For dietary risk assessment for animal commodities, excluding liver: Afidopyropen + (3S,4R,4aR,6S, 6aS, 12R,12aS,12bS)-3,6,12-trihydroxy-4-(hydroxymethyl)-4,6a, 12b- trimethyl--9-(pyridin-3-yl)-1, 3,4,4a,5,6,6a,12, 12a,12b-decahydro-2H,11H-benzo- [ƒ] pyrano[4,3- b]chromen-11-one (M001) + Cyclopropane carboxylic acid (CPCA/M061) and (2R)-3-carboxy-2- [(cyclopropyIcarbonyI)oxy]- N, N, N-trimethylpropan-1- aminium chloride (CPCA-carnitine conjugate/M060), expressed as afidopyropen. For dietary risk assessment for animal commodities, liver: Afidopyropen + (3S,4R,4aR,6S, 6aS, 12R,12aS,12bS)-3,6,12-trihydroxy-4-(hydroxymethyl)-4,6a, 12b-trimethyl--9- (pyridin-3-yl)-1, 3,4,4a,5,6,6a,12, 12a,12b-decahydro-2H,11H-benzo- [ƒ] pyrano[4,3-b]chromen-11- one (M001) + Cyclopropane carboxylic acid (CPCA/M061) and (2R)-3-carboxy-2- [(cyclopropyIcarbonyI)oxy]- N, N, N-trimethylpropan-1- aminium chloride (CPCA-carnitine conjugate/M060) + [(3S,4R,4aR,6S,6aS,12R,12aS,12bS)-3-(cyclopropylcarbonyl)oxy]-6,12-dihydroxy- 4,6a,12b-trimethyl-9-(1-oxidopyridin-3-yl)-11-oxo-1,3,4,4a,5,6,6a,12,12a,12b-decahydro-2H, 11H- benzo[f]pyrano[4,3-b]chromen-4-yl]methyl cyclopropane-carboxylate (M017), expressed as afidopyropen. The residue is not fat-soluble."
+          }
+        ],
+        "revised": [
+          {
+            "pesticide_id": "312",
+            "pesticide": "Afidopyropen",
+            "commodity_id": "72076032-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Avian fats (group)",
+            "mrl": "0.015",
+            "unit": "mg/kg",
+            "year": "2023",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL for plant commodities: Afidopyropen. For dietary risk assessment for plant commodities: Sum of afidopyropen + dimer of [(3R,6R,6aR,12S,12bR)-3-[(cyclopropanecarbonyl)oxy]-6,12-dihydroxy-4,6a,12b-trimethyl- 11-oxo-9-(pyridin-3-yl)-1,3,4,4a,5,6,6a,12,12a,12b-decahydro-2H,11H-naphtho[2,1-b]pyrano[3,4- e]pyran-4-yl]methyl rac-cyclopropanecarboxylate (M007). For compliance with the MRL for animal commodities: Afidopyropen For dietary risk assessment for animal commodities, excluding liver: Afidopyropen + (3S,4R,4aR,6S, 6aS, 12R,12aS,12bS)-3,6,12-trihydroxy-4-(hydroxymethyl)-4,6a, 12b- trimethyl--9-(pyridin-3-yl)-1, 3,4,4a,5,6,6a,12, 12a,12b-decahydro-2H,11H-benzo- [ƒ] pyrano[4,3- b]chromen-11-one (M001) + Cyclopropane carboxylic acid (CPCA/M061) and (2R)-3-carboxy-2- [(cyclopropyIcarbonyI)oxy]- N, N, N-trimethylpropan-1- aminium chloride (CPCA-carnitine conjugate/M060), expressed as afidopyropen. For dietary risk assessment for animal commodities, liver: Afidopyropen + (3S,4R,4aR,6S, 6aS, 12R,12aS,12bS)-3,6,12-trihydroxy-4-(hydroxymethyl)-4,6a, 12b-trimethyl--9- (pyridin-3-yl)-1, 3,4,4a,5,6,6a,12, 12a,12b-decahydro-2H,11H-benzo- [ƒ] pyrano[4,3-b]chromen-11- one (M001) + Cyclopropane carboxylic acid (CPCA/M061) and (2R)-3-carboxy-2- [(cyclopropyIcarbonyI)oxy]- N, N, N-trimethylpropan-1- aminium chloride (CPCA-carnitine conjugate/M060) + [(3S,4R,4aR,6S,6aS,12R,12aS,12bS)-3-(cyclopropylcarbonyl)oxy]-6,12-dihydroxy- 4,6a,12b-trimethyl-9-(1-oxidopyridin-3-yl)-11-oxo-1,3,4,4a,5,6,6a,12,12a,12b-decahydro-2H, 11H- benzo[f]pyrano[4,3-b]chromen-4-yl]methyl cyclopropane-carboxylate (M017), expressed as afidopyropen. The residue is not fat-soluble."
+          }
+        ],
+        "impact": "Review LIMS and report limits after verification",
+        "review": "Awaiting verification",
+        "alert_eligible": false,
+        "change_id": "068a32c2af51c0845636dcf94fb8dacf2beac121a65478b8ca452011e5a9c09f",
+        "first_seen": "2026-12-09T15:15:27.568709+00:00"
+      },
+      "state": "pending",
+      "created_at": "2026-12-09T15:25:42.261890+00:00"
+    },
+    "4b6460d1e8a2320e2d0f00fe3dcb7df769fc9c08fbfcd20192ca6201c371bb12": {
+      "kind": "Codex observation",
+      "body": {
+        "key": "312|e286e56e-179b-f111-b8dc-70a8a5613865",
+        "classification": "Relaxed",
+        "previous": [
+          {
+            "pesticide_id": "312",
+            "pesticide": "Afidopyropen",
+            "commodity_id": "e286e56e-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Peaches (including apricots and nectarine) (subgroup)",
+            "mrl": "0.01",
+            "unit": "mg/kg",
+            "year": "2021",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL for plant commodities: Afidopyropen. For dietary risk assessment for plant commodities: Sum of afidopyropen + dimer of [(3R,6R,6aR,12S,12bR)-3-[(cyclopropanecarbonyl)oxy]-6,12-dihydroxy-4,6a,12b-trimethyl- 11-oxo-9-(pyridin-3-yl)-1,3,4,4a,5,6,6a,12,12a,12b-decahydro-2H,11H-naphtho[2,1-b]pyrano[3,4- e]pyran-4-yl]methyl rac-cyclopropanecarboxylate (M007). For compliance with the MRL for animal commodities: Afidopyropen For dietary risk assessment for animal commodities, excluding liver: Afidopyropen + (3S,4R,4aR,6S, 6aS, 12R,12aS,12bS)-3,6,12-trihydroxy-4-(hydroxymethyl)-4,6a, 12b- trimethyl--9-(pyridin-3-yl)-1, 3,4,4a,5,6,6a,12, 12a,12b-decahydro-2H,11H-benzo- [ƒ] pyrano[4,3- b]chromen-11-one (M001) + Cyclopropane carboxylic acid (CPCA/M061) and (2R)-3-carboxy-2- [(cyclopropyIcarbonyI)oxy]- N, N, N-trimethylpropan-1- aminium chloride (CPCA-carnitine conjugate/M060), expressed as afidopyropen. For dietary risk assessment for animal commodities, liver: Afidopyropen + (3S,4R,4aR,6S, 6aS, 12R,12aS,12bS)-3,6,12-trihydroxy-4-(hydroxymethyl)-4,6a, 12b-trimethyl--9- (pyridin-3-yl)-1, 3,4,4a,5,6,6a,12, 12a,12b-decahydro-2H,11H-benzo- [ƒ] pyrano[4,3-b]chromen-11- one (M001) + Cyclopropane carboxylic acid (CPCA/M061) and (2R)-3-carboxy-2- [(cyclopropyIcarbonyI)oxy]- N, N, N-trimethylpropan-1- aminium chloride (CPCA-carnitine conjugate/M060) + [(3S,4R,4aR,6S,6aS,12R,12aS,12bS)-3-(cyclopropylcarbonyl)oxy]-6,12-dihydroxy- 4,6a,12b-trimethyl-9-(1-oxidopyridin-3-yl)-11-oxo-1,3,4,4a,5,6,6a,12,12a,12b-decahydro-2H, 11H- benzo[f]pyrano[4,3-b]chromen-4-yl]methyl cyclopropane-carboxylate (M017), expressed as afidopyropen. The residue is not fat-soluble."
+          }
+        ],
+        "revised": [
+          {
+            "pesticide_id": "312",
+            "pesticide": "Afidopyropen",
+            "commodity_id": "e286e56e-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Peaches (including apricots and nectarine) (subgroup)",
+            "mrl": "0.015",
+            "unit": "mg/kg",
+            "year": "2021",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL for plant commodities: Afidopyropen. For dietary risk assessment for plant commodities: Sum of afidopyropen + dimer of [(3R,6R,6aR,12S,12bR)-3-[(cyclopropanecarbonyl)oxy]-6,12-dihydroxy-4,6a,12b-trimethyl- 11-oxo-9-(pyridin-3-yl)-1,3,4,4a,5,6,6a,12,12a,12b-decahydro-2H,11H-naphtho[2,1-b]pyrano[3,4- e]pyran-4-yl]methyl rac-cyclopropanecarboxylate (M007). For compliance with the MRL for animal commodities: Afidopyropen For dietary risk assessment for animal commodities, excluding liver: Afidopyropen + (3S,4R,4aR,6S, 6aS, 12R,12aS,12bS)-3,6,12-trihydroxy-4-(hydroxymethyl)-4,6a, 12b- trimethyl--9-(pyridin-3-yl)-1, 3,4,4a,5,6,6a,12, 12a,12b-decahydro-2H,11H-benzo- [ƒ] pyrano[4,3- b]chromen-11-one (M001) + Cyclopropane carboxylic acid (CPCA/M061) and (2R)-3-carboxy-2- [(cyclopropyIcarbonyI)oxy]- N, N, N-trimethylpropan-1- aminium chloride (CPCA-carnitine conjugate/M060), expressed as afidopyropen. For dietary risk assessment for animal commodities, liver: Afidopyropen + (3S,4R,4aR,6S, 6aS, 12R,12aS,12bS)-3,6,12-trihydroxy-4-(hydroxymethyl)-4,6a, 12b-trimethyl--9- (pyridin-3-yl)-1, 3,4,4a,5,6,6a,12, 12a,12b-decahydro-2H,11H-benzo- [ƒ] pyrano[4,3-b]chromen-11- one (M001) + Cyclopropane carboxylic acid (CPCA/M061) and (2R)-3-carboxy-2- [(cyclopropyIcarbonyI)oxy]- N, N, N-trimethylpropan-1- aminium chloride (CPCA-carnitine conjugate/M060) + [(3S,4R,4aR,6S,6aS,12R,12aS,12bS)-3-(cyclopropylcarbonyl)oxy]-6,12-dihydroxy- 4,6a,12b-trimethyl-9-(1-oxidopyridin-3-yl)-11-oxo-1,3,4,4a,5,6,6a,12,12a,12b-decahydro-2H, 11H- benzo[f]pyrano[4,3-b]chromen-4-yl]methyl cyclopropane-carboxylate (M017), expressed as afidopyropen. The residue is not fat-soluble."
+          }
+        ],
+        "impact": "Review LIMS and report limits after verification",
+        "review": "Awaiting verification",
+        "alert_eligible": false,
+        "change_id": "48bfa6427cdeb22a9df31be4936e8bc495cc3b23dc88ce76bcef81ead1828952",
+        "first_seen": "2026-12-09T15:15:27.568709+00:00"
+      },
+      "state": "pending",
+      "created_at": "2026-12-09T15:25:42.261917+00:00"
+    },
+    "88b900d522437612d4ea96a869a7d327d10ba1667f1edc4a9e3172a7e38ab420": {
+      "kind": "Codex observation",
+      "body": {
+        "key": "313|3752602c-179b-f111-b8dc-70a8a5613865",
+        "classification": "Relaxed",
+        "previous": [
+          {
+            "pesticide_id": "313",
+            "pesticide": "Metconazole",
+            "commodity_id": "3752602c-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Maize",
+            "mrl": "0.01",
+            "unit": "mg/kg",
+            "year": "2021",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with MRL for plant and animal commodities: Metconazole (sum of cis and trans isomer). For dietary risk assessment for plant commodities: Metconazole (sum of cis and trans isomer). For compliance with MRL and dietary risk assessment for animal commodities: Sum of metconazole (cis and trans-isomer) and metabolites (1SR,2SR,5RS)-5-(4-chlorobenzyl)-2-(hydroxymethyl)-2-methyl-1-(1H-1,2,4-triazol-1-ylmethyl)cyclopentanol (M1; free and conjugated) and (1RS,2SR,3RS)-3-(4-chlorobenzyl)-2-hydroxy-1-methyl-2-(1H-1,2,4-triazol-1-ylmethyl)cyclopentanecarboxylic acid (M12; free and conjugated), expressed as metconazole. The residue is not fat-soluble"
+          }
+        ],
+        "revised": [
+          {
+            "pesticide_id": "313",
+            "pesticide": "Metconazole",
+            "commodity_id": "3752602c-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Maize",
+            "mrl": "0.015",
+            "unit": "mg/kg",
+            "year": "2021",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with MRL for plant and animal commodities: Metconazole (sum of cis and trans isomer). For dietary risk assessment for plant commodities: Metconazole (sum of cis and trans isomer). For compliance with MRL and dietary risk assessment for animal commodities: Sum of metconazole (cis and trans-isomer) and metabolites (1SR,2SR,5RS)-5-(4-chlorobenzyl)-2-(hydroxymethyl)-2-methyl-1-(1H-1,2,4-triazol-1-ylmethyl)cyclopentanol (M1; free and conjugated) and (1RS,2SR,3RS)-3-(4-chlorobenzyl)-2-hydroxy-1-methyl-2-(1H-1,2,4-triazol-1-ylmethyl)cyclopentanecarboxylic acid (M12; free and conjugated), expressed as metconazole. The residue is not fat-soluble"
+          }
+        ],
+        "impact": "Review LIMS and report limits after verification",
+        "review": "Awaiting verification",
+        "alert_eligible": false,
+        "change_id": "d0b9a6efd4ac144cb87bb64194b0be81d6d78e374aa38723799755fc25158d5d",
+        "first_seen": "2026-12-09T15:15:27.568709+00:00"
+      },
+      "state": "pending",
+      "created_at": "2026-12-09T15:25:42.261934+00:00"
+    },
+    "eaafb6dbe89a976e45483657cd0c9b60bb2130665d340019c3f6dcd63bef6f8f": {
+      "kind": "Codex observation",
+      "body": {
+        "key": "313|f286e56e-179b-f111-b8dc-70a8a5613865",
+        "classification": "Relaxed",
+        "previous": [
+          {
+            "pesticide_id": "313",
+            "pesticide": "Metconazole",
+            "commodity_id": "f286e56e-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Sweet corn (corn on the cob) (kernels plus cob with husk removed)",
+            "mrl": "0.01",
+            "unit": "mg/kg",
+            "year": "2021",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with MRL for plant and animal commodities: Metconazole (sum of cis and trans isomer). For dietary risk assessment for plant commodities: Metconazole (sum of cis and trans isomer). For compliance with MRL and dietary risk assessment for animal commodities: Sum of metconazole (cis and trans-isomer) and metabolites (1SR,2SR,5RS)-5-(4-chlorobenzyl)-2-(hydroxymethyl)-2-methyl-1-(1H-1,2,4-triazol-1-ylmethyl)cyclopentanol (M1; free and conjugated) and (1RS,2SR,3RS)-3-(4-chlorobenzyl)-2-hydroxy-1-methyl-2-(1H-1,2,4-triazol-1-ylmethyl)cyclopentanecarboxylic acid (M12; free and conjugated), expressed as metconazole. The residue is not fat-soluble"
+          }
+        ],
+        "revised": [
+          {
+            "pesticide_id": "313",
+            "pesticide": "Metconazole",
+            "commodity_id": "f286e56e-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Sweet corn (corn on the cob) (kernels plus cob with husk removed)",
+            "mrl": "0.015",
+            "unit": "mg/kg",
+            "year": "2021",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with MRL for plant and animal commodities: Metconazole (sum of cis and trans isomer). For dietary risk assessment for plant commodities: Metconazole (sum of cis and trans isomer). For compliance with MRL and dietary risk assessment for animal commodities: Sum of metconazole (cis and trans-isomer) and metabolites (1SR,2SR,5RS)-5-(4-chlorobenzyl)-2-(hydroxymethyl)-2-methyl-1-(1H-1,2,4-triazol-1-ylmethyl)cyclopentanol (M1; free and conjugated) and (1RS,2SR,3RS)-3-(4-chlorobenzyl)-2-hydroxy-1-methyl-2-(1H-1,2,4-triazol-1-ylmethyl)cyclopentanecarboxylic acid (M12; free and conjugated), expressed as metconazole. The residue is not fat-soluble"
+          }
+        ],
+        "impact": "Review LIMS and report limits after verification",
+        "review": "Awaiting verification",
+        "alert_eligible": false,
+        "change_id": "b469279a6ba035e1eff51a36748f1e893001f386cb5c5a8029cb6a474e87b269",
+        "first_seen": "2026-12-09T15:15:27.568709+00:00"
+      },
+      "state": "pending",
+      "created_at": "2026-12-09T15:25:42.261952+00:00"
+    },
+    "fc2f05f8c835f7dd5b8e47e3459f2a01129f717f4725aa723f276fb8aafdd9eb": {
+      "kind": "Codex observation",
+      "body": {
+        "key": "323|40076032-179b-f111-b8dc-70a8a5613865",
+        "classification": "Relaxed",
+        "previous": [
+          {
+            "pesticide_id": "323",
+            "pesticide": "Spiropidion",
+            "commodity_id": "40076032-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Mammalian fats (except milk fats) (group)",
+            "mrl": "0.02",
+            "unit": "mg/kg",
+            "year": "2022",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL for plant commodities: Sum of spiropidion and spiropidion-enol (SYN547305) expressed as spiropidion. For dietary risk assessment for plant commodities: Sum of spiropidion, spiropidion-enol (SYN547305), 3-(4-chloro-2,6-dimethyl-phenyl)-4-hydroxy-8-methoxy-1,8- diazaspiro[4.5]dec-3-en-2-one (SYN547435) and 3-(4-chloro-2,6-dimethyl-phenyl)-4-hydroxy-1- methyl-1,8-diazaspiro[4.5]dec-3-en-2-one (SYN548430), expressed as spiropidion. For compliance with the MRL for animal commodities: spiropidion-enol (SYN547305) expressed as spiropidion. Definition of the residue for dietary risk assessment for animal commodities: Free and conjugated spiropidion-enol (SYN547305) expressed as spiropidion. The residue is not fat-soluble."
+          }
+        ],
+        "revised": [
+          {
+            "pesticide_id": "323",
+            "pesticide": "Spiropidion",
+            "commodity_id": "40076032-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Mammalian fats (except milk fats) (group)",
+            "mrl": "0.025",
+            "unit": "mg/kg",
+            "year": "2022",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL for plant commodities: Sum of spiropidion and spiropidion-enol (SYN547305) expressed as spiropidion. For dietary risk assessment for plant commodities: Sum of spiropidion, spiropidion-enol (SYN547305), 3-(4-chloro-2,6-dimethyl-phenyl)-4-hydroxy-8-methoxy-1,8- diazaspiro[4.5]dec-3-en-2-one (SYN547435) and 3-(4-chloro-2,6-dimethyl-phenyl)-4-hydroxy-1- methyl-1,8-diazaspiro[4.5]dec-3-en-2-one (SYN548430), expressed as spiropidion. For compliance with the MRL for animal commodities: spiropidion-enol (SYN547305) expressed as spiropidion. Definition of the residue for dietary risk assessment for animal commodities: Free and conjugated spiropidion-enol (SYN547305) expressed as spiropidion. The residue is not fat-soluble."
+          }
+        ],
+        "impact": "Review LIMS and report limits after verification",
+        "review": "Awaiting verification",
+        "alert_eligible": false,
+        "change_id": "03d97fadbc89bc99595df9800e63b854a346ec49d45f07f0fb334bedab53de4c",
+        "first_seen": "2026-12-09T15:15:27.568709+00:00"
+      },
+      "state": "pending",
+      "created_at": "2026-12-09T15:25:42.261969+00:00"
+    },
+    "607ac601dfedae667e0265732d10e57515736817de7e37c317ba97a1ea8502a7": {
+      "kind": "Codex observation",
+      "body": {
+        "key": "323|45076032-179b-f111-b8dc-70a8a5613865",
+        "classification": "Relaxed",
+        "previous": [
+          {
+            "pesticide_id": "323",
+            "pesticide": "Spiropidion",
+            "commodity_id": "45076032-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Milks (group)",
+            "mrl": "0.01",
+            "unit": "mg/kg",
+            "year": "2022",
+            "symbols": "(*)",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL for plant commodities: Sum of spiropidion and spiropidion-enol (SYN547305) expressed as spiropidion. For dietary risk assessment for plant commodities: Sum of spiropidion, spiropidion-enol (SYN547305), 3-(4-chloro-2,6-dimethyl-phenyl)-4-hydroxy-8-methoxy-1,8- diazaspiro[4.5]dec-3-en-2-one (SYN547435) and 3-(4-chloro-2,6-dimethyl-phenyl)-4-hydroxy-1- methyl-1,8-diazaspiro[4.5]dec-3-en-2-one (SYN548430), expressed as spiropidion. For compliance with the MRL for animal commodities: spiropidion-enol (SYN547305) expressed as spiropidion. Definition of the residue for dietary risk assessment for animal commodities: Free and conjugated spiropidion-enol (SYN547305) expressed as spiropidion. The residue is not fat-soluble."
+          }
+        ],
+        "revised": [
+          {
+            "pesticide_id": "323",
+            "pesticide": "Spiropidion",
+            "commodity_id": "45076032-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Milks (group)",
+            "mrl": "0.012",
+            "unit": "mg/kg",
+            "year": "2022",
+            "symbols": "(*)",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL for plant commodities: Sum of spiropidion and spiropidion-enol (SYN547305) expressed as spiropidion. For dietary risk assessment for plant commodities: Sum of spiropidion, spiropidion-enol (SYN547305), 3-(4-chloro-2,6-dimethyl-phenyl)-4-hydroxy-8-methoxy-1,8- diazaspiro[4.5]dec-3-en-2-one (SYN547435) and 3-(4-chloro-2,6-dimethyl-phenyl)-4-hydroxy-1- methyl-1,8-diazaspiro[4.5]dec-3-en-2-one (SYN548430), expressed as spiropidion. For compliance with the MRL for animal commodities: spiropidion-enol (SYN547305) expressed as spiropidion. Definition of the residue for dietary risk assessment for animal commodities: Free and conjugated spiropidion-enol (SYN547305) expressed as spiropidion. The residue is not fat-soluble."
+          }
+        ],
+        "impact": "Review LIMS and report limits after verification",
+        "review": "Awaiting verification",
+        "alert_eligible": false,
+        "change_id": "9c3fde504f2681f060511c390b0abd69bc944c6b3a5b6e5faf88460849a4036f",
+        "first_seen": "2026-12-09T15:15:27.568709+00:00"
+      },
+      "state": "pending",
+      "created_at": "2026-12-09T15:25:42.261987+00:00"
+    },
+    "02de58e7804cb55efb49ded50ebf0ee273dce7cb865c4c4238562fce8710e5aa": {
+      "kind": "Codex observation",
+      "body": {
+        "key": "323|4f076032-179b-f111-b8dc-70a8a5613865",
+        "classification": "Relaxed",
+        "previous": [
+          {
+            "pesticide_id": "323",
+            "pesticide": "Spiropidion",
+            "commodity_id": "4f076032-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Muscle (from mammals other than marine mammals) (group)",
+            "mrl": "0.01",
+            "unit": "mg/kg",
+            "year": "2022",
+            "symbols": "(*)",
+            "notes": "The MRL refers to “meat” for which the portion of the commodity to which the MRL applies, and which is analysed, is the whole commodity (without bones). For fat-soluble pesticides, a portion of the adhering fat is analysed, and MRLs apply to the fat.",
+            "residue_definition": "Residue definition: For compliance with the MRL for plant commodities: Sum of spiropidion and spiropidion-enol (SYN547305) expressed as spiropidion. For dietary risk assessment for plant commodities: Sum of spiropidion, spiropidion-enol (SYN547305), 3-(4-chloro-2,6-dimethyl-phenyl)-4-hydroxy-8-methoxy-1,8- diazaspiro[4.5]dec-3-en-2-one (SYN547435) and 3-(4-chloro-2,6-dimethyl-phenyl)-4-hydroxy-1- methyl-1,8-diazaspiro[4.5]dec-3-en-2-one (SYN548430), expressed as spiropidion. For compliance with the MRL for animal commodities: spiropidion-enol (SYN547305) expressed as spiropidion. Definition of the residue for dietary risk assessment for animal commodities: Free and conjugated spiropidion-enol (SYN547305) expressed as spiropidion. The residue is not fat-soluble."
+          }
+        ],
+        "revised": [
+          {
+            "pesticide_id": "323",
+            "pesticide": "Spiropidion",
+            "commodity_id": "4f076032-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Muscle (from mammals other than marine mammals) (group)",
+            "mrl": "0.012",
+            "unit": "mg/kg",
+            "year": "2022",
+            "symbols": "(*)",
+            "notes": "The MRL refers to “meat” for which the portion of the commodity to which the MRL applies, and which is analysed, is the whole commodity (without bones). For fat-soluble pesticides, a portion of the adhering fat is analysed, and MRLs apply to the fat.",
+            "residue_definition": "Residue definition: For compliance with the MRL for plant commodities: Sum of spiropidion and spiropidion-enol (SYN547305) expressed as spiropidion. For dietary risk assessment for plant commodities: Sum of spiropidion, spiropidion-enol (SYN547305), 3-(4-chloro-2,6-dimethyl-phenyl)-4-hydroxy-8-methoxy-1,8- diazaspiro[4.5]dec-3-en-2-one (SYN547435) and 3-(4-chloro-2,6-dimethyl-phenyl)-4-hydroxy-1- methyl-1,8-diazaspiro[4.5]dec-3-en-2-one (SYN548430), expressed as spiropidion. For compliance with the MRL for animal commodities: spiropidion-enol (SYN547305) expressed as spiropidion. Definition of the residue for dietary risk assessment for animal commodities: Free and conjugated spiropidion-enol (SYN547305) expressed as spiropidion. The residue is not fat-soluble."
+          }
+        ],
+        "impact": "Review LIMS and report limits after verification",
+        "review": "Awaiting verification",
+        "alert_eligible": false,
+        "change_id": "033fcc83413e22973a01a5c05e7ebadecfcf54154f20ebd927febbda0fcd6e17",
+        "first_seen": "2026-12-09T15:15:27.568709+00:00"
+      },
+      "state": "pending",
+      "created_at": "2026-12-09T15:25:42.262011+00:00"
+    },
+    "86e1e31abb24a5e7558a71d45706f8b21973e4a6d759d635160d9143b2ef553f": {
+      "kind": "Codex observation",
+      "body": {
+        "key": "323|6d076032-179b-f111-b8dc-70a8a5613865",
+        "classification": "Relaxed",
+        "previous": [
+          {
+            "pesticide_id": "323",
+            "pesticide": "Spiropidion",
+            "commodity_id": "6d076032-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Eggs (group)",
+            "mrl": "0.01",
+            "unit": "mg/kg",
+            "year": "2022",
+            "symbols": "(*)",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL for plant commodities: Sum of spiropidion and spiropidion-enol (SYN547305) expressed as spiropidion. For dietary risk assessment for plant commodities: Sum of spiropidion, spiropidion-enol (SYN547305), 3-(4-chloro-2,6-dimethyl-phenyl)-4-hydroxy-8-methoxy-1,8- diazaspiro[4.5]dec-3-en-2-one (SYN547435) and 3-(4-chloro-2,6-dimethyl-phenyl)-4-hydroxy-1- methyl-1,8-diazaspiro[4.5]dec-3-en-2-one (SYN548430), expressed as spiropidion. For compliance with the MRL for animal commodities: spiropidion-enol (SYN547305) expressed as spiropidion. Definition of the residue for dietary risk assessment for animal commodities: Free and conjugated spiropidion-enol (SYN547305) expressed as spiropidion. The residue is not fat-soluble."
+          }
+        ],
+        "revised": [
+          {
+            "pesticide_id": "323",
+            "pesticide": "Spiropidion",
+            "commodity_id": "6d076032-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Eggs (group)",
+            "mrl": "0.012",
+            "unit": "mg/kg",
+            "year": "2022",
+            "symbols": "(*)",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL for plant commodities: Sum of spiropidion and spiropidion-enol (SYN547305) expressed as spiropidion. For dietary risk assessment for plant commodities: Sum of spiropidion, spiropidion-enol (SYN547305), 3-(4-chloro-2,6-dimethyl-phenyl)-4-hydroxy-8-methoxy-1,8- diazaspiro[4.5]dec-3-en-2-one (SYN547435) and 3-(4-chloro-2,6-dimethyl-phenyl)-4-hydroxy-1- methyl-1,8-diazaspiro[4.5]dec-3-en-2-one (SYN548430), expressed as spiropidion. For compliance with the MRL for animal commodities: spiropidion-enol (SYN547305) expressed as spiropidion. Definition of the residue for dietary risk assessment for animal commodities: Free and conjugated spiropidion-enol (SYN547305) expressed as spiropidion. The residue is not fat-soluble."
+          }
+        ],
+        "impact": "Review LIMS and report limits after verification",
+        "review": "Awaiting verification",
+        "alert_eligible": false,
+        "change_id": "63718552506e2cdb08c5ad9be4f31bd919ae5272d5c044dbaeaee53513d87485",
+        "first_seen": "2026-12-09T15:15:27.568709+00:00"
+      },
+      "state": "pending",
+      "created_at": "2026-12-09T15:25:42.262029+00:00"
+    },
+    "faa5cecd33d9f1e2b1d2b58092b7a52e90f7042dbb85eb070eb26c7c0c03e825": {
+      "kind": "Codex observation",
+      "body": {
+        "key": "323|72076032-179b-f111-b8dc-70a8a5613865",
+        "classification": "Relaxed",
+        "previous": [
+          {
+            "pesticide_id": "323",
+            "pesticide": "Spiropidion",
+            "commodity_id": "72076032-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Avian fats (group)",
+            "mrl": "0.01",
+            "unit": "mg/kg",
+            "year": "2022",
+            "symbols": "(*)",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL for plant commodities: Sum of spiropidion and spiropidion-enol (SYN547305) expressed as spiropidion. For dietary risk assessment for plant commodities: Sum of spiropidion, spiropidion-enol (SYN547305), 3-(4-chloro-2,6-dimethyl-phenyl)-4-hydroxy-8-methoxy-1,8- diazaspiro[4.5]dec-3-en-2-one (SYN547435) and 3-(4-chloro-2,6-dimethyl-phenyl)-4-hydroxy-1- methyl-1,8-diazaspiro[4.5]dec-3-en-2-one (SYN548430), expressed as spiropidion. For compliance with the MRL for animal commodities: spiropidion-enol (SYN547305) expressed as spiropidion. Definition of the residue for dietary risk assessment for animal commodities: Free and conjugated spiropidion-enol (SYN547305) expressed as spiropidion. The residue is not fat-soluble."
+          }
+        ],
+        "revised": [
+          {
+            "pesticide_id": "323",
+            "pesticide": "Spiropidion",
+            "commodity_id": "72076032-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Avian fats (group)",
+            "mrl": "0.012",
+            "unit": "mg/kg",
+            "year": "2022",
+            "symbols": "(*)",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL for plant commodities: Sum of spiropidion and spiropidion-enol (SYN547305) expressed as spiropidion. For dietary risk assessment for plant commodities: Sum of spiropidion, spiropidion-enol (SYN547305), 3-(4-chloro-2,6-dimethyl-phenyl)-4-hydroxy-8-methoxy-1,8- diazaspiro[4.5]dec-3-en-2-one (SYN547435) and 3-(4-chloro-2,6-dimethyl-phenyl)-4-hydroxy-1- methyl-1,8-diazaspiro[4.5]dec-3-en-2-one (SYN548430), expressed as spiropidion. For compliance with the MRL for animal commodities: spiropidion-enol (SYN547305) expressed as spiropidion. Definition of the residue for dietary risk assessment for animal commodities: Free and conjugated spiropidion-enol (SYN547305) expressed as spiropidion. The residue is not fat-soluble."
+          }
+        ],
+        "impact": "Review LIMS and report limits after verification",
+        "review": "Awaiting verification",
+        "alert_eligible": false,
+        "change_id": "f527a8621ad6af7976bfdf342e44b69746a1d6d8f63ad5af856fc6e975cb828f",
+        "first_seen": "2026-12-09T15:15:27.568709+00:00"
+      },
+      "state": "pending",
+      "created_at": "2026-12-09T15:25:42.262046+00:00"
+    },
+    "681f278b2ab90b02a0c68b1d9adfcb1491aac185f3153a04799dca056ccad6a8": {
+      "kind": "Codex observation",
+      "body": {
+        "key": "323|74076032-179b-f111-b8dc-70a8a5613865",
+        "classification": "Relaxed",
+        "previous": [
+          {
+            "pesticide_id": "323",
+            "pesticide": "Spiropidion",
+            "commodity_id": "74076032-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Avian muscle (group)",
+            "mrl": "0.01",
+            "unit": "mg/kg",
+            "year": "2022",
+            "symbols": "(*)",
+            "notes": "The MRL refers to “meat” for which the portion of the commodity to which the MRL applies, and which is analysed, is the whole commodity (without bones). For fat-soluble pesticides, a portion of the adhering fat is analysed, and MRLs apply to the fat.",
+            "residue_definition": "Residue definition: For compliance with the MRL for plant commodities: Sum of spiropidion and spiropidion-enol (SYN547305) expressed as spiropidion. For dietary risk assessment for plant commodities: Sum of spiropidion, spiropidion-enol (SYN547305), 3-(4-chloro-2,6-dimethyl-phenyl)-4-hydroxy-8-methoxy-1,8- diazaspiro[4.5]dec-3-en-2-one (SYN547435) and 3-(4-chloro-2,6-dimethyl-phenyl)-4-hydroxy-1- methyl-1,8-diazaspiro[4.5]dec-3-en-2-one (SYN548430), expressed as spiropidion. For compliance with the MRL for animal commodities: spiropidion-enol (SYN547305) expressed as spiropidion. Definition of the residue for dietary risk assessment for animal commodities: Free and conjugated spiropidion-enol (SYN547305) expressed as spiropidion. The residue is not fat-soluble."
+          }
+        ],
+        "revised": [
+          {
+            "pesticide_id": "323",
+            "pesticide": "Spiropidion",
+            "commodity_id": "74076032-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Avian muscle (group)",
+            "mrl": "0.012",
+            "unit": "mg/kg",
+            "year": "2022",
+            "symbols": "(*)",
+            "notes": "The MRL refers to “meat” for which the portion of the commodity to which the MRL applies, and which is analysed, is the whole commodity (without bones). For fat-soluble pesticides, a portion of the adhering fat is analysed, and MRLs apply to the fat.",
+            "residue_definition": "Residue definition: For compliance with the MRL for plant commodities: Sum of spiropidion and spiropidion-enol (SYN547305) expressed as spiropidion. For dietary risk assessment for plant commodities: Sum of spiropidion, spiropidion-enol (SYN547305), 3-(4-chloro-2,6-dimethyl-phenyl)-4-hydroxy-8-methoxy-1,8- diazaspiro[4.5]dec-3-en-2-one (SYN547435) and 3-(4-chloro-2,6-dimethyl-phenyl)-4-hydroxy-1- methyl-1,8-diazaspiro[4.5]dec-3-en-2-one (SYN548430), expressed as spiropidion. For compliance with the MRL for animal commodities: spiropidion-enol (SYN547305) expressed as spiropidion. Definition of the residue for dietary risk assessment for animal commodities: Free and conjugated spiropidion-enol (SYN547305) expressed as spiropidion. The residue is not fat-soluble."
+          }
+        ],
+        "impact": "Review LIMS and report limits after verification",
+        "review": "Awaiting verification",
+        "alert_eligible": false,
+        "change_id": "6c350fc7f67cea17339e6a53b627e3b69746f1a565efb2a5219f6508cb489e60",
+        "first_seen": "2026-12-09T15:15:27.568709+00:00"
+      },
+      "state": "pending",
+      "created_at": "2026-12-09T15:25:42.262068+00:00"
+    },
+    "7839446841321d1f4b940b7f987c887aefc311a01e0d3ffa594f78baa80ba141": {
+      "kind": "Codex observation",
+      "body": {
+        "key": "323|77076032-179b-f111-b8dc-70a8a5613865",
+        "classification": "Relaxed",
+        "previous": [
+          {
+            "pesticide_id": "323",
+            "pesticide": "Spiropidion",
+            "commodity_id": "77076032-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Avian, edible offal of (group)",
+            "mrl": "0.01",
+            "unit": "mg/kg",
+            "year": "2022",
+            "symbols": "(*)",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL for plant commodities: Sum of spiropidion and spiropidion-enol (SYN547305) expressed as spiropidion. For dietary risk assessment for plant commodities: Sum of spiropidion, spiropidion-enol (SYN547305), 3-(4-chloro-2,6-dimethyl-phenyl)-4-hydroxy-8-methoxy-1,8- diazaspiro[4.5]dec-3-en-2-one (SYN547435) and 3-(4-chloro-2,6-dimethyl-phenyl)-4-hydroxy-1- methyl-1,8-diazaspiro[4.5]dec-3-en-2-one (SYN548430), expressed as spiropidion. For compliance with the MRL for animal commodities: spiropidion-enol (SYN547305) expressed as spiropidion. Definition of the residue for dietary risk assessment for animal commodities: Free and conjugated spiropidion-enol (SYN547305) expressed as spiropidion. The residue is not fat-soluble."
+          }
+        ],
+        "revised": [
+          {
+            "pesticide_id": "323",
+            "pesticide": "Spiropidion",
+            "commodity_id": "77076032-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Avian, edible offal of (group)",
+            "mrl": "0.012",
+            "unit": "mg/kg",
+            "year": "2022",
+            "symbols": "(*)",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL for plant commodities: Sum of spiropidion and spiropidion-enol (SYN547305) expressed as spiropidion. For dietary risk assessment for plant commodities: Sum of spiropidion, spiropidion-enol (SYN547305), 3-(4-chloro-2,6-dimethyl-phenyl)-4-hydroxy-8-methoxy-1,8- diazaspiro[4.5]dec-3-en-2-one (SYN547435) and 3-(4-chloro-2,6-dimethyl-phenyl)-4-hydroxy-1- methyl-1,8-diazaspiro[4.5]dec-3-en-2-one (SYN548430), expressed as spiropidion. For compliance with the MRL for animal commodities: spiropidion-enol (SYN547305) expressed as spiropidion. Definition of the residue for dietary risk assessment for animal commodities: Free and conjugated spiropidion-enol (SYN547305) expressed as spiropidion. The residue is not fat-soluble."
+          }
+        ],
+        "impact": "Review LIMS and report limits after verification",
+        "review": "Awaiting verification",
+        "alert_eligible": false,
+        "change_id": "696e98f235f413be5c6fc3ee44964568e5f2c73ec8447e99eb41aafd30ff6eae",
+        "first_seen": "2026-12-09T15:15:27.568709+00:00"
+      },
+      "state": "pending",
+      "created_at": "2026-12-09T15:25:42.262085+00:00"
+    },
+    "fce6902a62ad300594a2c6880635dde46c2b7c80e1e08f29c77b37173071ab32": {
+      "kind": "Codex observation",
+      "body": {
+        "key": "324|0087e56e-179b-f111-b8dc-70a8a5613865",
+        "classification": "Relaxed",
+        "previous": [
+          {
+            "pesticide_id": "324",
+            "pesticide": "Tetraniliprole",
+            "commodity_id": "0087e56e-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Maize cereals (subgroup)",
+            "mrl": "0.01",
+            "unit": "mg/kg",
+            "year": "2023",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL for plant and animal commodities: Tetraniliprole. For dietary risk assessment for plant commodities: Tetraniliprole + tetraniliprole-N-methyl- quinazolinone, expressed as tetraniliprole. For dietary risk assessment for animal commodities: Tetraniliprole + tetraniliprole-N-methyl- quinazolinone + tetraniliprole-benzylalcohol, expressed as tetraniliprole. The residue is not fat-soluble."
+          }
+        ],
+        "revised": [
+          {
+            "pesticide_id": "324",
+            "pesticide": "Tetraniliprole",
+            "commodity_id": "0087e56e-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Maize cereals (subgroup)",
+            "mrl": "0.015",
+            "unit": "mg/kg",
+            "year": "2023",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL for plant and animal commodities: Tetraniliprole. For dietary risk assessment for plant commodities: Tetraniliprole + tetraniliprole-N-methyl- quinazolinone, expressed as tetraniliprole. For dietary risk assessment for animal commodities: Tetraniliprole + tetraniliprole-N-methyl- quinazolinone + tetraniliprole-benzylalcohol, expressed as tetraniliprole. The residue is not fat-soluble."
+          }
+        ],
+        "impact": "Review LIMS and report limits after verification",
+        "review": "Awaiting verification",
+        "alert_eligible": false,
+        "change_id": "4de454c0160a7bc07822b302734c87c2895da2d5ee027f67e59ab13ac66cb3d0",
+        "first_seen": "2026-12-09T15:15:27.568709+00:00"
+      },
+      "state": "pending",
+      "created_at": "2026-12-09T15:25:42.262100+00:00"
+    },
+    "fc35d28809bfbde40729e12d0a0fa68557e3c2e82fe57f80c694293fc6ef713c": {
+      "kind": "Codex observation",
+      "body": {
+        "key": "326|45076032-179b-f111-b8dc-70a8a5613865",
+        "classification": "Relaxed",
+        "previous": [
+          {
+            "pesticide_id": "326",
+            "pesticide": "Broflanilide",
+            "commodity_id": "45076032-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Milks (group)",
+            "mrl": "0.01",
+            "unit": "mg/kg",
+            "year": "2023",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL and dietary risk assessment for plant commodities: Broflanilide. For compliance with the MRL and dietary risk assessment for animal commodities: Sum of broflanilide plus 3-benzamido-N-[2-bromo-4-(perfluoropropan-2-yl)-6-(trifluoromethyl)phenyl]-2-fluorobenzamide (DM-8007), expressed as broflanilide. The residue is fat-soluble."
+          }
+        ],
+        "revised": [
+          {
+            "pesticide_id": "326",
+            "pesticide": "Broflanilide",
+            "commodity_id": "45076032-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Milks (group)",
+            "mrl": "0.015",
+            "unit": "mg/kg",
+            "year": "2023",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL and dietary risk assessment for plant commodities: Broflanilide. For compliance with the MRL and dietary risk assessment for animal commodities: Sum of broflanilide plus 3-benzamido-N-[2-bromo-4-(perfluoropropan-2-yl)-6-(trifluoromethyl)phenyl]-2-fluorobenzamide (DM-8007), expressed as broflanilide. The residue is fat-soluble."
+          }
+        ],
+        "impact": "Review LIMS and report limits after verification",
+        "review": "Awaiting verification",
+        "alert_eligible": false,
+        "change_id": "3d3fffdf46ae1887b5574642bf160ec53398852169072863fef397291c31a13b",
+        "first_seen": "2026-12-09T15:15:27.568709+00:00"
+      },
+      "state": "pending",
+      "created_at": "2026-12-09T15:25:42.262114+00:00"
+    },
+    "c758e25d5a2d38bbe5f98b6f7ad083e9d23ff89da102f2e8d97b59fc8f72703d": {
+      "kind": "Codex observation",
+      "body": {
+        "key": "327|0e52602c-179b-f111-b8dc-70a8a5613865",
+        "classification": "Relaxed",
+        "previous": [
+          {
+            "pesticide_id": "327",
+            "pesticide": "Fluazaindolizine",
+            "commodity_id": "0e52602c-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Strawberry",
+            "mrl": "0.01",
+            "unit": "mg/kg",
+            "year": "2023",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL for plant and animal commodities: Fluazaindolizine. For dietary risk assessment for plant commodities: Fluazaindolizine, and free and conjugated forms of the following compounds: 2-chloro-5-hydroxybenzenesulfonamide (IN- A5760), 2-chloro-5-methoxybenzenesulfonamide (IN-F4106), 8-chloro-6-(trifluoromethyl)imidazo[1,2-a]pyridine-2-carboxylic acid (IN-QEK31), 3-[[(2-chloro-5-methoxyphenyl)sulfonyl]amino]-L-alanine (IN-QZY47), 8-chloro-N-[(2-chloro-5- hydroxyphenyl)sulfonyl]-6-(trifluoromethyl)imidazo[1,2-a]pyridine-2-carboxamide (IN-REG72), 8-chloro-6- (trifluoromethyl)imidazo[1,2-a]pyridine-2-carboxamide (IN-RYC33) and 3-[[(2-chloro-5-methoxyphenyl)sulfonyl]amino]-(2R)- hydroxypropanoic acid (IN-TMQ01) (expressed as fluazaindolizine). This can be implemented by taking the maximum of the sum of compounds containing the imidazopyridine ring and hydrolysed using acid to IN-A5760, IN-F4106, IN-QZY47 and IN-TMQ01 (expressed as fluazaindolizine) OR compounds containing the phenyl ring and hydrolysed to 8-chloro-6- (trifluoromethyl)imidazo[1,2-a]pyridine-2-carboxylic acid (IN-QEK31) (expressed as fluazaindolizine). For dietary risk assessment for animal commodities: Sum of fluazaindolizine, 2-chloro-5- hydroxybenzenesulfonamide (IN-A5760), 2-chloro-5-methoxybenzenesulfonamide (IN-F4106), and 3-[[(2-chloro-5- methoxyphenyl)sulfonyl]amino]-(2R)-hydroxypropanoic acid (IN-TMQ01) (expressed as fluazaindolizine). The residue is not fat-soluble."
+          }
+        ],
+        "revised": [
+          {
+            "pesticide_id": "327",
+            "pesticide": "Fluazaindolizine",
+            "commodity_id": "0e52602c-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Strawberry",
+            "mrl": "0.015",
+            "unit": "mg/kg",
+            "year": "2023",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: For compliance with the MRL for plant and animal commodities: Fluazaindolizine. For dietary risk assessment for plant commodities: Fluazaindolizine, and free and conjugated forms of the following compounds: 2-chloro-5-hydroxybenzenesulfonamide (IN- A5760), 2-chloro-5-methoxybenzenesulfonamide (IN-F4106), 8-chloro-6-(trifluoromethyl)imidazo[1,2-a]pyridine-2-carboxylic acid (IN-QEK31), 3-[[(2-chloro-5-methoxyphenyl)sulfonyl]amino]-L-alanine (IN-QZY47), 8-chloro-N-[(2-chloro-5- hydroxyphenyl)sulfonyl]-6-(trifluoromethyl)imidazo[1,2-a]pyridine-2-carboxamide (IN-REG72), 8-chloro-6- (trifluoromethyl)imidazo[1,2-a]pyridine-2-carboxamide (IN-RYC33) and 3-[[(2-chloro-5-methoxyphenyl)sulfonyl]amino]-(2R)- hydroxypropanoic acid (IN-TMQ01) (expressed as fluazaindolizine). This can be implemented by taking the maximum of the sum of compounds containing the imidazopyridine ring and hydrolysed using acid to IN-A5760, IN-F4106, IN-QZY47 and IN-TMQ01 (expressed as fluazaindolizine) OR compounds containing the phenyl ring and hydrolysed to 8-chloro-6- (trifluoromethyl)imidazo[1,2-a]pyridine-2-carboxylic acid (IN-QEK31) (expressed as fluazaindolizine). For dietary risk assessment for animal commodities: Sum of fluazaindolizine, 2-chloro-5- hydroxybenzenesulfonamide (IN-A5760), 2-chloro-5-methoxybenzenesulfonamide (IN-F4106), and 3-[[(2-chloro-5- methoxyphenyl)sulfonyl]amino]-(2R)-hydroxypropanoic acid (IN-TMQ01) (expressed as fluazaindolizine). The residue is not fat-soluble."
+          }
+        ],
+        "impact": "Review LIMS and report limits after verification",
+        "review": "Awaiting verification",
+        "alert_eligible": false,
+        "change_id": "fb0747f2ff6a838a2378e15d6cd87f95e6e36c39f5c65e0e93cf085bd19889cf",
+        "first_seen": "2026-12-09T15:15:27.568709+00:00"
+      },
+      "state": "pending",
+      "created_at": "2026-12-09T15:25:42.262137+00:00"
+    },
+    "5a191e156306e5bf673449e311a816d68ecf8207b0cce8816005027eb7097916": {
+      "kind": "Codex observation",
+      "body": {
+        "key": "330|be7c2e26-179b-f111-b8dc-70a8a5613865",
+        "classification": "Relaxed",
+        "previous": [
+          {
+            "pesticide_id": "330",
+            "pesticide": "Isoflucypram",
+            "commodity_id": "be7c2e26-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Wheat germ",
+            "mrl": "0.01",
+            "unit": "mg/kg",
+            "year": "2024",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: Definition of the residue for compliance with the MRL for plant and animal commodities: Isoflucypram. Definition of the residue for dietary risk assessment for plant and animal commodities: A conclusion could not be reached. The residue is fat-soluble."
+          }
+        ],
+        "revised": [
+          {
+            "pesticide_id": "330",
+            "pesticide": "Isoflucypram",
+            "commodity_id": "be7c2e26-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Wheat germ",
+            "mrl": "0.015",
+            "unit": "mg/kg",
+            "year": "2024",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: Definition of the residue for compliance with the MRL for plant and animal commodities: Isoflucypram. Definition of the residue for dietary risk assessment for plant and animal commodities: A conclusion could not be reached. The residue is fat-soluble."
+          }
+        ],
+        "impact": "Review LIMS and report limits after verification",
+        "review": "Awaiting verification",
+        "alert_eligible": false,
+        "change_id": "06a49e45c8a6280d5766d77c625dcecc2bcb0fc80421ca2de2002ba0fd2137ee",
+        "first_seen": "2026-12-09T15:15:27.568709+00:00"
+      },
+      "state": "pending",
+      "created_at": "2026-12-09T15:25:42.262150+00:00"
+    },
+    "1fa439450c4f1b6b20f527584651666806b814d737237fdde72dcde1663082c3": {
+      "kind": "Codex observation",
+      "body": {
+        "key": "330|eb51602c-179b-f111-b8dc-70a8a5613865",
+        "classification": "Relaxed",
+        "previous": [
+          {
+            "pesticide_id": "330",
+            "pesticide": "Isoflucypram",
+            "commodity_id": "eb51602c-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Wheat bran, unprocessed",
+            "mrl": "0.01",
+            "unit": "mg/kg",
+            "year": "2024",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: Definition of the residue for compliance with the MRL for plant and animal commodities: Isoflucypram. Definition of the residue for dietary risk assessment for plant and animal commodities: A conclusion could not be reached. The residue is fat-soluble."
+          }
+        ],
+        "revised": [
+          {
+            "pesticide_id": "330",
+            "pesticide": "Isoflucypram",
+            "commodity_id": "eb51602c-179b-f111-b8dc-70a8a5613865",
+            "commodity": "Wheat bran, unprocessed",
+            "mrl": "0.015",
+            "unit": "mg/kg",
+            "year": "2024",
+            "symbols": "",
+            "notes": "",
+            "residue_definition": "Residue definition: Definition of the residue for compliance with the MRL for plant and animal commodities: Isoflucypram. Definition of the residue for dietary risk assessment for plant and animal commodities: A conclusion could not be reached. The residue is fat-soluble."
+          }
+        ],
+        "impact": "Review LIMS and report limits after verification",
+        "review": "Awaiting verification",
+        "alert_eligible": false,
+        "change_id": "3aa4dfff7c2358f363a657246dd6d3ce70374266c5b1e5d0155a4451127c62b5",
+        "first_seen": "2026-12-09T15:15:27.568709+00:00"
+      },
+      "state": "pending",
+      "created_at": "2026-12-09T15:25:42.262164+00:00"
     }
   },
   "problems": {

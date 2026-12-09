@@ -1,6 +1,6 @@
 {
   "version": "1.3.2",
-  "checked_at": "2026-12-08T13:34:58.932187+00:00",
+  "checked_at": "2026-12-09T15:15:27.568709+00:00",
   "rows": 6505,
   "unique_keys": 6504,
   "validated_numeric_keys": 6500,
@@ -9,7 +9,7 @@
   "conflicting_keys": 0,
   "emrl_keys": 63,
   "missing_residue_definition_rows": 0,
-  "historical_changes": 0,
+  "historical_changes": 46,
   "numerical_alerts_enabled": false,
   "status": "Structural validation only; legal review required"
 }
