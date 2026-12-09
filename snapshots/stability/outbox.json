@@ -723,7 +723,7 @@
         "change_id": "10383bbdb880fcbccddd247a1efca01e2bfacebba35c036db1936ee3083d77cc",
         "first_seen": "2026-12-09T15:15:27.568709+00:00"
       },
-      "state": "pending",
+      "state": "uncertain",
       "created_at": "2026-12-09T15:25:42.261610+00:00"
     },
     "b3b9b4645f188373d5cf7bd90d5ae4f34b8b6ced437d03a38ed356d7a4619569": {
