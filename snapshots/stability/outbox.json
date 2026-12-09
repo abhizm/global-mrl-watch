@@ -639,7 +639,7 @@
         "change_id": "0e32b199a6b051d2a62799d830f6d4e35493e28b509742839eff89ba66ba5750",
         "first_seen": "2026-12-09T15:15:27.568709+00:00"
       },
-      "state": "pending",
+      "state": "uncertain",
       "created_at": "2026-12-09T15:25:42.261583+00:00"
     },
     "d3c3a43fce3d03e54a2c4ad952e85867f7fca84c1ecf88a92f8b0a5ccfd138ec": {
