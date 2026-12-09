@@ -1269,7 +1269,7 @@
         "change_id": "471957f8f1f3c56852c485e7800a05d2a0bd76b9022c62badf2f79f986cc1d1f",
         "first_seen": "2026-12-09T15:15:27.568709+00:00"
       },
-      "state": "pending",
+      "state": "uncertain",
       "created_at": "2026-12-09T15:25:42.261838+00:00"
     },
     "ef4cc4a73d1922b8dfb5346103123297e6d44e8b2cd30230a11bd2a986d8b10f": {
