@@ -1983,7 +1983,7 @@
         "change_id": "3aa4dfff7c2358f363a657246dd6d3ce70374266c5b1e5d0155a4451127c62b5",
         "first_seen": "2026-12-09T15:15:27.568709+00:00"
       },
-      "state": "uncertain",
+      "state": "accepted",
       "created_at": "2026-12-09T15:25:42.262164+00:00"
     }
   },
