@@ -135,7 +135,7 @@
         "change_id": "5af2cea7a792bd32bec6405af800447c5676dc3ddd3447e4e02c3ddaf9de6fc7",
         "first_seen": "2026-12-09T15:15:27.568709+00:00"
       },
-      "state": "pending",
+      "state": "uncertain",
       "created_at": "2026-12-09T15:25:42.261397+00:00"
     },
     "1ce00bf180117dabca460014b12018082d34603127c503872a75881a6e27364b": {
