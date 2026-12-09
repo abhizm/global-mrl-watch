@@ -1227,7 +1227,7 @@
         "change_id": "0005ec67b987014d39f9fb49f1a8accee8b85f091171c7f55a48bc1efcb5b81a",
         "first_seen": "2026-12-09T15:15:27.568709+00:00"
       },
-      "state": "uncertain",
+      "state": "accepted",
       "created_at": "2026-12-09T15:25:42.261824+00:00"
     },
     "f5dbb93015630c8d26bf192e52f09e38bee391eb91c76d5bc67257f7d6adf987": {
