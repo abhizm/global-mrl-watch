@@ -1773,7 +1773,7 @@
         "change_id": "696e98f235f413be5c6fc3ee44964568e5f2c73ec8447e99eb41aafd30ff6eae",
         "first_seen": "2026-12-09T15:15:27.568709+00:00"
       },
-      "state": "pending",
+      "state": "uncertain",
       "created_at": "2026-12-09T15:25:42.262085+00:00"
     },
     "fce6902a62ad300594a2c6880635dde46c2b7c80e1e08f29c77b37173071ab32": {
